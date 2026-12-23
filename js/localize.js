@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.2.0 — AI 현지화 카피: 템플릿 즉시 생성 + 내 Gemini API 키(BYO) */
+/* 쇼피메이트 AI v1.2.1 — AI 현지화 카피: 템플릿 즉시 생성 + 내 Gemini API 키(BYO) */
 (function () {
   const S = window.SM;
   const L = S.L10N;

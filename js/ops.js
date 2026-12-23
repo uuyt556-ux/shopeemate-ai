@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.2.0 — 운영·트렌드 탭 (BUSINESS 7개 기능 실사용 프로토타입) + AI 상품 비디오 생성 부가 서비스 카드
+/* 쇼피메이트 AI v1.2.1 — 운영·트렌드 탭 (BUSINESS 7개 기능 실사용 프로토타입) + AI 상품 비디오 생성 부가 서비스 카드
  * - 통합 대시보드 / 상품 매입가 관리(CRUD) / 대량 할인·캠페인 시뮬레이터 / 자동 부스팅 스케줄러 / 플래시딜 자동화 설정 / AI 트렌드 상품 탐색
  * - 모든 데이터는 브라우저 localStorage에만 저장됩니다. 쇼피 API 자동 실행은 2단계 쇼피 API 연동 예정 (현재 시뮬레이션·예약 큐 관리)
  */
@@ -336,7 +336,7 @@
         rows.push([item.name, item.supplier, Math.round(item.costKrw), Math.round(item.weightG), s.discountPct, s.minMarginPct, '', '', '', '', '', '', status.label]);
       }
     });
-    C.downloadText('shopeemate-campaign-simulation-v1.2.0.csv', C.toCsv(rows), 'text/csv');
+    C.downloadText('shopeemate-campaign-simulation-v1.2.1.csv', C.toCsv(rows), 'text/csv');
     toast('캠페인 시뮬레이션 CSV를 내보냈습니다 (' + state.purchases.length + '개 상품 · UTF-8 BOM)');
   }
 
@@ -531,13 +531,15 @@
   }
 
   /* ───────── AI 상품 비디오 생성 (보라색 글로우 부가 서비스 카드) ───────── */
+  let videoGradSeq = 0; /* v1.2.1 — 섹션·모달 중복 렌더 시 SVG gradient id 고유화 */
   function videoAddonHtml(quotaCount) {
     const A = S.VIDEO_ADDON;
     const q = A.quotas.find(x => x.count === quotaCount) || A.quotas[0];
     const per = Math.round(q.price / q.count);
+    const gid = 'vaG' + (++videoGradSeq);
     const camcorder = '<svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">' +
-      '<defs><linearGradient id="vaG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs>' +
-      '<rect width="64" height="64" rx="17" fill="url(#vaG)"/>' +
+      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs>' +
+      '<rect width="64" height="64" rx="17" fill="url(#' + gid + ')"/>' +
       '<rect x="10" y="21" width="30" height="22" rx="6" fill="#fff"/>' +
       '<path d="M42 27.5 54 20.5v23l-12-7z" fill="#f3e8ff"/>' +
       '<circle cx="17" cy="32" r="2.6" fill="#a855f7"/></svg>';
@@ -563,7 +565,7 @@
       '</div>' +
       '<div class="bulk-addon-price">' +
         '<div class="bulk-addon-base">' + A.basePrice + ' <small>' + A.period + '</small></div>' +
-        '<p class="bulk-addon-preview" id="videoAddonPreview">선택: <strong>월간 비디오 생성권 ' + q.count + '편</strong> · 예상 월 요금 <strong>' + fmtWon(q.price) + '</strong> (VAT 별도) · 편당 ' + fmtWon(per) + ' <span class="bulk-addon-preview-note">— 예상 요금 미리보기 (실결제 미연동)</span></p>' +
+        '<p class="bulk-addon-preview" data-addon-preview="video">선택: <strong>월간 비디오 생성권 ' + q.count + '편</strong> · 예상 월 요금 <strong>' + fmtWon(q.price) + '</strong> (VAT 별도) · 편당 ' + fmtWon(per) + ' <span class="bulk-addon-preview-note">— 예상 요금 미리보기 (실결제 미연동)</span></p>' +
       '</div>' +
       '<button class="btn btn-purple btn-lg btn-block bulk-addon-cta" data-video-cta type="button">' + A.cta + '</button>' +
       '<p class="bulk-addon-foot">유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스 · 실제 결제(PG) 연동은 2단계 예정</p>' +

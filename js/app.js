@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.2.0 — 앱 로직 (탭, 마진 계산기, CSV, 현지화, 크리에이터, 설정, 모달, 대량 소싱, 운영·트렌드 연동) */
+/* 쇼피메이트 AI v1.2.1 — 앱 로직 (탭, 마진 계산기, CSV, 현지화, 크리에이터, 설정, 모달, 대량 소싱, 운영·트렌드 연동) */
 (function () {
   const S = window.SM;
   const C = S.calc;
@@ -292,7 +292,7 @@
     $('btnExportCsv').addEventListener('click', () => {
       const products = (batch && batch.products.length) ? batch.products : [readProduct()];
       const rows = C.exportRows(products, settings);
-      C.downloadText('shopeemate-shopee-reference-v1.2.0.csv', C.toCsv(rows), 'text/csv');
+      C.downloadText('shopeemate-shopee-reference-v1.2.1.csv', C.toCsv(rows), 'text/csv');
       toast('쇼피 참고용 CSV를 내보냈습니다 (' + products.length + '개 상품 × 8개국)');
     });
     updateCsvStatus();
@@ -485,8 +485,8 @@
       e.target.value = '';
     });
     $('btnRenderCreative').addEventListener('click', () => { renderCreative(); toast('미리보기를 다시 그렸습니다'); });
-    $('btnDlSquare').addEventListener('click', async () => { await S.creative.downloadPng($('cvSquare'), 'shopeemate-thumbnail-1x1-v1.2.0.png'); toast('1:1 썸네일 PNG를 저장했습니다'); });
-    $('btnDlTall').addEventListener('click', async () => { await S.creative.downloadPng($('cvTall'), 'shopeemate-shortcard-9x16-v1.2.0.png'); toast('9:16 숏폼 카드 PNG를 저장했습니다'); });
+    $('btnDlSquare').addEventListener('click', async () => { await S.creative.downloadPng($('cvSquare'), 'shopeemate-thumbnail-1x1-v1.2.1.png'); toast('1:1 썸네일 PNG를 저장했습니다'); });
+    $('btnDlTall').addEventListener('click', async () => { await S.creative.downloadPng($('cvTall'), 'shopeemate-shortcard-9x16-v1.2.1.png'); toast('9:16 숏폼 카드 PNG를 저장했습니다'); });
 
     /* 10초 모션 영상 미리보기/저장 (.webm · Canvas + MediaRecorder) */
     let motionBlob = null, motionUrl = null;
@@ -536,7 +536,7 @@
         const url = motionUrl || URL.createObjectURL(motionBlob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'shopeemate-promo-' + dur + 's-v1.2.0.webm';
+        a.download = 'shopeemate-promo-' + dur + 's-v1.2.1.webm';
         document.body.appendChild(a); a.click();
         setTimeout(() => a.remove(), 1500);
         toast('.webm 모션 영상을 저장했습니다 (' + dur + '초)');
@@ -546,16 +546,20 @@
     S.creative.initSamples().then(renderCreative).catch(() => {});
   }
 
-  /* ───────── 요금제 (v1.2.0 — 월간/연간 토글 + BUSINESS) ───────── */
-  const ROCKET_SVG = '<svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">' +
-    '<defs><linearGradient id="bizRocketG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>' +
-    '<rect width="64" height="64" rx="18" fill="url(#bizRocketG)"/>' +
+  /* ───────── 요금제 (v1.2.1 — 월간/연간 토글 + BUSINESS) ───────── */
+  let rocketGradSeq = 0; /* v1.2.1 — 요금제 섹션·모달 중복 렌더 시 SVG gradient id 고유화 */
+  function rocketSvg() {
+    const gid = 'bizRocketG' + (++rocketGradSeq);
+    return '<svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">' +
+    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>' +
+    '<rect width="64" height="64" rx="18" fill="url(#' + gid + ')"/>' +
     '<path d="M32 10c7.6 4.8 11.2 11.6 11.2 20L39 35.2H25L20.8 30C20.8 21.6 24.4 14.8 32 10z" fill="#fff"/>' +
     '<circle cx="32" cy="23.5" r="4.3" fill="#3b82f6"/>' +
     '<path d="M20.8 30 13 33.8l5.8 2.4L20.8 30zM43.2 30 51 33.8l-5.8 2.4L43.2 30z" fill="#dbeafe"/>' +
     '<path d="M27.5 35.2h9l-1.8 5.6h-5.4l-1.8-5.6z" fill="#bfdbfe"/>' +
     '<path d="M32 44.5c2.2 3.1 5.8 4.2 8.4 4.2-1.1 4.2-5 6.3-8.4 6.3s-7.3-2.1-8.4-6.3c2.6 0 6.2-.4 8.4-4.2z" fill="#fbbf24"/>' +
     '</svg>';
+  }
   function wonComma(n) { return '₩' + Number(n).toLocaleString('en-US'); }
   function planPriceHtml(p, bill) {
     if (!p.monthly) {
@@ -575,7 +579,7 @@
     const cls = 'plan' + (p.id === 'starter' ? ' is-featured' : '') + (p.id === 'business' ? ' is-business' : '');
     const btnCls = (p.id === 'starter' || p.id === 'business') ? 'btn-primary' : 'btn-outline';
     const icon = p.icon === 'rocket'
-      ? '<div class="plan-ico ico-svg">' + ROCKET_SVG + '</div>'
+      ? '<div class="plan-ico ico-svg">' + rocketSvg() + '</div>'
       : '<div class="plan-ico" aria-hidden="true">' + p.icon + '</div>';
     const specs = p.specs
       ? '<div class="plan-specs">' + p.specs.map(([k, v]) => '<div><span>' + k + '</span><strong>' + v + '</strong></div>').join('') + '</div>'
@@ -594,9 +598,9 @@
       '</article>';
   }
   function renderPlans() {
-    const html = S.PLANS.map(p => planHtml(p, billing)).join('');
-    $('pricingSectionPlans').innerHTML = html;
-    $('pricingModalPlans').innerHTML = html;
+    /* v1.2.1 — 섹션과 모달은 서로 다른 DOM이므로 각각 새 HTML을 생성해 SVG gradient id가 겹치지 않게 함 */
+    $('pricingSectionPlans').innerHTML = S.PLANS.map(p => planHtml(p, billing)).join('');
+    $('pricingModalPlans').innerHTML = S.PLANS.map(p => planHtml(p, billing)).join('');
     $$('.billing-btn').forEach(b => {
       const on = b.getAttribute('data-billing') === billing;
       b.classList.toggle('is-active', on);
@@ -721,13 +725,54 @@
     $('sourcesList').innerHTML = S.SOURCES.map(s => '<li>' + esc(s) + '</li>').join('');
   }
 
+  /* ───────── 로고 클릭 → 맨 위로 (v1.2.1) ───────── */
+  /* #top이 sticky 헤더 자신이라 기본 앵커 이동으로는 스크롤되지 않으므로 직접 scrollTo */
+  function bindBrandTop() {
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a.brand[href="#top"]');
+      if (!a) return;
+      e.preventDefault();
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      try { if (history.replaceState) history.replaceState(null, '', location.pathname + location.search); } catch (err) { /* ignore */ }
+    });
+  }
+
+  /* ───────── 모바일 내비 메뉴 (v1.2.1, ≤960px) ───────── */
+  function bindMobileNav() {
+    const btn = $('btnNavMenu');
+    const nav = $('mobileNav');
+    if (!btn || !nav) return;
+    const setOpen = (open) => {
+      nav.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      btn.textContent = open ? '✕' : '≡';
+    };
+    const close = () => { if (!nav.hidden) setOpen(false); };
+    btn.addEventListener('click', () => setOpen(nav.hidden));
+    nav.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) close();
+      if (e.target.closest('#btnNavSettings')) openSettingsModal();
+    });
+    document.addEventListener('click', (e) => {
+      if (nav.hidden) return;
+      if (e.target.closest('#mobileNav') || e.target.closest('#btnNavMenu')) return;
+      close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !nav.hidden) { close(); btn.focus(); }
+    });
+    window.addEventListener('resize', () => { if (window.innerWidth > 960) close(); });
+  }
+
   /* ───────── 초기화 ───────── */
   function init() {
     settings = loadSettings();
     gemini = loadGemini();
     billing = loadBilling();
     restoreInputs();
-    bindTabs(); bindModal(); bindMargin(); bindCsv(); bindLocalize(); bindCreative(); bindPricing(); bindSettings();
+    bindTabs(); bindModal(); bindMargin(); bindCsv(); bindLocalize(); bindCreative(); bindPricing(); bindSettings(); bindBrandTop(); bindMobileNav();
     if (S.bulk) S.bulk.init();
     renderPlans();
     renderMargin();

@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.2.0 — 원클릭 AI 대량 소싱 파이프라인 + 반자동 소싱 AI 이미지 3종 변형 + 부가 서비스 카드
+/* 쇼피메이트 AI v1.2.1 — 원클릭 AI 대량 소싱 파이프라인 + 반자동 소싱 AI 이미지 3종 변형 + 부가 서비스 카드
  * - 입력: 줄바꿈 텍스트 / CSV 업로드 / 기존 마진 탭 상품 가져오기
  * - 실행: 1/4 상품 분석 → 2/4 8개국(선택 국가) 마진·판매가 → 3/4 현지화 카피 → 4/4 1:1 썸네일 Canvas
  * - 출력: 상품별 카드(마진 표·현지화 카피·썸네일 PNG) + 쇼피 대량등록용 CSV (UTF-8 BOM)
@@ -424,7 +424,7 @@
     if (!state.results.length) { toast('먼저 「⚡ 원클릭 AI 대량 소싱 실행」을 눌러 주세요'); return; }
     const codes = state.results[0].codes;
     const rows = bulkExportRows(state.results, codes);
-    C.downloadText('shopeemate-bulk-registration-v1.2.0.csv', C.toCsv(rows), 'text/csv');
+    C.downloadText('shopeemate-bulk-registration-v1.2.1.csv', C.toCsv(rows), 'text/csv');
     toast('쇼피 대량등록 CSV를 내보냈습니다 (' + state.results.length + '상품 × ' + codes.length + '개국 = ' + (rows.length - 1) + '행 · UTF-8 BOM)');
   }
 
@@ -877,13 +877,15 @@
 
   /* ═════════════ 전용 부가 서비스 카드 ═════════════ */
   function won(n) { return '₩' + Math.round(n).toLocaleString('en-US'); }
+  let addonGradSeq = 0; /* v1.2.1 — 섹션·모달 중복 렌더 시 SVG gradient id 고유화 */
   function addonCardHtml(quotaCount) {
     const A = S.BULK_ADDON;
     const q = A.quotas.find(x => x.count === quotaCount) || A.quotas[0];
     const per = Math.round(q.price / q.count);
+    const gid = 'baG' + (++addonGradSeq);
     const sparkle = '<svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">' +
-      '<defs><linearGradient id="baG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>' +
-      '<rect width="64" height="64" rx="17" fill="url(#baG)"/>' +
+      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>' +
+      '<rect width="64" height="64" rx="17" fill="url(#' + gid + ')"/>' +
       '<path d="M31 12c1.6 10.2 4.8 14.2 16 16-11.2 1.8-14.4 5.8-16 16-1.6-10.2-4.8-14.2-16-16 11.2-1.8 14.4-5.8 16-16z" fill="#fff"/>' +
       '<path d="M47 36c.8 4.8 2.4 6.6 7.5 7.5-5.1.9-6.7 2.7-7.5 7.5-.8-4.8-2.4-6.6-7.5-7.5 5.1-.9 6.7-2.7 7.5-7.5z" fill="#dbeafe"/></svg>';
     return '<section class="bulk-addon-card" aria-label="원클릭 AI 대량 소싱 부가 서비스">' +
@@ -908,7 +910,7 @@
       '</div>' +
       '<div class="bulk-addon-price">' +
         '<div class="bulk-addon-base">' + A.basePrice + ' <small>' + A.period + '</small></div>' +
-        '<p class="bulk-addon-preview" id="bulkAddonPreview">선택: <strong>월간 등록권 ' + q.count + '건</strong> · 예상 월 요금 <strong>' + won(q.price) + '</strong> (VAT 별도) · 건당 ' + won(per) + ' <span class="bulk-addon-preview-note">— 예상 요금 미리보기 (실결제 미연동)</span></p>' +
+        '<p class="bulk-addon-preview" data-addon-preview="bulk">선택: <strong>월간 등록권 ' + q.count + '건</strong> · 예상 월 요금 <strong>' + won(q.price) + '</strong> (VAT 별도) · 건당 ' + won(per) + ' <span class="bulk-addon-preview-note">— 예상 요금 미리보기 (실결제 미연동)</span></p>' +
       '</div>' +
       '<button class="btn btn-primary btn-lg btn-block bulk-addon-cta" data-addon-cta type="button">✦ ' + A.cta + '</button>' +
       '<p class="bulk-addon-foot">유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스 · 실제 결제(PG) 연동은 2단계 예정</p>' +
