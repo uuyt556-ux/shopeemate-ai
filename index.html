@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light only">
   <meta name="theme-color" content="#ffffff">
-  <title>쇼피메이트 AI — 8개국 마진 계산 · AI 현지화 · 숏폼 썸네일 · 원클릭 대량 소싱</title>
-  <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기, AI 현지화 상품명·상세 카피, 10초 숏폼·썸네일 크리에이터, 원클릭 AI 대량 소싱(현지화 카피·1:1 썸네일·대량등록 CSV). 쇼피 API 심사 없이 바로 체험하는 v1.1.0 프로토타입.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.1.0">
-  <link rel="stylesheet" href="css/styles.css?v=1.1.0">
+  <title>쇼피메이트 AI — 8개국 마진 계산 · AI 현지화 · 숏폼 썸네일 · 원클릭 대량 소싱 · 운영·트렌드</title>
+  <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기, AI 현지화 상품명·상세 카피, 10초 숏폼·썸네일·모션 영상(.webm) 크리에이터, 원클릭 AI 대량 소싱, BUSINESS 운영·트렌드(통합 대시보드·매입가 관리·대량 할인 캠페인·자동 부스팅·플래시딜·AI 트렌드 탐색). 쇼피 API 심사 없이 바로 체험하는 v1.2.0 프로토타입.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.2.0">
+  <link rel="stylesheet" href="css/styles.css?v=1.2.0">
 </head>
 <body>
   <header class="site-nav" id="top">
@@ -27,6 +27,7 @@
         <a href="#workspace" data-tab-link="localize">AI 현지화</a>
         <a href="#workspace" data-tab-link="creative">숏폼·썸네일</a>
         <a href="#workspace" data-tab-link="bulk">원클릭 대량 소싱</a>
+        <a href="#workspace" data-tab-link="ops">운영·트렌드</a>
         <a href="#pricing">요금제</a>
       </nav>
       <div class="nav-actions">
@@ -48,6 +49,8 @@
           <span role="listitem">✅ AI 현지화 상품명·상세 카피 (6개 언어)</span>
           <span role="listitem">✅ 1:1 썸네일 · 9:16 숏폼 카드 무료 렌더</span>
           <span role="listitem">⚡ <strong>원클릭 AI 대량 소싱</strong> — 5상품 한 번에 마진·현지화·썸네일·CSV</span>
+          <span role="listitem">📊 <strong>운영·트렌드</strong> — 통합 대시보드·매입가·캠페인·부스팅·플래시딜·AI 트렌드</span>
+          <span role="listitem">🎬 10초 모션 영상 미리보기(.webm) 무료 · AI 상품 비디오 부가 서비스</span>
           <span role="listitem">✅ 내 Gemini API 키(BYO) 연결 지원</span>
           <span role="listitem">✅ 내 PC·휴대폰에서 바로 실행, 설치 없음</span>
         </div>
@@ -55,7 +58,7 @@
           <a class="btn btn-primary btn-lg" href="#workspace">무료로 체험 시작하기 →</a>
           <button class="btn btn-outline btn-lg" id="btnHeroPricing" type="button">요금제 보기</button>
         </div>
-        <p class="hero-meta">v1.1.0 프로토타입 · 요율은 <strong>참고용 기본값</strong>(최신 공식 요율과 다를 수 있음 · 직접 수정 가능) · 결제 미연동</p>
+        <p class="hero-meta">v1.2.0 프로토타입 · 요율은 <strong>참고용 기본값</strong>(최신 공식 요율과 다를 수 있음 · 직접 수정 가능) · 결제 미연동</p>
       </div>
     </section>
 
@@ -64,8 +67,8 @@
       <div class="container">
         <div class="section-head center">
           <span class="eyebrow">WORKSPACE</span>
-          <h2>셀러가 매일 쓰는 도구 4가지</h2>
-          <p>마진 계산 → AI 현지화 → 썸네일·숏폼 카드 → 원클릭 대량 소싱까지, 탭 하나로 이어서 처리하세요.</p>
+          <h2>셀러가 매일 쓰는 도구 5가지</h2>
+          <p>마진 계산 → AI 현지화 → 썸네일·숏폼·모션 영상 → 원클릭 대량 소싱 → 운영·트렌드까지, 탭 하나로 이어서 처리하세요.</p>
         </div>
 
         <div class="tabbar" role="tablist" aria-label="쇼피메이트 AI 도구">
@@ -84,6 +87,10 @@
           <button class="tab-btn" role="tab" id="tab-bulk" aria-controls="panel-bulk" aria-selected="false" data-tab="bulk" type="button">
             <span class="tab-ico">⚡</span>
             <span class="tab-txt"><strong>원클릭 대량 소싱</strong><small>AI 이미지·현지화·CSV</small></span>
+          </button>
+          <button class="tab-btn" role="tab" id="tab-ops" aria-controls="panel-ops" aria-selected="false" data-tab="ops" type="button">
+            <span class="tab-ico">📊</span>
+            <span class="tab-txt"><strong>운영·트렌드</strong><small>BUSINESS 7기능</small></span>
           </button>
         </div>
 
@@ -276,11 +283,21 @@
                 <button class="btn btn-outline btn-sm" id="btnDlSquare" type="button">⬇ 1:1 PNG 저장</button>
                 <button class="btn btn-outline btn-sm" id="btnDlTall" type="button">⬇ 9:16 PNG 저장</button>
               </div>
-              <p class="hint">글자를 바꾸면 미리보기가 자동으로 다시 그려집니다. PNG는 1080px 원본 해상도로 저장됩니다.</p>
+              <div class="motion-controls">
+                <label class="field field-inline"><span>모션 영상 길이</span>
+                  <select id="crDuration">
+                    <option value="5">5초</option>
+                    <option value="10" selected>10초</option>
+                  </select>
+                </label>
+                <button class="btn btn-primary btn-sm" id="btnRenderVideo" type="button">🎬 10초 모션 영상 미리보기/저장 (.webm)</button>
+                <button class="btn btn-outline btn-sm" id="btnDlWebm" type="button" disabled>⬇ .webm 저장</button>
+              </div>
+              <p class="hint">1:1·9:16 PNG는 1080px 원본 해상도로 저장됩니다. 🎬 모션 영상은 현재 이미지 + 카피·가격·배지를 Canvas 애니메이션(부드러운 줌인 + 배지/카피 등장 + 진행 바)으로 그려 MediaRecorder로 <strong>5초/10초 .webm</strong>으로 녹화합니다 — 브라우저에서 재생·저장, <strong>API 비용 0원</strong>. 미지원 브라우저에서는 오류 없이 안내만 표시합니다.</p>
             </div>
             <div class="card result-card">
               <div class="result-head">
-                <div><h3>미리보기</h3><p class="result-sub">Canvas 렌더 · 1:1 썸네일 / 9:16 숏폼 카드</p></div>
+                <div><h3>미리보기</h3><p class="result-sub">Canvas 렌더 · 1:1 썸네일 / 9:16 숏폼 카드 / 10초 모션 영상(.webm)</p></div>
                 <span class="pill pill-orange">무료 렌더</span>
               </div>
               <div class="creative-previews">
@@ -293,13 +310,22 @@
                   <div class="creative-meta"><strong>9:16 숏폼 카드</strong><span>1080 × 1920 PNG</span></div>
                 </div>
               </div>
+              <div class="motion-box">
+                <div class="motion-head"><strong>🎬 10초 모션 영상 미리보기 (.webm)</strong><span class="pill pill-blue">API 비용 0원 · 브라우저 녹화</span></div>
+                <div class="motion-stage">
+                  <div class="motion-frame"><canvas id="cvMotion" width="720" height="720" aria-label="10초 모션 영상 캔버스"></canvas></div>
+                  <video id="motionPreview" class="motion-video" controls muted playsinline hidden></video>
+                </div>
+                <p class="motion-status" id="motionStatus" hidden></p>
+                <p class="hint">실제 서버 AI 실사 영상 생성 및 Shopee Global SKU 상품 비디오 자동 등록은 2단계 예정입니다.</p>
+              </div>
             </div>
           </div>
           <div class="addon-note">
             <span class="addon-ico">🎬</span>
             <div>
-              <strong>10초 AI 홍보 영상은 2단계 애드온(크레딧팩 9,900원~) 오픈 예정입니다.</strong>
-              <p>위 카드는 브라우저 Canvas로 그리는 <b>무료 정적 카드</b>입니다. 실제 AI 동영상 생성(서버 API 비용 발생)은 v1.1.0 프로토타입에 포함되지 않았습니다.</p>
+              <strong>10초 모션 미리보기(.webm)는 지금 무료 — 서버 AI 실사 영상은 2단계 부가 서비스 예정입니다.</strong>
+              <p>위 카드는 브라우저 Canvas로 그리는 <b>무료 정적 카드</b>이고, 아래 모션 영상은 Canvas + MediaRecorder로 만드는 <b>5초/10초 .webm 미리보기(API 비용 0원)</b>입니다. 서버 기반 AI 실사 영상 생성·Shopee Global SKU 자동 등록은 2단계(유료 부가 서비스 「AI 상품 비디오 생성」) 예정입니다.</p>
             </div>
           </div>
         </section>
@@ -309,8 +335,8 @@
           <div class="bulk-notice" role="note">
             <span class="bulk-notice-ico" aria-hidden="true">⚡</span>
             <div>
-              <strong>원클릭 AI 대량 소싱 <span class="bulk-ver">v1.1.0</span> — AI 이미지 생성부터 상품 등록 준비까지 원클릭으로 완성!</strong>
-              <p>쇼피 오픈플랫폼 API 직접 등록·서버 기반 AI 실사 이미지 생성·월간 결제는 2단계 연동 예정입니다. 현재 v1.1.0은 브라우저에서 즉시 체험 가능한 대량 마진·현지화·썸네일 생성 + 대량등록용 CSV 파일 출력을 제공합니다.</p>
+              <strong>원클릭 AI 대량 소싱 <span class="bulk-ver">v1.2.0</span> — AI 이미지 생성부터 상품 등록 준비까지 원클릭으로 완성!</strong>
+              <p>쇼피 오픈플랫폼 API 직접 등록·서버 기반 AI 실사 이미지 생성·월간 결제는 2단계 연동 예정입니다. 현재 v1.2.0은 브라우저에서 즉시 체험 가능한 대량 마진·현지화·썸네일 생성 + 대량등록용 CSV 파일 출력을 제공합니다.</p>
             </div>
           </div>
 
@@ -434,6 +460,139 @@
             </div>
           </div>
         </section>
+
+        <!-- 탭 5: 운영·트렌드 (BUSINESS 7개 기능 실사용 프로토타입) -->
+        <section class="panel" id="panel-ops" role="tabpanel" aria-labelledby="tab-ops" hidden>
+          <div class="ops-banner" role="note">
+            <span class="ops-banner-ico" aria-hidden="true">📊</span>
+            <div>
+              <strong>운영·트렌드 <span class="bulk-ver">v1.2.0</span> — BUSINESS 7개 기능 실사용 프로토타입</strong>
+              <p>2단계 쇼피 API 연동 예정 (현재 시뮬레이션·예약 큐 관리) — 매입가·캠페인·부스팅·플래시딜·트렌드 데이터는 이 브라우저(localStorage)에만 저장되며 실제 쇼피 판매자센터에는 반영되지 않습니다.</p>
+              <div class="ops-feature-chips">
+                <span>① 통합 대시보드</span><span>② 상품 매입가 관리</span><span>③ 스마트 마진 계산</span><span>④ 대량 할인 및 캠페인</span><span>⑤ 자동 부스팅</span><span>⑥ 플래시딜 자동화</span><span>⑦ AI 트렌드 상품 탐색</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1. 통합 대시보드 -->
+          <div class="card ops-card" id="opsDashboardCard">
+            <div class="card-head row">
+              <div>
+                <h3>① 통합 대시보드</h3>
+                <p id="opsDashSub">매입 상품 기준 실시간 집계</p>
+              </div>
+              <span class="pill pill-blue">브라우저 실시간 계산</span>
+            </div>
+            <div class="ops-kpis" id="opsKpis"></div>
+            <div class="ops-chart-head"><strong>국가별 평균 실마진율</strong><span>상품별 최고 마진 기준 · 8개국</span></div>
+            <div class="ops-chart" id="opsChart"></div>
+          </div>
+
+          <!-- 2. 상품 매입가 관리 -->
+          <div class="card ops-card" id="opsPurchasesCard">
+            <div class="card-head">
+              <h3>② 상품 매입가 관리</h3>
+              <p>상품명·매입처·매입가(KRW)·무게(g)·메모를 추가·수정·삭제하고, 「🧮 마진 탭으로 보내기」로 8개국 스마트 마진 계산(탭 1)에 바로 연결합니다.</p>
+            </div>
+            <div class="ops-form-inline" id="purchaseForm">
+              <label class="field"><span>상품명</span><input id="purName" type="text" placeholder="예: 제주 조각 감귤 1kg" autocomplete="off"></label>
+              <label class="field"><span>매입처</span><input id="purSupplier" type="text" placeholder="예: 제주 산지직송" autocomplete="off"></label>
+              <label class="field"><span>매입가 (KRW)</span><input id="purCost" type="number" inputmode="numeric" min="0" step="100" placeholder="8500"></label>
+              <label class="field"><span>무게 (g)</span><input id="purWeight" type="number" inputmode="numeric" min="1" step="10" placeholder="1100"></label>
+              <label class="field"><span>메모</span><input id="purMemo" type="text" placeholder="시즌·특징 메모" autocomplete="off"></label>
+              <div class="ops-form-btns">
+                <button class="btn btn-primary btn-sm" id="btnPurSave" type="button">➕ 매입 상품 추가</button>
+                <button class="btn btn-ghost btn-sm" id="btnPurCancel" type="button" hidden>취소</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table ops-table" id="purchasesTable">
+                <thead><tr><th>상품명 / 메모</th><th>매입처</th><th class="num">매입가(KRW)</th><th class="num">무게(g)</th><th>최고 마진</th><th>관리</th></tr></thead>
+                <tbody id="purchaseTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3. 대량 할인 & 캠페인 시뮬레이터 -->
+          <div class="card ops-card" id="opsCampaignCard">
+            <div class="card-head row">
+              <div>
+                <h3>③ 대량 할인 &amp; 캠페인 시뮬레이터</h3>
+                <p>매입 상품 전체에 할인율(%)을 일괄 적용하고 최소 목표 마진율 기준으로 적자/주의/안전을 판정합니다.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btnSimCsv" type="button">⬇ 캠페인용 CSV 내보내기 (UTF-8 BOM)</button>
+            </div>
+            <div class="ops-sim-bar">
+              <label class="field field-inline"><span>일괄 할인율 (%)</span><input id="simDiscount" type="number" inputmode="decimal" min="0" max="90" step="1" value="20"></label>
+              <label class="field field-inline"><span>최소 목표 마진율 (%)</span><input id="simMinMargin" type="number" inputmode="decimal" min="0" max="90" step="1" value="8"></label>
+              <div class="ops-sim-summary" id="simSummary"></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table ops-table" id="simTable">
+                <thead><tr><th>상품명</th><th class="num">매입가</th><th>최고 마진 국가</th><th class="num">권장 정가</th><th class="num">캠페인 할인가</th><th class="num">예상 순수익</th><th class="num">실마진율</th><th>상태</th></tr></thead>
+                <tbody id="simTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 4. 자동 부스팅 스케줄러 -->
+          <div class="card ops-card" id="opsBoostCard">
+            <div class="card-head row">
+              <div>
+                <h3>④ 자동 부스팅 스케줄러 <span class="ops-chip">4시간 주기 · 상점당 최대 5슬롯</span></h3>
+                <p id="boostCountdown">다음 자동 부스팅: 계산 중…</p>
+              </div>
+              <span class="pill pill-orange" id="boostActiveLabel">활성 0 / 5 슬롯</span>
+            </div>
+            <div class="ops-boost-top">
+              <label class="field field-inline"><span>대상 국가</span><select id="boostCountry" aria-label="부스팅 대상 국가"></select></label>
+              <button class="btn btn-primary btn-sm" id="btnBoostRun" type="button">▶ 지금 실행 시뮬레이션</button>
+              <span class="hint inline" id="boostLastRun">아직 시뮬레이션 실행 전입니다.</span>
+            </div>
+            <div class="boost-slots" id="boostSlots"></div>
+          </div>
+
+          <!-- 5. 플래시딜 자동화 설정 -->
+          <div class="card ops-card" id="opsFlashCard">
+            <div class="card-head row">
+              <div>
+                <h3>⑤ 플래시딜 자동화 설정</h3>
+                <p>딜 시간대·할인율·재고 할당량·최소 마진 방어선을 저장하고, 방어선을 통과한 상품만 적용 대상 미리보기에 표시합니다.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btnFlashSave" type="button">💾 플래시딜 설정 저장</button>
+            </div>
+            <div class="ops-flash-form">
+              <label class="field"><span>딜 시간대</span><select id="flashBand" aria-label="딜 시간대"></select></label>
+              <label class="field"><span>할인율 (%)</span><input id="flashDiscount" type="number" inputmode="decimal" min="0" max="90" step="1"></label>
+              <label class="field"><span>재고 할당량 (개)</span><input id="flashStock" type="number" inputmode="numeric" min="1" step="1"></label>
+              <label class="field"><span>최소 마진 방어선 (%)</span><input id="flashMinMargin" type="number" inputmode="decimal" min="0" max="90" step="1"></label>
+            </div>
+            <div class="flash-recap" id="flashRecap"></div>
+            <div class="ops-subhead"><strong>적용 대상 미리보기</strong><span class="hint inline">실제 플래시딜 등록·재고 차감은 쇼피 API 연동 후 자동 실행 (현재는 설정 저장·미리보기)</span></div>
+            <div class="table-wrap">
+              <table class="data-table ops-table" id="flashPreviewTable">
+                <thead><tr><th>상품명</th><th>최고 마진 국가</th><th class="num">권장 정가</th><th class="num">플래시딜가</th><th class="num">실마진율</th><th>방어선</th><th class="num">재고 배정</th></tr></thead>
+                <tbody id="flashPreviewTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 6. AI 트렌드 상품 탐색 -->
+          <div class="card ops-card" id="opsTrendCard">
+            <div class="card-head row">
+              <div>
+                <h3>⑥ AI 트렌드 상품 탐색 <span class="ops-chip">샘플 데이터</span></h3>
+                <p>카테고리·국가별 유망 상품 아이디어 샘플 6종입니다. 클릭 한 번으로 매입가 관리에 추가하거나 원클릭 대량 소싱으로 보낼 수 있습니다.</p>
+              </div>
+              <div class="ops-trend-filters">
+                <select id="trendFilterCat" aria-label="트렌드 카테고리 필터"></select>
+                <select id="trendFilterCountry" aria-label="트렌드 국가 필터"></select>
+              </div>
+            </div>
+            <div class="trend-grid" id="trendGrid"></div>
+            <p class="hint">※ 위 트렌드 상품은 실제 실시간 크롤링이 아닌 <strong>샘플 큐레이션 데이터 6종</strong>입니다. 실시간 AI 트렌드 크롤링·수집은 2단계 예정입니다.</p>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -443,10 +602,17 @@
         <div class="section-head center">
           <span class="eyebrow">PRICING</span>
           <h2>성장 단계에 맞는 플랜을 선택하세요</h2>
-          <p>지금은 v1.1.0 프로토타입이라 모든 기능을 무료로 체험할 수 있습니다. 실제 결제 연동은 준비 중입니다.</p>
+          <p>월간 / 연간(15% 할인) 결제 주기를 선택하세요. 지금은 v1.2.0 프로토타입이라 모든 기능을 무료로 체험할 수 있으며, 실제 결제 연동은 준비 중입니다.</p>
+        </div>
+        <div class="billing-toggle" role="group" aria-label="결제 주기 선택">
+          <button class="billing-btn" type="button" data-billing="monthly" aria-pressed="false">월간 결제</button>
+          <button class="billing-btn is-active" type="button" data-billing="yearly" aria-pressed="true">연간 결제 <span class="billing-save">15% 할인</span></button>
         </div>
         <div class="plans" id="pricingSectionPlans"></div>
-        <div id="bulkAddonSection"></div>
+        <div class="addon-grid" id="addonGridSection">
+          <div id="bulkAddonSection"></div>
+          <div id="videoAddonSection"></div>
+        </div>
         <div class="pricing-note">
           <p><strong>안내</strong> — 실제 결제(PG) 연동은 아직 구현되지 않았습니다. 도입 문의·사전 신청은 <a href="mailto:uuyt77@naver.com">uuyt77@naver.com</a> 으로 연락 주세요.</p>
           <button class="btn btn-orange" id="btnInquiry" type="button">사전 신청 / 도입 문의</button>
@@ -475,15 +641,23 @@
         </details>
         <details>
           <summary>10초 영상도 지금 만들 수 있나요?</summary>
-          <p>v1.1.0에서는 1:1 썸네일과 9:16 숏폼 카드(정적 PNG)를 무료로 렌더합니다. 서버 비용이 드는 실제 AI 동영상 생성은 2단계 애드온(크레딧팩 9,900원~)으로 오픈 예정입니다.</p>
+          <p>네. 숏폼·썸네일 탭의 <strong>「🎬 10초 모션 영상 미리보기/저장 (.webm)」</strong> 버튼으로 현재 이미지·메인 카피·가격·배지를 Canvas 애니메이션(부드러운 줌인 + 배지/카피 등장 + 진행 바)으로 그려 브라우저에서 5초/10초 <strong>.webm</strong>으로 재생·저장할 수 있습니다(MediaRecorder 지원 브라우저, API 비용 0원). 서버 비용이 드는 실제 AI 실사 영상 생성과 Shopee Global SKU 상품 비디오 자동 등록은 2단계 부가 서비스(월간 비디오 생성권 ₩95,000~)로 예정입니다.</p>
         </details>
         <details>
           <summary>원클릭 AI 대량 소싱은 실제로 쇼피에 상품을 등록하나요?</summary>
-          <p>v1.1.0에서는 여러 상품의 <strong>마진·판매가 계산, 현지어 SEO 상품명·상세 카피, 1:1 썸네일(1080×1080 PNG), 쇼피 대량등록용 CSV(UTF-8 BOM)</strong>까지 브라우저에서 즉시 생성합니다. 쇼피 오픈플랫폼 API를 통한 직접 등록, 서버 기반 AI 실사 이미지 생성, 월간 등록권 결제는 2단계 연동 예정입니다.</p>
+          <p>v1.2.0에서는 여러 상품의 <strong>마진·판매가 계산, 현지어 SEO 상품명·상세 카피, 1:1 썸네일(1080×1080 PNG), 쇼피 대량등록용 CSV(UTF-8 BOM)</strong>까지 브라우저에서 즉시 생성합니다. 쇼피 오픈플랫폼 API를 통한 직접 등록, 서버 기반 AI 실사 이미지 생성, 월간 등록권 결제는 2단계 연동 예정입니다.</p>
         </details>
         <details>
           <summary>원클릭 AI 대량 소싱 부가 서비스 요금은 어떻게 되나요?</summary>
-          <p>유료 플랜(STARTER/PRO) 구독자 전용 부가 서비스로 <strong>₩80,000~ / 월 (VAT 별도)</strong>이며, 월간 상품 등록권 100 / 200 / 300 / 500건 중 선택한 수량에 따라 예상 요금이 달라집니다. 현재는 예상 요금 미리보기만 제공하며 실제 결제(PG)는 연동되어 있지 않습니다. 도입 문의: uuyt77@naver.com</p>
+          <p>유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스로 <strong>₩80,000~ / 월 (VAT 별도)</strong>이며, 월간 상품 등록권 100 / 200 / 300 / 500건 중 선택한 수량에 따라 예상 요금이 달라집니다. 현재는 예상 요금 미리보기만 제공하며 실제 결제(PG)는 연동되어 있지 않습니다. 도입 문의: uuyt77@naver.com</p>
+        </details>
+        <details>
+          <summary>AI 상품 비디오 생성 부가 서비스는 어떻게 동작하나요?</summary>
+          <p>유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스로 <strong>₩95,000~ / 월 (VAT 별도)</strong>입니다. 월간 비디오 생성권 10편(₩95,000) / 30편(₩240,000) / 50편(₩370,000) 중 선택하며, 상품 이미지 한 장으로 10초 AI 홍보 영상을 자동 생성하고 Shopee Global SKU 상품 비디오 영역에 자동 등록하는 기능입니다. 현재는 예상 요금 미리보기·사전 신청(이메일 복사)만 제공하며 실제 결제·영상 생성·자동 등록은 2단계 연동 예정입니다. 지금 바로 체험하려면 숏폼·썸네일 탭의 무료 .webm 모션 미리보기를 이용하세요.</p>
+        </details>
+        <details>
+          <summary>BUSINESS 플랜과 운영·트렌드 탭은 실제 쇼피와 연동되나요?</summary>
+          <p>운영·트렌드 탭에서 <strong>통합 대시보드·상품 매입가 관리(추가/수정/삭제)·대량 할인 캠페인 시뮬레이터(적자/주의/안전 판정 + CSV)·자동 부스팅 스케줄러(4시간 주기 5슬롯)·플래시딜 자동화 설정·AI 트렌드 샘플 탐색</strong>을 브라우저(localStorage)에서 실제로 사용할 수 있습니다. 다만 자동 부스팅·플래시딜·캠페인의 실제 쇼피 판매자센터 자동 실행과 실시간 AI 트렌드 크롤링은 <strong>2단계 쇼피 API 연동 예정(현재 시뮬레이션·예약 큐 관리)</strong>입니다.</p>
         </details>
       </div>
     </section>
@@ -507,6 +681,7 @@
           <a href="#workspace" data-tab-link="localize">AI 현지화 카피</a>
           <a href="#workspace" data-tab-link="creative">숏폼·썸네일</a>
           <a href="#workspace" data-tab-link="bulk">⚡ 원클릭 대량 소싱</a>
+          <a href="#workspace" data-tab-link="ops">📊 운영·트렌드</a>
         </div>
         <div>
           <h4>서비스</h4>
@@ -522,7 +697,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 원철프로그램연구소 · 쇼피메이트 AI v1.1.0</span>
+      <span>© 2026 원철프로그램연구소 · 쇼피메이트 AI v1.2.0</span>
       <span>※ 쇼피메이트 AI는 Shopee 공식 서비스가 아닌 독립 프로토타입이며, 요율·환율은 참고용 기본값입니다.</span>
     </div>
   </footer>
@@ -534,13 +709,20 @@
       <div class="modal-head">
         <div>
           <h3 id="modalPricingTitle">요금제 안내</h3>
-          <p>v1.1.0 프로토타입 · 실제 결제는 아직 연동되어 있지 않습니다.</p>
+          <p>v1.2.0 프로토타입 · 실제 결제는 아직 연동되어 있지 않습니다. 월간 / 연간(15% 할인) 토글로 요금을 비교해 보세요.</p>
         </div>
         <button class="icon-btn" type="button" data-close="modalPricing" aria-label="닫기">✕</button>
       </div>
       <div class="modal-body">
+        <div class="billing-toggle" role="group" aria-label="결제 주기 선택 (요금제 모달)">
+          <button class="billing-btn" type="button" data-billing="monthly" aria-pressed="false">월간 결제</button>
+          <button class="billing-btn is-active" type="button" data-billing="yearly" aria-pressed="true">연간 결제 <span class="billing-save">15% 할인</span></button>
+        </div>
         <div class="plans plans-modal" id="pricingModalPlans"></div>
-        <div id="bulkAddonModal"></div>
+        <div class="addon-grid" id="addonGridModal">
+          <div id="bulkAddonModal"></div>
+          <div id="videoAddonModal"></div>
+        </div>
         <div class="pricing-note">
           <p><strong>안내</strong> — 표시된 가격은 출시 예정 요금제이며 현재 결제(PG) 연동은 미구현입니다. 도입 문의·사전 신청: <a href="mailto:uuyt77@naver.com">uuyt77@naver.com</a></p>
           <button class="btn btn-orange" id="btnInquiryModal" type="button">사전 신청 / 도입 문의</button>
@@ -624,12 +806,13 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=1.1.0"></script>
-  <script src="js/l10n.js?v=1.1.0"></script>
-  <script src="js/calculator.js?v=1.1.0"></script>
-  <script src="js/localize.js?v=1.1.0"></script>
-  <script src="js/creative.js?v=1.1.0"></script>
-  <script src="js/bulk.js?v=1.1.0"></script>
-  <script src="js/app.js?v=1.1.0"></script>
+  <script src="js/data.js?v=1.2.0"></script>
+  <script src="js/l10n.js?v=1.2.0"></script>
+  <script src="js/calculator.js?v=1.2.0"></script>
+  <script src="js/localize.js?v=1.2.0"></script>
+  <script src="js/creative.js?v=1.2.0"></script>
+  <script src="js/bulk.js?v=1.2.0"></script>
+  <script src="js/ops.js?v=1.2.0"></script>
+  <script src="js/app.js?v=1.2.0"></script>
 </body>
 </html>

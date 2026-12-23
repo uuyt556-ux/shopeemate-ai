@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.1.0 — Canvas 기반 1:1 썸네일 · 9:16 숏폼 카드 */
+/* 쇼피메이트 AI v1.2.0 — Canvas 기반 1:1 썸네일 · 9:16 숏폼 카드 */
 (function () {
   const S = window.SM;
   const FONT = "'Pretendard','Noto Sans KR','Liberation Sans','Noto Sans CJK KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif";
@@ -292,5 +292,172 @@
     setTimeout(() => { if (blob) URL.revokeObjectURL(url); a.remove(); }, 2500);
   }
 
-  S.creative = { SAMPLES, initSamples, setSample, setImageFromFile, renderAll, downloadPng, state };
+  /* ───── 10초 모션 영상 미리보기 (.webm · Canvas + MediaRecorder · API 비용 0원) ───── */
+  function easeOutCubic(t) { const x = Math.min(1, Math.max(0, t)); return 1 - Math.pow(1 - x, 3); }
+  function easeOutBack(t) { const x = Math.min(1, Math.max(0, t)); const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+  function seg(t, a, b) { return Math.min(1, Math.max(0, (t - a) / (b - a))); }
+
+  function drawMotionFrame(canvas, t, data) {
+    const ctx = canvas.getContext('2d');
+    const W = 1080, H = 1080;
+    const k = canvas.width / W;
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#fff7ed'); bg.addColorStop(0.5, '#ffffff'); bg.addColorStop(1, '#eff6ff');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const drift = Math.sin(t * Math.PI) * 24;
+    ctx.fillStyle = 'rgba(249,115,22,.10)'; ctx.beginPath(); ctx.arc(1010 - drift, 60 + drift * 0.5, 190, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(59,130,246,.08)'; ctx.beginPath(); ctx.arc(40 + drift, 1040 - drift * 0.5, 170, 0, Math.PI * 2); ctx.fill();
+
+    /* 브랜드 페이드 인 */
+    const brandA = easeOutCubic(seg(t, 0, 0.18));
+    ctx.save(); ctx.globalAlpha = brandA; drawBrand(ctx, 64, 44, 1); ctx.restore();
+
+    /* 할인 배지 팝 등장 */
+    const badgeT = seg(t, 0.18, 0.42);
+    if (String(data.badge || '').trim() && badgeT > 0) {
+      ctx.save();
+      const sc = 0.5 + 0.5 * easeOutBack(badgeT);
+      ctx.globalAlpha = Math.min(1, badgeT * 2);
+      ctx.translate(1016, 78); ctx.scale(sc, sc); ctx.translate(-1016, -78);
+      drawBadge(ctx, data.badge, 1016, 42, 1);
+      ctx.restore();
+    }
+
+    /* 상품 이미지 — 부드러운 줌인 (1.02 → 1.14) */
+    const ix = 64, iy = 132, iw = 952, ih = 478;
+    const appear = easeOutCubic(seg(t, 0, 0.3));
+    ctx.save();
+    ctx.globalAlpha = appear;
+    ctx.shadowColor = 'rgba(15,30,54,.18)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 14;
+    fillRR(ctx, ix, iy, iw, ih, 40, '#fff');
+    ctx.restore();
+    if (state.img) {
+      ctx.save();
+      rr(ctx, ix + 8, iy + 8, iw - 16, ih - 16, 34); ctx.clip();
+      const iw0 = state.img.naturalWidth || state.img.width, ih0 = state.img.naturalHeight || state.img.height;
+      if (iw0 && ih0) {
+        const zoom = 1.02 + 0.12 * t;
+        const cw = iw - 16, ch = ih - 16;
+        const scale = Math.max(cw / iw0, ch / ih0) * zoom;
+        const dw = iw0 * scale, dh = ih0 * scale;
+        ctx.drawImage(state.img, ix + 8 + (cw - dw) / 2, iy + 8 + (ch - dh) / 2, dw, dh);
+      }
+      ctx.restore();
+    } else {
+      fillRR(ctx, ix + 8, iy + 8, iw - 16, ih - 16, 34, '#f1f5f9');
+    }
+
+    /* 메인 카피 슬라이드 업 */
+    const hT = easeOutCubic(seg(t, 0.22, 0.5));
+    ctx.save(); ctx.globalAlpha = hT; ctx.translate(0, (1 - hT) * 36);
+    drawHeadline(ctx, data.headline, 64, 706, 760, 2, 62, 1.16, NAVY, 800);
+    ctx.restore();
+
+    /* 가격 등장 */
+    const pT = easeOutCubic(seg(t, 0.45, 0.68));
+    ctx.save(); ctx.globalAlpha = pT; ctx.translate(0, (1 - pT) * 28);
+    ctx.font = '900 96px ' + FONT; ctx.fillStyle = ORANGE; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(String(data.price || ''), 64, 932);
+    ctx.restore();
+
+    /* 서브 카피 */
+    const sT = easeOutCubic(seg(t, 0.62, 0.8));
+    if (data.sub) {
+      ctx.save(); ctx.globalAlpha = sT;
+      ctx.font = '500 31px ' + FONT; ctx.fillStyle = MUTED;
+      ctx.fillText(wrapLines(ctx, data.sub, 950, 1)[0], 66, 986);
+      ctx.restore();
+    }
+
+    /* CTA 버튼 */
+    const cT = easeOutCubic(seg(t, 0.72, 0.9));
+    if (cT > 0) {
+      ctx.save(); ctx.globalAlpha = cT;
+      ctx.font = '700 30px ' + FONT;
+      const ctaText = 'Shop Now →';
+      const cw = ctx.measureText(ctaText).width + 64;
+      fillRR(ctx, W - 64 - cw, 886, cw, 68, 34, NAVY);
+      ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle';
+      ctx.fillText(ctaText, W - 64 - cw + 32, 886 + 35);
+      ctx.restore();
+    }
+
+    /* 하단 바 + 진행 바 */
+    ctx.fillStyle = LINE; ctx.fillRect(64, 1020, W - 128, 2);
+    ctx.font = '500 22px ' + FONT; ctx.fillStyle = '#94a3b8'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('쇼피메이트 AI · ' + (data.durationLabel || '10초') + ' 모션 미리보기 (.webm) · API 비용 0원', 64, 1054);
+    fillRR(ctx, 64, 1008, W - 128, 8, 4, '#e2e8f0');
+    fillRR(ctx, 64, 1008, Math.max(4, (W - 128) * Math.min(1, Math.max(0, t))), 8, 4, ORANGE);
+  }
+
+  function pickMotionMime() {
+    if (typeof window.MediaRecorder === 'undefined') return '';
+    const cands = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    for (let i = 0; i < cands.length; i++) {
+      try { if (MediaRecorder.isTypeSupported(cands[i])) return cands[i]; } catch (e) { /* ignore */ }
+    }
+    return '';
+  }
+  function isMotionSupported() {
+    try {
+      if (typeof window.MediaRecorder === 'undefined') return false;
+      const cv = document.createElement('canvas');
+      if (typeof cv.captureStream !== 'function') return false;
+      return !!pickMotionMime();
+    } catch (e) { return false; }
+  }
+
+  /* Canvas + MediaRecorder로 durationSec 길이의 .webm 애니메이션을 실시간 녹화 */
+  async function recordMotionVideo(canvas, data, durationSec, onProgress) {
+    const mime = pickMotionMime();
+    if (!mime) throw new Error('이 브라우저에서는 MediaRecorder(.webm) 영상 녹화를 지원하지 않습니다');
+    const dur = Math.max(1, Number(durationSec) || 10);
+    const payload = Object.assign({ durationLabel: dur + '초' }, data || {});
+    drawMotionFrame(canvas, 0, payload);
+    let stream, rec;
+    try {
+      stream = canvas.captureStream(30);
+      rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3500000 });
+    } catch (e) {
+      throw new Error('이 브라우저에서는 캔버스 영상 녹화를 시작할 수 없습니다');
+    }
+    const chunks = [];
+    const done = new Promise((resolve, reject) => {
+      rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = () => resolve(new Blob(chunks, { type: 'video/webm' }));
+      rec.onerror = () => reject(new Error('MediaRecorder 녹화 중 오류가 발생했습니다'));
+    });
+    try { rec.start(200); } catch (e) { throw new Error('영상 녹화를 시작하지 못했습니다'); }
+    const start = performance.now();
+    await new Promise((resolve) => {
+      let finished = false;
+      const finish = () => { if (!finished) { finished = true; resolve(); } };
+      const guard = setTimeout(finish, dur * 1000 + 400);
+      function loop(now) {
+        if (finished) return;
+        const elapsed = (now - start) / 1000;
+        const t = Math.min(1, elapsed / dur);
+        drawMotionFrame(canvas, t, payload);
+        if (onProgress) onProgress(t);
+        if (elapsed >= dur) { clearTimeout(guard); finish(); return; }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    });
+    drawMotionFrame(canvas, 1, payload);
+    await new Promise(r => setTimeout(r, 150));
+    try { if (rec.state !== 'inactive') rec.stop(); } catch (e) { /* ignore */ }
+    const blob = await done;
+    try { stream.getTracks().forEach(tr => tr.stop()); } catch (e) { /* ignore */ }
+    if (!blob || !blob.size) throw new Error('생성된 영상 데이터가 비어 있습니다');
+    return { blob, mime, durationSec: dur };
+  }
+
+  S.creative = {
+    SAMPLES, initSamples, setSample, setImageFromFile, renderAll, downloadPng, state,
+    drawMotionFrame, isMotionSupported, recordMotionVideo, pickMotionMime
+  };
 })();

@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.1.0 — 앱 로직 (탭, 마진 계산기, CSV, 현지화, 크리에이터, 설정, 모달, 대량 소싱) */
+/* 쇼피메이트 AI v1.2.0 — 앱 로직 (탭, 마진 계산기, CSV, 현지화, 크리에이터, 설정, 모달, 대량 소싱, 운영·트렌드 연동) */
 (function () {
   const S = window.SM;
   const C = S.calc;
@@ -14,6 +14,15 @@
   let batch = null;            // { fileName, products, errors }
   let locResults = {};         // code → result
   let toastTimer = null;
+  let billing = 'yearly';      // 'monthly' | 'yearly' (기본: 연간 15% 할인)
+
+  function loadBilling() {
+    try { const v = localStorage.getItem(S.BILLING_KEY); if (v === 'monthly' || v === 'yearly') return v; } catch (e) { /* ignore */ }
+    return 'yearly';
+  }
+  function saveBilling() {
+    try { localStorage.setItem(S.BILLING_KEY, billing); } catch (e) { /* ignore */ }
+  }
 
   /* ───────── 설정 로드/저장 ───────── */
   function defaultSettings() {
@@ -122,6 +131,7 @@
     });
     if (name === 'creative') renderCreative();
     if (name === 'bulk' && S.bulk) S.bulk.onShow();
+    if (name === 'ops' && S.ops) S.ops.onShow();
   }
   function bindTabs() {
     $$('.tab-btn').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
@@ -282,7 +292,7 @@
     $('btnExportCsv').addEventListener('click', () => {
       const products = (batch && batch.products.length) ? batch.products : [readProduct()];
       const rows = C.exportRows(products, settings);
-      C.downloadText('shopeemate-shopee-reference-v1.1.0.csv', C.toCsv(rows), 'text/csv');
+      C.downloadText('shopeemate-shopee-reference-v1.2.0.csv', C.toCsv(rows), 'text/csv');
       toast('쇼피 참고용 CSV를 내보냈습니다 (' + products.length + '개 상품 × 8개국)');
     });
     updateCsvStatus();
@@ -439,12 +449,23 @@
   }
   function renderCreative() {
     if (!S.creative || !S.creative.state.sampleImgs) return;
-    S.creative.renderAll(creativeData());
+    const data = creativeData();
+    S.creative.renderAll(data);
+    const mc = $('cvMotion');
+    if (mc && S.creative.drawMotionFrame) {
+      const durLabel = (Number($('crDuration') ? $('crDuration').value : 10) === 5) ? '5초' : '10초';
+      S.creative.drawMotionFrame(mc, 0.92, Object.assign({ durationLabel: durLabel }, data));
+    }
   }
   function bindCreative() {
     const rerender = () => renderCreative();
     ['crHeadline', 'crPrice', 'crBadge', 'crSub'].forEach(id => {
       const el = $(id); if (el) { el.addEventListener('input', rerender); el.addEventListener('change', rerender); }
+    });
+    if ($('crDuration')) $('crDuration').addEventListener('change', () => {
+      const dur = Number($('crDuration').value) === 5 ? 5 : 10;
+      const b = $('btnRenderVideo'); if (b) b.textContent = '🎬 ' + dur + '초 모션 영상 미리보기/저장 (.webm)';
+      renderCreative();
     });
     $$('.sample-img-btn').forEach(b => b.addEventListener('click', () => {
       $$('.sample-img-btn').forEach(x => x.classList.remove('is-active'));
@@ -464,37 +485,123 @@
       e.target.value = '';
     });
     $('btnRenderCreative').addEventListener('click', () => { renderCreative(); toast('미리보기를 다시 그렸습니다'); });
-    $('btnDlSquare').addEventListener('click', async () => { await S.creative.downloadPng($('cvSquare'), 'shopeemate-thumbnail-1x1-v1.1.0.png'); toast('1:1 썸네일 PNG를 저장했습니다'); });
-    $('btnDlTall').addEventListener('click', async () => { await S.creative.downloadPng($('cvTall'), 'shopeemate-shortcard-9x16-v1.1.0.png'); toast('9:16 숏폼 카드 PNG를 저장했습니다'); });
+    $('btnDlSquare').addEventListener('click', async () => { await S.creative.downloadPng($('cvSquare'), 'shopeemate-thumbnail-1x1-v1.2.0.png'); toast('1:1 썸네일 PNG를 저장했습니다'); });
+    $('btnDlTall').addEventListener('click', async () => { await S.creative.downloadPng($('cvTall'), 'shopeemate-shortcard-9x16-v1.2.0.png'); toast('9:16 숏폼 카드 PNG를 저장했습니다'); });
+
+    /* 10초 모션 영상 미리보기/저장 (.webm · Canvas + MediaRecorder) */
+    let motionBlob = null, motionUrl = null;
+    const btnVideo = $('btnRenderVideo');
+    if (btnVideo) {
+      btnVideo.addEventListener('click', async () => {
+        const status = $('motionStatus');
+        if (!S.creative.isMotionSupported()) {
+          if (status) { status.hidden = false; status.textContent = '⚠️ 이 브라우저에서는 MediaRecorder 영상 녹화를 지원하지 않아 .webm 저장을 사용할 수 없습니다. 최신 Chrome/Edge에서 다시 시도해 주세요. (1:1 · 9:16 PNG 저장은 정상 동작)'; }
+          toast('이 브라우저는 MediaRecorder(.webm)를 지원하지 않습니다 — PNG 저장은 정상 사용할 수 있습니다', 3200);
+          return;
+        }
+        const dur = Number($('crDuration') ? $('crDuration').value : 10) === 5 ? 5 : 10;
+        const canvas = $('cvMotion');
+        if (!canvas) return;
+        const oldLabel = btnVideo.textContent;
+        btnVideo.disabled = true;
+        if ($('btnDlWebm')) $('btnDlWebm').disabled = true;
+        if ($('motionPreview')) $('motionPreview').hidden = true;
+        if (status) { status.hidden = false; status.textContent = '🎬 ' + dur + '초 모션 영상을 브라우저에서 녹화 중…'; }
+        try {
+          const res = await S.creative.recordMotionVideo(canvas, creativeData(), dur, (t) => {
+            if (status) status.textContent = '🎬 모션 영상 녹화 중… ' + Math.round(t * 100) + '% (' + dur + '초 중 ' + (t * dur).toFixed(1) + '초)';
+          });
+          if (motionUrl) { try { URL.revokeObjectURL(motionUrl); } catch (e) { /* ignore */ } }
+          motionBlob = res.blob;
+          motionUrl = URL.createObjectURL(res.blob);
+          const v = $('motionPreview');
+          if (v) { v.src = motionUrl; v.hidden = false; v.muted = true; v.loop = true; try { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* ignore */ } }
+          if ($('btnDlWebm')) $('btnDlWebm').disabled = false;
+          btnVideo.dataset.lastDuration = String(dur);
+          if (status) status.textContent = '✅ ' + dur + '초 모션 영상(.webm)이 생성되었습니다 (' + Math.round(res.blob.size / 1024) + 'KB) — 위 영상에서 미리보기 재생, 아래 「.webm 저장」 버튼으로 다운로드하세요. (Canvas + MediaRecorder · API 비용 0원)';
+          toast(dur + '초 모션 영상(.webm)을 생성했습니다');
+        } catch (err) {
+          if (status) status.textContent = '⚠️ 영상 생성 중 오류가 발생했습니다: ' + (err && err.message ? err.message : String(err)) + ' — 1:1 · 9:16 PNG 저장은 정상 동작합니다.';
+          toast('영상 생성에 실패했습니다 — PNG 저장은 정상 동작합니다', 3000);
+        } finally {
+          btnVideo.disabled = false;
+          btnVideo.textContent = oldLabel;
+        }
+      });
+    }
+    if ($('btnDlWebm')) {
+      $('btnDlWebm').addEventListener('click', () => {
+        if (!motionBlob) { toast('먼저 모션 영상을 생성하세요'); return; }
+        const dur = btnVideo && btnVideo.dataset.lastDuration ? btnVideo.dataset.lastDuration : '10';
+        const url = motionUrl || URL.createObjectURL(motionBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'shopeemate-promo-' + dur + 's-v1.2.0.webm';
+        document.body.appendChild(a); a.click();
+        setTimeout(() => a.remove(), 1500);
+        toast('.webm 모션 영상을 저장했습니다 (' + dur + '초)');
+      });
+    }
 
     S.creative.initSamples().then(renderCreative).catch(() => {});
   }
 
-  /* ───────── 요금제 ───────── */
-  function planHtml(p) {
-    const cls = 'plan' + (p.id === 'starter' ? ' is-featured' : '') + (p.addon ? ' is-addon' : '');
-    const btnCls = p.id === 'starter' ? 'btn-primary' : (p.addon ? 'btn-orange' : 'btn-outline');
-    return '<article class="' + cls + '">' +
+  /* ───────── 요금제 (v1.2.0 — 월간/연간 토글 + BUSINESS) ───────── */
+  const ROCKET_SVG = '<svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">' +
+    '<defs><linearGradient id="bizRocketG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>' +
+    '<rect width="64" height="64" rx="18" fill="url(#bizRocketG)"/>' +
+    '<path d="M32 10c7.6 4.8 11.2 11.6 11.2 20L39 35.2H25L20.8 30C20.8 21.6 24.4 14.8 32 10z" fill="#fff"/>' +
+    '<circle cx="32" cy="23.5" r="4.3" fill="#3b82f6"/>' +
+    '<path d="M20.8 30 13 33.8l5.8 2.4L20.8 30zM43.2 30 51 33.8l-5.8 2.4L43.2 30z" fill="#dbeafe"/>' +
+    '<path d="M27.5 35.2h9l-1.8 5.6h-5.4l-1.8-5.6z" fill="#bfdbfe"/>' +
+    '<path d="M32 44.5c2.2 3.1 5.8 4.2 8.4 4.2-1.1 4.2-5 6.3-8.4 6.3s-7.3-2.1-8.4-6.3c2.6 0 6.2-.4 8.4-4.2z" fill="#fbbf24"/>' +
+    '</svg>';
+  function wonComma(n) { return '₩' + Number(n).toLocaleString('en-US'); }
+  function planPriceHtml(p, bill) {
+    if (!p.monthly) {
+      return '<div class="plan-price">0원</div><div class="plan-period">' + p.period + '</div>';
+    }
+    const yearly = bill === 'yearly';
+    const shown = yearly ? p.yearly : p.monthly;
+    const strike = yearly ? '<div class="plan-strike">' + wonComma(p.monthly) + '</div>' : '';
+    const save = yearly ? '<span class="plan-save">15% 할인 적용!</span>' : '';
+    const period = yearly ? '/ 월 (연간 결제 · VAT 별도)' : '/ 월 (월간 결제 · VAT 별도)';
+    return strike +
+      '<div class="plan-price">' + wonComma(shown) + '</div>' +
+      '<div class="plan-period">' + period + '</div>' +
+      save;
+  }
+  function planHtml(p, bill) {
+    const cls = 'plan' + (p.id === 'starter' ? ' is-featured' : '') + (p.id === 'business' ? ' is-business' : '');
+    const btnCls = (p.id === 'starter' || p.id === 'business') ? 'btn-primary' : 'btn-outline';
+    const icon = p.icon === 'rocket'
+      ? '<div class="plan-ico ico-svg">' + ROCKET_SVG + '</div>'
+      : '<div class="plan-ico" aria-hidden="true">' + p.icon + '</div>';
+    const specs = p.specs
+      ? '<div class="plan-specs">' + p.specs.map(([k, v]) => '<div><span>' + k + '</span><strong>' + v + '</strong></div>').join('') + '</div>'
+      : '';
+    const featTitle = p.featTitle ? '<p class="plan-feat-title">' + p.featTitle + '</p>' : '';
+    return '<article class="' + cls + '" data-plan-card="' + p.id + '">' +
       (p.badge ? '<span class="plan-badge">' + p.badge + '</span>' : '') +
-      '<div class="plan-ico" aria-hidden="true">' + p.icon + '</div>' +
+      icon +
       '<h3>' + p.name + '</h3>' +
       '<p class="plan-desc">' + p.desc + '</p>' +
-      '<div class="plan-price">' + p.price + '</div>' +
-      '<div class="plan-period">' + p.period + '</div>' +
+      '<div class="plan-price-wrap">' + planPriceHtml(p, bill) + '</div>' +
+      specs +
+      featTitle +
       '<ul>' + p.features.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
       '<button class="btn ' + btnCls + ' btn-block" type="button" data-plan="' + p.id + '">' + p.cta + '</button>' +
       '</article>';
   }
   function renderPlans() {
-    const html = S.PLANS.map(planHtml).join('');
+    const html = S.PLANS.map(p => planHtml(p, billing)).join('');
     $('pricingSectionPlans').innerHTML = html;
     $('pricingModalPlans').innerHTML = html;
-    $$('[data-plan]').forEach(btn => btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-plan');
-      if (id === 'free') { closeModal('modalPricing'); switchTab('margin'); const el = $('workspace'); if (el) el.scrollIntoView({ behavior: 'smooth' }); toast('FREE 플랜 — 지금 바로 무료로 체험할 수 있습니다'); }
-      else if (id === 'addon') toast('애드온은 2단계 오픈 예정입니다. 사전 신청: uuyt77@naver.com');
-      else toast(btn.textContent + ' — 프로토타입에서는 결제 없이 모든 기능을 무료로 체험할 수 있습니다');
-    }));
+    $$('.billing-btn').forEach(b => {
+      const on = b.getAttribute('data-billing') === billing;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   }
   function bindPricing() {
     $('btnHeroPricing').addEventListener('click', () => openModal('modalPricing'));
@@ -505,6 +612,43 @@
     };
     $('btnInquiry').addEventListener('click', inquiry);
     $('btnInquiryModal').addEventListener('click', inquiry);
+    /* 월간/연간 토글 + 플랜 버튼 (섹션·모달 공용 이벤트 위임) */
+    document.addEventListener('click', (e) => {
+      const billBtn = e.target.closest('.billing-btn');
+      if (billBtn) {
+        const next = billBtn.getAttribute('data-billing') === 'monthly' ? 'monthly' : 'yearly';
+        if (next !== billing) {
+          billing = next; saveBilling(); renderPlans();
+          toast(billing === 'yearly' ? '연간 결제 선택 — 15% 할인 적용 월 요금으로 표시합니다' : '월간 결제 선택 — 월간 정가로 표시합니다');
+        }
+        return;
+      }
+      const planBtn = e.target.closest('[data-plan]');
+      if (planBtn) {
+        const id = planBtn.getAttribute('data-plan');
+        if (id === 'free') {
+          closeModal('modalPricing'); switchTab('margin');
+          const el = $('workspace'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' });
+          toast('FREE 플랜 — 지금 바로 무료로 체험할 수 있습니다');
+        } else {
+          toast(planBtn.textContent.trim() + ' — 프로토타입에서는 결제 없이 모든 기능을 무료로 체험할 수 있습니다 (도입 문의: uuyt77@naver.com)', 3200);
+        }
+      }
+    });
+  }
+
+  /* ───────── 운영·트렌드 → 마진 탭 연동 ───────── */
+  function sendToMargin(product) {
+    if (!product) return;
+    setProduct({
+      name: product.name || '', costKrw: num(product.costKrw), weightG: Math.max(1, num(product.weightG, 1)),
+      domesticKrw: num(product.domesticKrw, 3000), packingKrw: num(product.packingKrw, 500),
+      targetMarginPct: num(product.targetMarginPct, 20), discountPct: num(product.discountPct, 15)
+    });
+    switchTab('margin');
+    renderMargin();
+    const el = $('workspace'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' });
+    toast('마진 계산기로 보냈습니다: ' + (product.name || '상품'));
   }
 
   /* ───────── 설정 모달 ───────── */
@@ -581,22 +725,24 @@
   function init() {
     settings = loadSettings();
     gemini = loadGemini();
+    billing = loadBilling();
     restoreInputs();
     bindTabs(); bindModal(); bindMargin(); bindCsv(); bindLocalize(); bindCreative(); bindPricing(); bindSettings();
     if (S.bulk) S.bulk.init();
     renderPlans();
     renderMargin();
     updateModeUI();
+    if (S.ops) S.ops.init();
     const navLinks = $$('.nav-links a');
     navLinks.forEach(a => a.addEventListener('click', () => {}));
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-
   S.app = {
-    switchTab, renderMargin, openModal, closeModal, toast, copyText,
-    getState: () => ({ settings, gemini, current, batch }),
+    switchTab, renderMargin, openModal, closeModal, toast, copyText, sendToMargin,
+    getState: () => ({ settings, gemini, current, batch, billing }),
     openSettings: openSettingsModal
   };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

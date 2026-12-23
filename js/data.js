@@ -1,10 +1,12 @@
-/* 쇼피메이트 AI v1.1.0 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱) */
+/* 쇼피메이트 AI v1.2.0 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 운영·트렌드) */
 window.SM = window.SM || {};
 
-SM.VERSION = '1.1.0';
+SM.VERSION = '1.2.0';
 SM.SETTINGS_KEY = 'shopeemate.settings.v1';
 SM.GEMINI_KEY = 'shopeemate.gemini.v1';
 SM.INPUTS_KEY = 'shopeemate.inputs.v1';
+SM.OPS_KEY = 'shopeemate.ops.v1';
+SM.BILLING_KEY = 'shopeemate.billing.v1';
 
 /* 기준일: 2026-12-23
  * 환율: open.er-api.com (2026-12-23 00:02 UTC) — 1 현지통화 = X KRW
@@ -96,7 +98,7 @@ SM.BULK_ADDON = {
   name: '원클릭 AI 대량 소싱',
   badges: ['★ 추천', '부가 서비스', '월간 구독'],
   tagline: 'AI 이미지 생성부터 상품 등록 준비까지 원클릭으로 완성!',
-  desc: '월간 상품 등록권으로 매달 필요한 만큼 사용하세요. 유료 플랜(STARTER/PRO) 구독자 전용 부가 서비스입니다.',
+  desc: '월간 상품 등록권으로 매달 필요한 만큼 사용하세요. 유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스입니다.',
   features: ['AI 이미지 자동 생성', '상품 정보 자동 작성', '원클릭 AI 대량 등록', '반자동 소싱 AI 이미지 생성'],
   basePrice: '₩80,000~',
   period: '/ 월 (VAT 별도)',
@@ -109,35 +111,87 @@ SM.BULK_ADDON = {
   cta: '사전 신청 / 도입 문의'
 };
 
-/* 요금제 (프로토타입 — 결제 미연동) */
+/* 보라색 글로우 부가 서비스 카드 — AI 상품 비디오 생성 (월간 비디오 생성권, 실결제 미연동) */
+SM.VIDEO_ADDON = {
+  name: 'AI 상품 비디오 생성',
+  badges: ['🎬 NEW', '부가 서비스', '월간 구독'],
+  tagline: '상품 이미지 한 장으로 10초 AI 홍보 영상을 자동 생성!',
+  desc: '월간 비디오 생성권으로 매달 필요한 만큼 사용하세요. 유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스입니다.',
+  features: ['AI 홍보 영상 자동 생성', 'Shopee Global SKU 상품 비디오 영역에 자동 등록'],
+  basePrice: '₩95,000~',
+  period: '/ 월 (VAT 별도)',
+  quotas: [
+    { count: 10, price: 95000 },
+    { count: 30, price: 240000 },
+    { count: 50, price: 370000 }
+  ],
+  cta: '사전 신청 / 도입 문의'
+};
+
+/* 요금제 (프로토타입 — 결제 미연동). 연간 = 월간 정가의 15% 할인된 월 환산 금액 */
 SM.PLANS = [
   {
-    id: 'free', name: 'FREE', icon: '★', price: '0원', period: '평생 무료',
+    id: 'free', name: 'FREE', icon: '★', badge: null,
     desc: '마진 계산 무제한 · AI 월 5회 체험',
-    badge: null,
-    features: ['8개국 마진 계산 무제한', 'CSV 샘플·참고용 내보내기', 'AI 현지화 카피 월 5회 체험', '썸네일 1:1 · 9:16 무료 렌더'],
+    monthly: 0, yearly: 0, period: '평생 무료',
+    features: ['8개국 마진 계산 무제한', 'CSV 샘플·참고용 내보내기', 'AI 현지화 카피 월 5회 체험', '썸네일 1:1 · 9:16 무료 렌더', '무료 모션 미리보기(.webm) 5초/10초'],
     cta: '무료로 시작하기'
   },
   {
-    id: 'starter', name: 'STARTER', icon: '⚡', price: '월 29,000원', period: '월간 구독',
+    id: 'starter', name: 'STARTER', icon: '⚡', badge: '추천',
     desc: '가볍게 시작하는 셀러',
-    badge: '추천',
+    monthly: 29000, yearly: 24650,
     features: ['8개국 마진 계산 · CSV 일괄 변환', 'AI 현지화 100건/월', '내 Gemini API 키(BYO) 연결', '썸네일·숏폼 카드 무제한', '요율 설정 저장(브라우저)'],
     cta: 'STARTER 선택하기'
   },
   {
-    id: 'pro', name: 'PRO', icon: '♛', price: '월 59,000원', period: '월간 구독',
+    id: 'pro', name: 'PRO', icon: '♛', badge: null,
     desc: '본격적인 마스터 셀러',
-    badge: null,
-    features: ['AI 현지화 500건/월', '대량 일괄 처리 (CSV 100건+)', '우선 기능 업데이트', '애드온 크레딧 10% 할인'],
+    monthly: 59000, yearly: 50150,
+    features: ['AI 현지화 500건/월', '대량 일괄 처리 (CSV 100건+)', '우선 기능 업데이트', '부가 서비스 10% 할인'],
     cta: 'PRO 선택하기'
   },
   {
-    id: 'addon', name: '애드온', icon: '🎬', price: '9,900원~', period: '크레딧팩',
-    desc: '10초 영상 · 이미지 크레딧',
-    badge: '2단계 예정',
-    addon: true,
-    features: ['10초 AI 홍보 영상 1건', '1:1 · 9:16 이미지 크레딧', '크레딧 소진형 · 유료 플랜 전용', '실제 AI 영상 생성은 2단계 오픈 예정'],
-    cta: '사전 신청하기'
+    id: 'business', name: 'BUSINESS', icon: 'rocket', badge: null,
+    desc: '대규모 운영을 위한 엔터프라이즈',
+    monthly: 196800, yearly: 166400,
+    specs: [['지원 지역', '8개국 전체 지역'], ['주문 수집', '무제한'], ['반자동 소싱', '750건/월']],
+    featTitle: '모든 기능 포함',
+    features: ['통합 대시보드', '상품 매입가 관리', '스마트 마진 계산', '대량 할인 및 캠페인 기능', '자동 부스팅 기능', '플래시딜 자동화 기능', 'AI 트렌드 상품 탐색 기능'],
+    cta: 'BUSINESS 선택하기'
   }
+];
+
+/* ───── 운영·트렌드 (v1.2.0) — BUSINESS 7개 기능 실사용 프로토타입 (브라우저 localStorage) ───── */
+SM.OPS_SAMPLES = {
+  purchases: [
+    { id: 'p1', name: '제주 조각 감귤 1kg', supplier: '제주 산지직송', costKrw: 8500, weightG: 1100, memo: '겨울 시즌 · 산지직송', domesticKrw: 3000, packingKrw: 500, targetMarginPct: 20 },
+    { id: 'p2', name: '수분 마스크팩 10매', supplier: '부산 코스메틱', costKrw: 4200, weightG: 260, memo: '뷰티 데일리 · 재구매 높음', domesticKrw: 2500, packingKrw: 300, targetMarginPct: 25 },
+    { id: 'p3', name: '접이식 캠핑 랜턴', supplier: '김해 캠핑몰', costKrw: 6900, weightG: 380, memo: '캠핑 시즌 · 수요 꾸준', domesticKrw: 2800, packingKrw: 400, targetMarginPct: 40 }
+  ],
+  boost: {
+    country: 'SG',
+    slots: [
+      { productId: 'p1', active: true },
+      { productId: 'p2', active: true },
+      { productId: 'p3', active: false },
+      { productId: '', active: false },
+      { productId: '', active: false }
+    ]
+  },
+  flash: { band: '20:00–22:00', discountPct: 15, stockQuota: 30, minMarginPct: 5 },
+  sim: { discountPct: 20, minMarginPct: 8 }
+};
+SM.FLASH_BANDS = ['00:00–02:00', '08:00–10:00', '12:00–14:00', '18:00–20:00', '20:00–22:00', '22:00–24:00'];
+SM.BOOST_INTERVAL_HOURS = 4;
+SM.BOOST_MAX_SLOTS = 5;
+
+/* AI 트렌드 상품 탐색 — 샘플 큐레이션 6종 (실시간 크롤링 아님 · 샘플 데이터 정직 표기) */
+SM.TREND_SAMPLES = [
+  { id: 't1', name: '실리콘 접이식 물병 750ml', category: 'living', categoryKo: '생활', countries: ['SG', 'MY'], costKrw: 3800, weightG: 240, features: '접이식으로 휴대 간편 / 식품용 실리콘 / 누수 방지 캡', reason: '싱가포르·말레이시아 친환경 리필 수요 증가' },
+  { id: 't2', name: '비건 수분 마스크팩 10매', category: 'beauty', categoryKo: '뷰티', countries: ['PH', 'VN'], costKrw: 4200, weightG: 260, features: '저자극 테스트 완료 / 보습 성분 가득 / 비건 포뮬러', reason: 'K-뷰티 데일리 마스크팩 재구매율 높음' },
+  { id: 't3', name: '미니 무선 손선풍기', category: 'digital', categoryKo: '디지털', countries: ['TH', 'VN'], costKrw: 5900, weightG: 310, features: '3단 풍속 / USB-C 충전 / 휴대용 스트랩', reason: '태국·베트남 연중 무더위 시즌 상시 수요' },
+  { id: 't4', name: '반려견 배변패드 50매', category: 'pet', categoryKo: '반려동물', countries: ['TW', 'MY'], costKrw: 5300, weightG: 900, features: '대용량 50매 / 흡수력 좋은 패드 / 레몬 향', reason: '대만·말레이시아 반려동물 소모품 반복 구매' },
+  { id: 't5', name: '캠핑 접이식 랜턴', category: 'living', categoryKo: '생활', countries: ['TH', 'MY'], costKrw: 6900, weightG: 380, features: '접이식으로 휴대 간편 / 방수 IPX4 / 무선 사용 가능', reason: '동남아 캠핑·아웃도어 트렌드 상승' },
+  { id: 't6', name: '저자극 톤업 선크림 SPF50', category: 'beauty', categoryKo: '뷰티', countries: ['TW', 'SG'], costKrw: 6400, weightG: 120, features: 'SPF50+ PA++++ / 저자극 / 워터프루프', reason: '대만·싱가포르 자외선 차단 K-스킨케어 인기' }
 ];
