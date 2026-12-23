@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.0.0 — Canvas 기반 1:1 썸네일 · 9:16 숏폼 카드 */
+/* 쇼피메이트 AI v1.1.0 — Canvas 기반 1:1 썸네일 · 9:16 숏폼 카드 */
 (function () {
   const S = window.SM;
   const FONT = "'Pretendard','Noto Sans KR','Liberation Sans','Noto Sans CJK KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif";

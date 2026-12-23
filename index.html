@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light only">
   <meta name="theme-color" content="#ffffff">
-  <title>쇼피메이트 AI — 8개국 쇼피 마진 계산 · AI 현지화 · 숏폼 썸네일</title>
-  <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기, AI 현지화 상품명·상세 카피, 10초 숏폼·썸네일 크리에이터. 쇼피 API 심사 없이 바로 체험하는 v1.0.0 프로토타입.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.0.0">
-  <link rel="stylesheet" href="css/styles.css?v=1.0.0">
+  <title>쇼피메이트 AI — 8개국 마진 계산 · AI 현지화 · 숏폼 썸네일 · 원클릭 대량 소싱</title>
+  <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기, AI 현지화 상품명·상세 카피, 10초 숏폼·썸네일 크리에이터, 원클릭 AI 대량 소싱(현지화 카피·1:1 썸네일·대량등록 CSV). 쇼피 API 심사 없이 바로 체험하는 v1.1.0 프로토타입.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.1.0">
+  <link rel="stylesheet" href="css/styles.css?v=1.1.0">
 </head>
 <body>
   <header class="site-nav" id="top">
@@ -26,6 +26,7 @@
         <a href="#workspace" data-tab-link="margin">마진 계산기</a>
         <a href="#workspace" data-tab-link="localize">AI 현지화</a>
         <a href="#workspace" data-tab-link="creative">숏폼·썸네일</a>
+        <a href="#workspace" data-tab-link="bulk">원클릭 대량 소싱</a>
         <a href="#pricing">요금제</a>
       </nav>
       <div class="nav-actions">
@@ -40,12 +41,13 @@
     <section class="hero">
       <div class="container hero-inner">
         <p class="hero-kicker">상품은 있는데, 8개국 가격·수수료 계산이 막막하시죠?</p>
-        <h1><span class="grad">쇼피메이트 AI</span>로<br>8개국 마진 계산부터 현지화·숏폼까지</h1>
+        <h1><span class="grad">쇼피메이트 AI</span>로<br>8개국 마진 계산부터 원클릭 대량 소싱·현지화·숏폼까지</h1>
         <p class="hero-sub">복잡한 크로스보더 계산을 <strong>하나의 웹앱</strong>으로 — 쇼피 API 심사 없이 지금 바로 체험하세요.</p>
         <div class="hero-checks" role="list">
           <span role="listitem">✅ 8개국 마진·판매가 자동 계산 + CSV</span>
           <span role="listitem">✅ AI 현지화 상품명·상세 카피 (6개 언어)</span>
           <span role="listitem">✅ 1:1 썸네일 · 9:16 숏폼 카드 무료 렌더</span>
+          <span role="listitem">⚡ <strong>원클릭 AI 대량 소싱</strong> — 5상품 한 번에 마진·현지화·썸네일·CSV</span>
           <span role="listitem">✅ 내 Gemini API 키(BYO) 연결 지원</span>
           <span role="listitem">✅ 내 PC·휴대폰에서 바로 실행, 설치 없음</span>
         </div>
@@ -53,7 +55,7 @@
           <a class="btn btn-primary btn-lg" href="#workspace">무료로 체험 시작하기 →</a>
           <button class="btn btn-outline btn-lg" id="btnHeroPricing" type="button">요금제 보기</button>
         </div>
-        <p class="hero-meta">v1.0.0 프로토타입 · 요율은 <strong>참고용 기본값</strong>(최신 공식 요율과 다를 수 있음 · 직접 수정 가능) · 결제 미연동</p>
+        <p class="hero-meta">v1.1.0 프로토타입 · 요율은 <strong>참고용 기본값</strong>(최신 공식 요율과 다를 수 있음 · 직접 수정 가능) · 결제 미연동</p>
       </div>
     </section>
 
@@ -62,8 +64,8 @@
       <div class="container">
         <div class="section-head center">
           <span class="eyebrow">WORKSPACE</span>
-          <h2>셀러가 매일 쓰는 도구 3가지</h2>
-          <p>마진 계산 → 현지화 카피 → 썸네일·숏폼 카드까지, 탭 하나로 이어서 처리하세요.</p>
+          <h2>셀러가 매일 쓰는 도구 4가지</h2>
+          <p>마진 계산 → AI 현지화 → 썸네일·숏폼 카드 → 원클릭 대량 소싱까지, 탭 하나로 이어서 처리하세요.</p>
         </div>
 
         <div class="tabbar" role="tablist" aria-label="쇼피메이트 AI 도구">
@@ -78,6 +80,10 @@
           <button class="tab-btn" role="tab" id="tab-creative" aria-controls="panel-creative" aria-selected="false" data-tab="creative" type="button">
             <span class="tab-ico">🎬</span>
             <span class="tab-txt"><strong>숏폼·썸네일 애드온</strong><small>1:1 · 9:16 PNG</small></span>
+          </button>
+          <button class="tab-btn" role="tab" id="tab-bulk" aria-controls="panel-bulk" aria-selected="false" data-tab="bulk" type="button">
+            <span class="tab-ico">⚡</span>
+            <span class="tab-txt"><strong>원클릭 대량 소싱</strong><small>AI 이미지·현지화·CSV</small></span>
           </button>
         </div>
 
@@ -293,7 +299,138 @@
             <span class="addon-ico">🎬</span>
             <div>
               <strong>10초 AI 홍보 영상은 2단계 애드온(크레딧팩 9,900원~) 오픈 예정입니다.</strong>
-              <p>위 카드는 브라우저 Canvas로 그리는 <b>무료 정적 카드</b>입니다. 실제 AI 동영상 생성(서버 API 비용 발생)은 v1.0.0 프로토타입에 포함되지 않았습니다.</p>
+              <p>위 카드는 브라우저 Canvas로 그리는 <b>무료 정적 카드</b>입니다. 실제 AI 동영상 생성(서버 API 비용 발생)은 v1.1.0 프로토타입에 포함되지 않았습니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 탭 4: 원클릭 대량 소싱 -->
+        <section class="panel" id="panel-bulk" role="tabpanel" aria-labelledby="tab-bulk" hidden>
+          <div class="bulk-notice" role="note">
+            <span class="bulk-notice-ico" aria-hidden="true">⚡</span>
+            <div>
+              <strong>원클릭 AI 대량 소싱 <span class="bulk-ver">v1.1.0</span> — AI 이미지 생성부터 상품 등록 준비까지 원클릭으로 완성!</strong>
+              <p>쇼피 오픈플랫폼 API 직접 등록·서버 기반 AI 실사 이미지 생성·월간 결제는 2단계 연동 예정입니다. 현재 v1.1.0은 브라우저에서 즉시 체험 가능한 대량 마진·현지화·썸네일 생성 + 대량등록용 CSV 파일 출력을 제공합니다.</p>
+            </div>
+          </div>
+
+          <div class="workspace-grid">
+            <div class="card form-card">
+              <div class="card-head">
+                <h3>⚡ 원클릭 AI 대량 소싱</h3>
+                <p>여러 상품을 한 번에 입력하고 버튼 한 번으로 ① 상품 정보 분석 → ② 8개국 마진·판매가 → ③ 현지화 카피 → ④ 1:1 썸네일까지 자동 생성합니다.</p>
+              </div>
+              <div class="field" style="margin-top:14px">
+                <span>① 상품 목록 (한 줄에 1개 · 형식: 상품명, 원가, 무게g, 카테고리, 특징)</span>
+                <textarea id="bulkInput" rows="9" placeholder="예: 제주 조각 감귤 1kg, 8500, 1100, 식품, 당도 높은 제주 감귤 / 산지직송 / 무농약 재배"></textarea>
+              </div>
+              <div class="sample-row">
+                <button class="chip-btn bulk-sample-btn" id="btnBulkSample5" type="button">⚡ 예시 5상품 불러오기</button>
+                <span class="hint inline">특징은 <b>/</b> 로 구분 · 카테고리: 식품·뷰티·패션·생활·디지털·키즈·반려동물·기타</span>
+              </div>
+              <div class="form-actions">
+                <label class="btn btn-outline btn-sm" for="bulkCsvFile" role="button" tabindex="0">⬆ CSV 업로드</label>
+                <input id="bulkCsvFile" type="file" accept=".csv,text/csv" hidden>
+                <button class="btn btn-outline btn-sm" id="btnBulkImportMargin" type="button">🧮 기존 마진 탭 상품 가져오기</button>
+                <button class="btn btn-ghost btn-sm" id="btnBulkClear" type="button">지우기</button>
+              </div>
+              <div class="field" style="margin-top:14px">
+                <span>타깃 국가 (다중 선택 · 기본 SG·PH·VN·TH)</span>
+                <div class="chips" id="bulkCountries"></div>
+                <div class="chip-tools">
+                  <button class="link-btn" id="btnBulkAllCountries" type="button">전체 8개국</button>
+                  <button class="link-btn" id="btnBulkDefaultCountries" type="button">기본 4개국(SG·PH·VN·TH)</button>
+                </div>
+              </div>
+              <div class="mode-bar">
+                <span class="mode-dot" id="bulkModeDot"></span>
+                <span id="bulkModeText">생성 모드: 템플릿 즉시 생성 (BYO Gemini 키 설정 시 실제 API 호출)</span>
+              </div>
+              <button class="btn btn-primary btn-block btn-lg" id="btnBulkRun" type="button">⚡ 원클릭 AI 대량 소싱 실행</button>
+              <div class="bulk-progress" id="bulkProgress" hidden>
+                <div class="bulk-steps" id="bulkSteps">
+                  <span class="bulk-step" data-step="1">1/4 상품 정보 분석</span>
+                  <span class="bulk-step" data-step="2">2/4 8개국 마진·판매가 계산</span>
+                  <span class="bulk-step" data-step="3">3/4 현지화 제목·상세 카피 작성</span>
+                  <span class="bulk-step" data-step="4">4/4 1:1 썸네일 이미지 생성</span>
+                </div>
+                <div class="bulk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bulkBar"><div class="bulk-bar-fill" id="bulkBarFill"></div></div>
+                <p class="bulk-progress-text" id="bulkProgressText">대기 중…</p>
+              </div>
+              <p class="hint">상품별로 선택 국가 기준 <b>권장 정가·순수익·실마진율</b>, <b>현지어 SEO 상품명·핵심 포인트·상세 카피</b>, 카테고리 테마의 <b>1:1 썸네일(1080×1080)</b>을 생성하고 쇼피 대량등록용 CSV(UTF-8 BOM)로 일괄 내보내기합니다.</p>
+            </div>
+
+            <div class="card result-card">
+              <div class="result-head">
+                <div><h3>대량 소싱 결과</h3><p class="result-sub" id="bulkSub">아직 실행 전입니다. 예시 5상품을 불러오고 실행해 보세요.</p></div>
+                <span class="pill pill-blue" id="bulkBadge">대기</span>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-sm" id="btnBulkExportCsv" type="button" disabled>📥 쇼피 대량등록 CSV 일괄 내보내기</button>
+                <button class="btn btn-outline btn-sm" id="btnBulkDlAllPng" type="button" disabled>⬇ 1:1 썸네일 전체 PNG 저장</button>
+              </div>
+              <div id="bulkResults" class="bulk-results">
+                <div class="empty">
+                  <div class="empty-ico">⚡</div>
+                  <strong>대량 소싱 결과가 여기에 표시됩니다</strong>
+                  <p>왼쪽에서 예시 5상품을 불러오고 <b>원클릭 AI 대량 소싱 실행</b>을 누르면 상품별 마진·현지화 카피·1:1 썸네일 카드가 채워집니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 반자동 소싱 AI 이미지 생성 -->
+          <div class="card bulk-semi-card" id="bulkSemiCard">
+            <div class="card-head">
+              <h3>🎨 반자동 소싱 AI 이미지 생성</h3>
+              <p>상품 사진 1장(업로드 또는 내장 샘플)과 상품명·가격·배지를 넣으면 <b>3가지 디자인 변형(미니멀 화이트 / 오렌지 세일 / 네이비 프리미엄)</b> 1:1 썸네일을 한 번에 만들어 비교·저장합니다.</p>
+            </div>
+            <div class="bulk-semi-grid">
+              <div class="bulk-semi-form">
+                <div class="field">
+                  <span>상품 사진 (업로드 또는 내장 샘플)</span>
+                  <div class="upload-row">
+                    <label class="btn btn-outline btn-sm" for="semiFile" role="button" tabindex="0">📷 사진 업로드</label>
+                    <input id="semiFile" type="file" accept="image/*" hidden>
+                    <button class="chip-btn sample-semi-btn is-active" data-semi-sample="0" type="button">🍊 감귤</button>
+                    <button class="chip-btn sample-semi-btn" data-semi-sample="1" type="button">🧴 스킨케어</button>
+                    <button class="chip-btn sample-semi-btn" data-semi-sample="2" type="button">🏕️ 랜턴</button>
+                    <span class="hint inline" id="semiFileName">샘플 그래픽: 감귤</span>
+                  </div>
+                </div>
+                <div class="field-grid">
+                  <label class="field span-2"><span>상품명</span>
+                    <input id="semiName" type="text" value="제주 조각 감귤 1kg" autocomplete="off">
+                  </label>
+                  <label class="field"><span>가격</span>
+                    <input id="semiPrice" type="text" value="₱1,609" autocomplete="off">
+                  </label>
+                  <label class="field"><span>할인 배지</span>
+                    <input id="semiBadge" type="text" value="-20%" autocomplete="off">
+                  </label>
+                  <label class="field span-2"><span>서브 카피 (선택)</span>
+                    <input id="semiSub" type="text" value="산지직송 · 오늘 주문 시 내일 출고" autocomplete="off">
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary btn-sm" id="btnSemiGenerate" type="button">🎨 3종 변형 한 번에 생성</button>
+                </div>
+                <p class="hint">생성된 3종 변형은 아래에서 나란히 비교하고 각각 PNG(1080×1080)로 저장할 수 있습니다.</p>
+              </div>
+              <div class="semi-previews" id="semiPreviews">
+                <div class="semi-item">
+                  <div class="semi-frame"><canvas id="cvSemiMinimal" width="1080" height="1080" aria-label="미니멀 화이트 1:1 썸네일"></canvas></div>
+                  <div class="creative-meta"><strong>미니멀 화이트</strong><button class="btn btn-outline btn-xs" data-semi-dl="minimal" type="button">⬇ PNG 저장</button></div>
+                </div>
+                <div class="semi-item">
+                  <div class="semi-frame"><canvas id="cvSemiSale" width="1080" height="1080" aria-label="오렌지 세일 1:1 썸네일"></canvas></div>
+                  <div class="creative-meta"><strong>오렌지 세일</strong><button class="btn btn-outline btn-xs" data-semi-dl="sale" type="button">⬇ PNG 저장</button></div>
+                </div>
+                <div class="semi-item">
+                  <div class="semi-frame"><canvas id="cvSemiPremium" width="1080" height="1080" aria-label="네이비 프리미엄 1:1 썸네일"></canvas></div>
+                  <div class="creative-meta"><strong>네이비 프리미엄</strong><button class="btn btn-outline btn-xs" data-semi-dl="premium" type="button">⬇ PNG 저장</button></div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -306,9 +443,10 @@
         <div class="section-head center">
           <span class="eyebrow">PRICING</span>
           <h2>성장 단계에 맞는 플랜을 선택하세요</h2>
-          <p>지금은 v1.0.0 프로토타입이라 모든 기능을 무료로 체험할 수 있습니다. 실제 결제 연동은 준비 중입니다.</p>
+          <p>지금은 v1.1.0 프로토타입이라 모든 기능을 무료로 체험할 수 있습니다. 실제 결제 연동은 준비 중입니다.</p>
         </div>
         <div class="plans" id="pricingSectionPlans"></div>
+        <div id="bulkAddonSection"></div>
         <div class="pricing-note">
           <p><strong>안내</strong> — 실제 결제(PG) 연동은 아직 구현되지 않았습니다. 도입 문의·사전 신청은 <a href="mailto:uuyt77@naver.com">uuyt77@naver.com</a> 으로 연락 주세요.</p>
           <button class="btn btn-orange" id="btnInquiry" type="button">사전 신청 / 도입 문의</button>
@@ -337,7 +475,15 @@
         </details>
         <details>
           <summary>10초 영상도 지금 만들 수 있나요?</summary>
-          <p>v1.0.0에서는 1:1 썸네일과 9:16 숏폼 카드(정적 PNG)를 무료로 렌더합니다. 서버 비용이 드는 실제 AI 동영상 생성은 2단계 애드온(크레딧팩 9,900원~)으로 오픈 예정입니다.</p>
+          <p>v1.1.0에서는 1:1 썸네일과 9:16 숏폼 카드(정적 PNG)를 무료로 렌더합니다. 서버 비용이 드는 실제 AI 동영상 생성은 2단계 애드온(크레딧팩 9,900원~)으로 오픈 예정입니다.</p>
+        </details>
+        <details>
+          <summary>원클릭 AI 대량 소싱은 실제로 쇼피에 상품을 등록하나요?</summary>
+          <p>v1.1.0에서는 여러 상품의 <strong>마진·판매가 계산, 현지어 SEO 상품명·상세 카피, 1:1 썸네일(1080×1080 PNG), 쇼피 대량등록용 CSV(UTF-8 BOM)</strong>까지 브라우저에서 즉시 생성합니다. 쇼피 오픈플랫폼 API를 통한 직접 등록, 서버 기반 AI 실사 이미지 생성, 월간 등록권 결제는 2단계 연동 예정입니다.</p>
+        </details>
+        <details>
+          <summary>원클릭 AI 대량 소싱 부가 서비스 요금은 어떻게 되나요?</summary>
+          <p>유료 플랜(STARTER/PRO) 구독자 전용 부가 서비스로 <strong>₩80,000~ / 월 (VAT 별도)</strong>이며, 월간 상품 등록권 100 / 200 / 300 / 500건 중 선택한 수량에 따라 예상 요금이 달라집니다. 현재는 예상 요금 미리보기만 제공하며 실제 결제(PG)는 연동되어 있지 않습니다. 도입 문의: uuyt77@naver.com</p>
         </details>
       </div>
     </section>
@@ -360,6 +506,7 @@
           <a href="#workspace" data-tab-link="margin">8개국 마진 계산기</a>
           <a href="#workspace" data-tab-link="localize">AI 현지화 카피</a>
           <a href="#workspace" data-tab-link="creative">숏폼·썸네일</a>
+          <a href="#workspace" data-tab-link="bulk">⚡ 원클릭 대량 소싱</a>
         </div>
         <div>
           <h4>서비스</h4>
@@ -375,7 +522,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 원철프로그램연구소 · 쇼피메이트 AI v1.0.0</span>
+      <span>© 2026 원철프로그램연구소 · 쇼피메이트 AI v1.1.0</span>
       <span>※ 쇼피메이트 AI는 Shopee 공식 서비스가 아닌 독립 프로토타입이며, 요율·환율은 참고용 기본값입니다.</span>
     </div>
   </footer>
@@ -387,12 +534,13 @@
       <div class="modal-head">
         <div>
           <h3 id="modalPricingTitle">요금제 안내</h3>
-          <p>v1.0.0 프로토타입 · 실제 결제는 아직 연동되어 있지 않습니다.</p>
+          <p>v1.1.0 프로토타입 · 실제 결제는 아직 연동되어 있지 않습니다.</p>
         </div>
         <button class="icon-btn" type="button" data-close="modalPricing" aria-label="닫기">✕</button>
       </div>
       <div class="modal-body">
         <div class="plans plans-modal" id="pricingModalPlans"></div>
+        <div id="bulkAddonModal"></div>
         <div class="pricing-note">
           <p><strong>안내</strong> — 표시된 가격은 출시 예정 요금제이며 현재 결제(PG) 연동은 미구현입니다. 도입 문의·사전 신청: <a href="mailto:uuyt77@naver.com">uuyt77@naver.com</a></p>
           <button class="btn btn-orange" id="btnInquiryModal" type="button">사전 신청 / 도입 문의</button>
@@ -476,11 +624,12 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=1.0.0"></script>
-  <script src="js/l10n.js?v=1.0.0"></script>
-  <script src="js/calculator.js?v=1.0.0"></script>
-  <script src="js/localize.js?v=1.0.0"></script>
-  <script src="js/creative.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="js/data.js?v=1.1.0"></script>
+  <script src="js/l10n.js?v=1.1.0"></script>
+  <script src="js/calculator.js?v=1.1.0"></script>
+  <script src="js/localize.js?v=1.1.0"></script>
+  <script src="js/creative.js?v=1.1.0"></script>
+  <script src="js/bulk.js?v=1.1.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

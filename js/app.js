@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.0.0 — 앱 로직 (탭, 마진 계산기, CSV, 현지화, 크리에이터, 설정, 모달) */
+/* 쇼피메이트 AI v1.1.0 — 앱 로직 (탭, 마진 계산기, CSV, 현지화, 크리에이터, 설정, 모달, 대량 소싱) */
 (function () {
   const S = window.SM;
   const C = S.calc;
@@ -121,6 +121,7 @@
       if (panel) { panel.hidden = !on; panel.classList.toggle('is-active', on); }
     });
     if (name === 'creative') renderCreative();
+    if (name === 'bulk' && S.bulk) S.bulk.onShow();
   }
   function bindTabs() {
     $$('.tab-btn').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
@@ -281,7 +282,7 @@
     $('btnExportCsv').addEventListener('click', () => {
       const products = (batch && batch.products.length) ? batch.products : [readProduct()];
       const rows = C.exportRows(products, settings);
-      C.downloadText('shopeemate-shopee-reference-v1.0.0.csv', C.toCsv(rows), 'text/csv');
+      C.downloadText('shopeemate-shopee-reference-v1.1.0.csv', C.toCsv(rows), 'text/csv');
       toast('쇼피 참고용 CSV를 내보냈습니다 (' + products.length + '개 상품 × 8개국)');
     });
     updateCsvStatus();
@@ -317,6 +318,16 @@
     }
     const ks = $('keyState');
     if (ks) ks.textContent = gemini.key ? ('저장된 키 있음 · ' + gemini.key.slice(0, 4) + '••••' + gemini.key.slice(-4)) : '저장된 키 없음';
+    const bdot = $('bulkModeDot'), btxt = $('bulkModeText');
+    if (bdot && btxt) {
+      if (gemini.key) {
+        bdot.classList.add('is-gemini');
+        btxt.textContent = '생성 모드: 내 Gemini API 키 (BYO) · 모델 ' + gemini.model + ' (실패 시 템플릿으로 자동 대체)';
+      } else {
+        bdot.classList.remove('is-gemini');
+        btxt.textContent = '생성 모드: 템플릿 즉시 생성 (BYO Gemini 키 설정 시 실제 API 호출)';
+      }
+    }
   }
 
   function renderLocResults(results, mode) {
@@ -453,8 +464,8 @@
       e.target.value = '';
     });
     $('btnRenderCreative').addEventListener('click', () => { renderCreative(); toast('미리보기를 다시 그렸습니다'); });
-    $('btnDlSquare').addEventListener('click', async () => { await S.creative.downloadPng($('cvSquare'), 'shopeemate-thumbnail-1x1-v1.0.0.png'); toast('1:1 썸네일 PNG를 저장했습니다'); });
-    $('btnDlTall').addEventListener('click', async () => { await S.creative.downloadPng($('cvTall'), 'shopeemate-shortcard-9x16-v1.0.0.png'); toast('9:16 숏폼 카드 PNG를 저장했습니다'); });
+    $('btnDlSquare').addEventListener('click', async () => { await S.creative.downloadPng($('cvSquare'), 'shopeemate-thumbnail-1x1-v1.1.0.png'); toast('1:1 썸네일 PNG를 저장했습니다'); });
+    $('btnDlTall').addEventListener('click', async () => { await S.creative.downloadPng($('cvTall'), 'shopeemate-shortcard-9x16-v1.1.0.png'); toast('9:16 숏폼 카드 PNG를 저장했습니다'); });
 
     S.creative.initSamples().then(renderCreative).catch(() => {});
   }
@@ -572,6 +583,7 @@
     gemini = loadGemini();
     restoreInputs();
     bindTabs(); bindModal(); bindMargin(); bindCsv(); bindLocalize(); bindCreative(); bindPricing(); bindSettings();
+    if (S.bulk) S.bulk.init();
     renderPlans();
     renderMargin();
     updateModeUI();
