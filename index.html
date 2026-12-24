@@ -6,14 +6,18 @@
   <meta name="color-scheme" content="light only">
   <meta name="theme-color" content="#ffffff">
   <title>쇼피메이트 AI — 8개국 마진 계산 · AI 현지화 · 숏폼 썸네일 · 원클릭 대량 소싱 · 운영·트렌드</title>
-  <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기, AI 현지화 상품명·상세 카피, 10초 숏폼·썸네일·모션 영상(.webm) 크리에이터, 원클릭 AI 대량 소싱, BUSINESS 운영·트렌드(통합 대시보드·매입가 관리·대량 할인 캠페인·자동 부스팅·플래시딜·AI 트렌드 탐색). 쇼피 API 심사 없이 바로 체험하는 v1.2.3 프로토타입.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.2.3">
-  <link rel="stylesheet" href="css/styles.css?v=1.2.3">
+  <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기, AI 현지화 상품명·상세 카피, 10초 숏폼·썸네일·모션 영상(.webm) 크리에이터, 원클릭 AI 대량 소싱, BUSINESS 운영·트렌드(통합 대시보드·매입가 관리·대량 할인 캠페인·자동 부스팅·플래시딜·AI 트렌드 탐색). 쇼피 API 심사 없이 바로 체험하는 v1.2.4 프로토타입.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.2.4">
+  <link rel="stylesheet" href="css/styles.css?v=1.2.4">
+  <script>
+    /* v1.2.4 — #login 해시로 진입하면 스플래시 인트로를 건너뛰고 로그인 화면을 바로 표시 */
+    if (location.hash === '#login') document.documentElement.className += ' auth-hash';
+  </script>
 </head>
 <body class="splash-open">
   <noscript><style>#appSplash{display:none!important} body.splash-open{overflow:auto!important}</style></noscript>
 
-  <!-- ───────────── 첫 화면 스플래시 인트로 (v1.2.3) ───────────── -->
+  <!-- ───────────── 첫 화면 스플래시 인트로 (v1.2.4) ───────────── -->
   <div class="splash" id="appSplash" role="dialog" aria-modal="true" aria-label="쇼피메이트 AI 시작 화면">
     <button class="splash-skip" id="splashSkip" type="button">건너뛰기 <span aria-hidden="true">→</span></button>
     <div class="splash-inner">
@@ -53,7 +57,13 @@
       <div class="nav-actions">
         <button class="nav-menu-btn" id="btnNavMenu" type="button" aria-label="메뉴 열기" aria-controls="mobileNav" aria-expanded="false">≡</button>
         <button class="btn btn-ghost btn-sm" id="btnSettingsNav" type="button">⚙ 설정</button>
-        <a class="btn btn-primary btn-sm" href="#workspace">무료로 시작하기</a>
+        <button class="btn btn-ghost btn-sm nav-login-btn" id="navLoginBtn" type="button">로그인</button>
+        <a class="btn btn-primary btn-sm" id="navCta" href="#workspace">무료로 시작하기</a>
+        <span class="nav-user" id="navUser" hidden>
+          <span class="nav-user-avatar" id="navUserAvatar" aria-hidden="true">D</span>
+          <span class="nav-user-name" id="navUserName"></span>
+        </span>
+        <button class="btn btn-outline btn-sm" id="navLogoutBtn" type="button" hidden>로그아웃</button>
       </div>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="모바일 주요 메뉴" hidden>
@@ -64,6 +74,12 @@
       <a href="#workspace" data-tab-link="ops">📊 운영·트렌드</a>
       <a href="#pricing">💳 요금제</a>
       <a href="#faq">❓ FAQ</a>
+      <button class="mobile-nav-item" id="btnMobileLogin" type="button">🔐 로그인</button>
+      <span class="mobile-nav-user" id="btnMobileUser" hidden>
+        <span class="nav-user-avatar" id="mobileUserAvatar" aria-hidden="true">D</span>
+        <span class="mobile-nav-user-txt"><strong id="mobileUserName"></strong><small>데모 로그인 · 브라우저 저장</small></span>
+      </span>
+      <button class="mobile-nav-item" id="btnMobileLogout" type="button" hidden>🚪 로그아웃</button>
       <button class="mobile-nav-item" id="btnNavSettings" type="button">⚙ 설정</button>
     </nav>
   </header>
@@ -89,7 +105,7 @@
           <a class="btn btn-primary btn-lg" href="#workspace">무료로 체험 시작하기 →</a>
           <button class="btn btn-outline btn-lg" id="btnHeroPricing" type="button">요금제 보기</button>
         </div>
-        <p class="hero-meta">v1.2.3 프로토타입 · 요율은 <strong>참고용 기본값</strong>(최신 공식 요율과 다를 수 있음 · 직접 수정 가능) · 결제 미연동</p>
+        <p class="hero-meta">v1.2.4 프로토타입 · 요율은 <strong>참고용 기본값</strong>(최신 공식 요율과 다를 수 있음 · 직접 수정 가능) · 결제 미연동</p>
       </div>
     </section>
 
@@ -366,8 +382,8 @@
           <div class="bulk-notice" role="note">
             <span class="bulk-notice-ico" aria-hidden="true">⚡</span>
             <div>
-              <strong>원클릭 AI 대량 소싱 <span class="bulk-ver">v1.2.3</span> — AI 이미지 생성부터 상품 등록 준비까지 원클릭으로 완성!</strong>
-              <p>쇼피 오픈플랫폼 API 직접 등록·서버 기반 AI 실사 이미지 생성·월간 결제는 2단계 연동 예정입니다. 현재 v1.2.3는 브라우저에서 즉시 체험 가능한 대량 마진·현지화·썸네일 생성 + 대량등록용 CSV 파일 출력을 제공합니다.</p>
+              <strong>원클릭 AI 대량 소싱 <span class="bulk-ver">v1.2.4</span> — AI 이미지 생성부터 상품 등록 준비까지 원클릭으로 완성!</strong>
+              <p>쇼피 오픈플랫폼 API 직접 등록·서버 기반 AI 실사 이미지 생성·월간 결제는 2단계 연동 예정입니다. 현재 v1.2.4는 브라우저에서 즉시 체험 가능한 대량 마진·현지화·썸네일 생성 + 대량등록용 CSV 파일 출력을 제공합니다.</p>
             </div>
           </div>
 
@@ -497,7 +513,7 @@
           <div class="ops-banner" role="note">
             <span class="ops-banner-ico" aria-hidden="true">📊</span>
             <div>
-              <strong>운영·트렌드 <span class="bulk-ver">v1.2.3</span> — BUSINESS 7개 기능 실사용 프로토타입</strong>
+              <strong>운영·트렌드 <span class="bulk-ver">v1.2.4</span> — BUSINESS 7개 기능 실사용 프로토타입</strong>
               <p>2단계 쇼피 API 연동 예정 (현재 시뮬레이션·예약 큐 관리) — 매입가·캠페인·부스팅·플래시딜·트렌드 데이터는 이 브라우저(localStorage)에만 저장되며 실제 쇼피 판매자센터에는 반영되지 않습니다.</p>
               <div class="ops-feature-chips">
                 <span>① 통합 대시보드</span><span>② 상품 매입가 관리</span><span>③ 스마트 마진 계산</span><span>④ 대량 할인 및 캠페인</span><span>⑤ 자동 부스팅</span><span>⑥ 플래시딜 자동화</span><span>⑦ AI 트렌드 상품 탐색</span>
@@ -633,7 +649,7 @@
         <div class="section-head center">
           <span class="eyebrow">PRICING</span>
           <h2>성장 단계에 맞는 플랜을 선택하세요</h2>
-          <p>월간 / 연간(15% 할인) 결제 주기를 선택하세요. 지금은 v1.2.3 프로토타입이라 모든 기능을 무료로 체험할 수 있으며, 실제 결제 연동은 준비 중입니다.</p>
+          <p>월간 / 연간(15% 할인) 결제 주기를 선택하세요. 지금은 v1.2.4 프로토타입이라 모든 기능을 무료로 체험할 수 있으며, 실제 결제 연동은 준비 중입니다.</p>
         </div>
         <div class="billing-toggle" role="group" aria-label="결제 주기 선택">
           <button class="billing-btn" type="button" data-billing="monthly" aria-pressed="false">월간 결제</button>
@@ -676,7 +692,7 @@
         </details>
         <details>
           <summary>원클릭 AI 대량 소싱은 실제로 쇼피에 상품을 등록하나요?</summary>
-          <p>v1.2.3에서는 여러 상품의 <strong>마진·판매가 계산, 현지어 SEO 상품명·상세 카피, 1:1 썸네일(1080×1080 PNG), 쇼피 대량등록용 CSV(UTF-8 BOM)</strong>까지 브라우저에서 즉시 생성합니다. 쇼피 오픈플랫폼 API를 통한 직접 등록, 서버 기반 AI 실사 이미지 생성, 월간 등록권 결제는 2단계 연동 예정입니다.</p>
+          <p>v1.2.4에서는 여러 상품의 <strong>마진·판매가 계산, 현지어 SEO 상품명·상세 카피, 1:1 썸네일(1080×1080 PNG), 쇼피 대량등록용 CSV(UTF-8 BOM)</strong>까지 브라우저에서 즉시 생성합니다. 쇼피 오픈플랫폼 API를 통한 직접 등록, 서버 기반 AI 실사 이미지 생성, 월간 등록권 결제는 2단계 연동 예정입니다.</p>
         </details>
         <details>
           <summary>원클릭 AI 대량 소싱 부가 서비스 요금은 어떻게 되나요?</summary>
@@ -728,10 +744,115 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 원철프로그램연구소 · Shopeemate AI v1.2.3</span>
+      <span>© 2026 원철프로그램연구소 · Shopeemate AI v1.2.4</span>
       <span>※ 쇼피메이트 AI는 Shopee 공식 서비스가 아닌 독립 프로토타입이며, 요율·환율은 참고용 기본값입니다.</span>
     </div>
   </footer>
+
+  <!-- ───────────── 로그인 / 회원가입 화면 (v1.2.4) ───────────── -->
+  <section class="auth-view" id="loginView" role="dialog" aria-modal="true" aria-label="로그인 / 회원가입" tabindex="-1" hidden>
+    <div class="auth-wrap">
+      <div class="auth-brand">
+        <span class="auth-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="46" height="46"><defs><linearGradient id="smLogoBgAuth" x1="6" y1="4" x2="42" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38BDF8"/><stop offset=".52" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient><linearGradient id="smLogoBoltAuth" x1="21" y1="22" x2="29" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#smLogoBgAuth)"/><path d="M17.5 19.2v-2.3a6.5 6.5 0 0 1 13 0v2.3" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><rect x="11.5" y="18.6" width="25" height="20.4" rx="4.4" fill="#fff"/><path d="M26.3 21.9 20.4 30.1h3.9l-1 6.1 6.5-8.5h-4l.5-5.8z" fill="url(#smLogoBoltAuth)"/><path d="M38.2 5.6c.5 2.8 1.6 3.9 4.4 4.4-2.8.5-3.9 1.6-4.4 4.4-.5-2.8-1.6-3.9-4.4-4.4 2.8-.5 3.9-1.6 4.4-4.4z" fill="#fff"/><circle cx="9.6" cy="12" r="1.5" fill="#fff" opacity=".9"/></svg>
+        </span>
+        <div class="auth-wordmark">쇼피메이트 <span class="brand-ai">AI</span></div>
+        <p class="auth-tagline">Shopee 크로스보더 셀러 통합 관리 플랫폼</p>
+      </div>
+
+      <div class="auth-card">
+        <!-- ① 로그인 -->
+        <div class="auth-pane" id="authPaneLogin">
+          <h1 class="auth-title">로그인</h1>
+          <p class="auth-sub">계정에 로그인하세요</p>
+
+          <div class="auth-social">
+            <button class="auth-social-btn auth-google" id="btnGoogleLogin" type="button">
+              <svg viewBox="0 0 48 48" width="19" height="19" aria-hidden="true"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
+              <span>Google로 로그인</span>
+            </button>
+            <button class="auth-social-btn auth-kakao" id="btnKakaoLogin" type="button">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="#191600" d="M12 3C6.48 3 2 6.56 2 10.95c0 2.79 1.84 5.24 4.61 6.68-.2.75-.73 2.72-.84 3.14-.13.52.19.51.4.37.17-.11 2.68-1.83 3.77-2.57.66.1 1.35.15 2.06.15 5.52 0 10-3.56 10-7.95S17.52 3 12 3z"/></svg>
+              <span>카카오로 로그인</span>
+            </button>
+          </div>
+
+          <div class="auth-divider"><span>또는</span></div>
+
+          <form class="auth-form" id="formLogin" novalidate>
+            <label class="auth-field"><span>이메일</span>
+              <input id="loginEmail" type="email" autocomplete="email" inputmode="email" placeholder="이메일을 입력하세요">
+            </label>
+            <label class="auth-field"><span>비밀번호</span>
+              <span class="auth-pass-wrap">
+                <input id="loginPassword" type="password" autocomplete="current-password" placeholder="비밀번호를 입력하세요">
+                <button class="auth-eye" type="button" data-pw-toggle="loginPassword" aria-label="비밀번호 보기" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.2 12S5.7 5.5 12 5.5 21.8 12 21.8 12 18.3 18.5 12 18.5 2.2 12 2.2 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="eye-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1c.46-.06.93-.1 1.4-.1 6.3 0 9.8 6.5 9.8 6.5a17.6 17.6 0 0 1-3.2 4M6.4 7.5A17.4 17.4 0 0 0 2.2 12s3.5 6.5 9.8 6.5c1.5 0 2.9-.37 4.1-.95M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </span>
+            </label>
+            <p class="auth-error" id="loginError" role="alert" hidden></p>
+            <button class="auth-submit" type="submit">로그인</button>
+          </form>
+
+          <div class="auth-links">
+            <span>계정이 없으신가요? <button class="auth-link" id="btnGoSignup" type="button">회원가입</button></span>
+            <button class="auth-link" id="btnGoReset" type="button">비밀번호를 잊으셨나요?</button>
+          </div>
+        </div>
+
+        <!-- ② 회원가입 -->
+        <div class="auth-pane" id="authPaneSignup" hidden>
+          <h1 class="auth-title">회원가입</h1>
+          <p class="auth-sub">데모 계정을 만들어 바로 체험해 보세요</p>
+          <form class="auth-form" id="formSignup" novalidate>
+            <label class="auth-field"><span>이름</span>
+              <input id="signupName" type="text" autocomplete="name" placeholder="이름을 입력하세요">
+            </label>
+            <label class="auth-field"><span>이메일</span>
+              <input id="signupEmail" type="email" autocomplete="email" inputmode="email" placeholder="이메일을 입력하세요">
+            </label>
+            <label class="auth-field"><span>비밀번호</span>
+              <span class="auth-pass-wrap">
+                <input id="signupPassword" type="password" autocomplete="new-password" placeholder="비밀번호 (6자 이상)">
+                <button class="auth-eye" type="button" data-pw-toggle="signupPassword" aria-label="비밀번호 보기" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.2 12S5.7 5.5 12 5.5 21.8 12 21.8 12 18.3 18.5 12 18.5 2.2 12 2.2 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="eye-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1c.46-.06.93-.1 1.4-.1 6.3 0 9.8 6.5 9.8 6.5a17.6 17.6 0 0 1-3.2 4M6.4 7.5A17.4 17.4 0 0 0 2.2 12s3.5 6.5 9.8 6.5c1.5 0 2.9-.37 4.1-.95M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </span>
+            </label>
+            <label class="auth-field"><span>비밀번호 확인</span>
+              <span class="auth-pass-wrap">
+                <input id="signupPassword2" type="password" autocomplete="new-password" placeholder="비밀번호를 다시 입력하세요">
+                <button class="auth-eye" type="button" data-pw-toggle="signupPassword2" aria-label="비밀번호 보기" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.2 12S5.7 5.5 12 5.5 21.8 12 21.8 12 18.3 18.5 12 18.5 2.2 12 2.2 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="eye-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1c.46-.06.93-.1 1.4-.1 6.3 0 9.8 6.5 9.8 6.5a17.6 17.6 0 0 1-3.2 4M6.4 7.5A17.4 17.4 0 0 0 2.2 12s3.5 6.5 9.8 6.5c1.5 0 2.9-.37 4.1-.95M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </span>
+            </label>
+            <p class="auth-error" id="signupError" role="alert" hidden></p>
+            <button class="auth-submit" type="submit">가입하기</button>
+          </form>
+          <div class="auth-links">
+            <span>이미 계정이 있으신가요? <button class="auth-link" id="btnGoLogin" type="button">로그인</button></span>
+          </div>
+        </div>
+
+        <!-- ③ 비밀번호 재설정 -->
+        <div class="auth-pane" id="authPaneReset" hidden>
+          <h1 class="auth-title">비밀번호 재설정</h1>
+          <p class="auth-sub">가입한 이메일로 재설정 안내를 보내드립니다</p>
+          <form class="auth-form" id="formReset" novalidate>
+            <label class="auth-field"><span>이메일</span>
+              <input id="resetEmail" type="email" autocomplete="email" inputmode="email" placeholder="이메일을 입력하세요">
+            </label>
+            <p class="auth-error" id="resetError" role="alert" hidden></p>
+            <p class="auth-ok" id="resetOk" role="status" hidden></p>
+            <button class="auth-submit" type="submit">재설정 안내 받기</button>
+          </form>
+          <div class="auth-links">
+            <button class="auth-link" id="btnGoLogin2" type="button">← 로그인으로 돌아가기</button>
+          </div>
+        </div>
+
+        <p class="auth-demo-note">※ 현재 프로토타입 데모 로그인(브라우저 저장) · 실제 인증은 추후 연동</p>
+      </div>
+
+      <a class="auth-home" id="btnAuthHome" href="#top">← 홈으로 돌아가기</a>
+    </div>
+  </section>
 
   <!-- ───────────── 요금제 모달 ───────────── -->
   <div class="modal" id="modalPricing" role="dialog" aria-modal="true" aria-labelledby="modalPricingTitle" hidden>
@@ -740,7 +861,7 @@
       <div class="modal-head">
         <div>
           <h3 id="modalPricingTitle">요금제 안내</h3>
-          <p>v1.2.3 프로토타입 · 실제 결제는 아직 연동되어 있지 않습니다. 월간 / 연간(15% 할인) 토글로 요금을 비교해 보세요.</p>
+          <p>v1.2.4 프로토타입 · 실제 결제는 아직 연동되어 있지 않습니다. 월간 / 연간(15% 할인) 토글로 요금을 비교해 보세요.</p>
         </div>
         <button class="icon-btn" type="button" data-close="modalPricing" aria-label="닫기">✕</button>
       </div>
@@ -835,16 +956,38 @@
     </div>
   </div>
 
+  <!-- ───────────── 소셜 로그인 데모 안내 모달 (v1.2.4) ───────────── -->
+  <div class="modal" id="modalAuthDemo" role="dialog" aria-modal="true" aria-labelledby="modalAuthDemoTitle" hidden>
+    <div class="modal-backdrop" data-close="modalAuthDemo"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalAuthDemoTitle">🔐 <span id="authDemoVia">Google</span> 로그인 — 프로토타입 데모</h3>
+          <p>실제 OAuth 인증은 아직 연동되어 있지 않습니다.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close="modalAuthDemo" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="auth-demo-msg" id="authDemoMsg">프로토타입 데모 화면입니다 — 실제 소셜 로그인은 서버 연동 후 활성화됩니다. 지금 데모 체험으로 바로 시작할까요?</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" type="button" data-close="modalAuthDemo">취소</button>
+        <button class="btn btn-primary" id="btnAuthDemoStart" type="button">데모로 바로 시작</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=1.2.3"></script>
-  <script src="js/l10n.js?v=1.2.3"></script>
-  <script src="js/calculator.js?v=1.2.3"></script>
-  <script src="js/localize.js?v=1.2.3"></script>
-  <script src="js/creative.js?v=1.2.3"></script>
-  <script src="js/bulk.js?v=1.2.3"></script>
-  <script src="js/ops.js?v=1.2.3"></script>
-  <script src="js/splash.js?v=1.2.3"></script>
-  <script src="js/app.js?v=1.2.3"></script>
+  <script src="js/data.js?v=1.2.4"></script>
+  <script src="js/l10n.js?v=1.2.4"></script>
+  <script src="js/calculator.js?v=1.2.4"></script>
+  <script src="js/localize.js?v=1.2.4"></script>
+  <script src="js/creative.js?v=1.2.4"></script>
+  <script src="js/bulk.js?v=1.2.4"></script>
+  <script src="js/ops.js?v=1.2.4"></script>
+  <script src="js/splash.js?v=1.2.4"></script>
+  <script src="js/auth.js?v=1.2.4"></script>
+  <script src="js/app.js?v=1.2.4"></script>
 </body>
 </html>

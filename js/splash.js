@@ -1,8 +1,9 @@
-/* 쇼피메이트 AI v1.2.3 — 첫 화면 스플래시 인트로
+/* 쇼피메이트 AI v1.2.4 — 첫 화면 스플래시 인트로
    공식 로고 → 블루 1줄 → 볼드 2줄 → 서브 문구 순서로 페이드인/업 후
    3.5초 뒤 부드럽게 페이드아웃되어 메인 화면으로 자동 전환됩니다.
-   (v1.2.3: 페이드인 1.1s 종료 후에도 충분히 읽히도록 2.5초 → 3.5초로 조정,
+   (v1.2.4: 페이드인 1.1s 종료 후에도 충분히 읽히도록 2.5초 → 3.5초로 조정,
     하단 진행 바 애니메이션도 3.5s로 동기화)
+   (v1.2.4: #login 해시로 진입하면 스플래시를 건너뛰고 로그인 화면을 바로 표시)
    · 매 로드 시 표시(대표님이 링크를 열 때마다 바로 확인 가능)
    · '건너뛰기' 버튼 · 인트로 영역 클릭/탭 · Esc 키로 즉시 닫기
    · prefers-reduced-motion: reduce 환경에서는 애니메이션 없이 3초 정적 표시 후 닫힘 */
@@ -15,6 +16,23 @@
 
   var splash = document.getElementById('appSplash');
   if (!splash) return;
+
+  /* v1.2.4 — #login 해시로 진입: 스플래시 없이 로그인 화면을 바로 보여준다 */
+  if (location.hash === '#login') {
+    splash.hidden = true;
+    splash.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('splash-open');
+    document.body.classList.remove('splash-open');
+    window.SM_SPLASH = {
+      dismiss: function () {},
+      isDone: function () { return true; },
+      autoMs: 0
+    };
+    try {
+      window.dispatchEvent(new CustomEvent('sm:splashdone', { detail: { reason: 'hash-login' } }));
+    } catch (err) { /* 구형 브라우저 무시 */ }
+    return;
+  }
 
   var skipBtn = document.getElementById('splashSkip');
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);

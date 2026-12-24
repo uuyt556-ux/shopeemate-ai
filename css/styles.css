@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.2.3 — 밝고 깔끔한 화이트/블루/오렌지 SaaS 테마 (v1.2.3: 스플래시 인트로 3.5초 · 진행 바 3.5s 동기화)
+/* 쇼피메이트 AI v1.2.4 — 밝고 깔끔한 화이트/블루/오렌지 SaaS 테마 (v1.2.4: 로그인·회원가입 화면 추가 · v1.2.4 스플래시 3.5초 유지)
    ※ 삼성 인터넷 강제 다크 모드 방지: color-scheme: light only (meta + CSS) */
 :root {
   color-scheme: light only;
@@ -63,10 +63,10 @@ button, input, select, textarea { font-family: inherit; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-text strong { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; color: var(--navy); }
 .brand-text small { font-size: 11.5px; font-weight: 600; color: var(--faint); letter-spacing: .01em; }
-.nav-links { display: flex; align-items: center; gap: 6px; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-links a {
-  text-decoration: none; font-size: 14.5px; font-weight: 700; color: #42536b;
-  padding: 8px 12px; border-radius: 10px; transition: background .15s, color .15s;
+  text-decoration: none; font-size: 14px; font-weight: 700; color: #42536b; white-space: nowrap;
+  padding: 8px 10px; border-radius: 10px; transition: background .15s, color .15s;
 }
 .nav-links a:hover { background: var(--blue-50); color: var(--blue-700); }
 .nav-actions { display: flex; align-items: center; gap: 8px; }
@@ -830,7 +830,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   v1.2.2 — 공식 로고 워드마크 · 첫 화면 스플래시 인트로 (v1.2.3: 자동 전환 3.5초 · 진행 바 3.5s)
+   v1.2.2 — 공식 로고 워드마크 · 첫 화면 스플래시 인트로 (v1.2.4: 자동 전환 3.5초 · 진행 바 3.5s)
    ═══════════════════════════════════════════════════════════════ */
 .brand-ai {
   background: linear-gradient(92deg, #38bdf8 0%, #2563eb 100%);
@@ -944,7 +944,7 @@ html.splash-open, body.splash-open { overflow: hidden; }
   transform-origin: 0 50%; transform: scaleX(0);
   background: linear-gradient(90deg, #38bdf8 0%, #3b82f6 55%, #1d4ed8 100%);
   box-shadow: 0 0 12px rgba(59, 130, 246, .5);
-  animation: splashBar 3.5s linear forwards; /* v1.2.3 — JS 자동 전환(3500ms)과 동기화 */
+  animation: splashBar 3.5s linear forwards; /* v1.2.4 — JS 자동 전환(3500ms)과 동기화 */
 }
 @keyframes splashBar { to { transform: scaleX(1); } }
 
@@ -963,4 +963,194 @@ html.splash-open, body.splash-open { overflow: hidden; }
   .splash-item { animation: none; opacity: 1; transform: none; }
   .splash-skip, .splash-hint { animation: none; opacity: 1; }
   .splash-progress span { animation: none; transform: scaleX(1); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   v1.2.4 — 로그인 / 회원가입 화면 (라이트 그레이·블루 오프화이트)
+   ═══════════════════════════════════════════════════════════════ */
+/* #login 해시로 바로 진입: 스플래시를 건너뛰고 로그인 화면을 먼저 그린다 */
+html.auth-hash #appSplash { display: none !important; }
+html.auth-hash, html.auth-hash body { overflow: hidden !important; }
+html.auth-hash #loginView { display: block !important; }
+
+html.auth-open, body.auth-open { overflow: hidden; }
+.auth-view {
+  position: fixed; inset: 0; z-index: 90;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background:
+    radial-gradient(720px 340px at 50% -140px, rgba(59, 130, 246, .07), rgba(59, 130, 246, 0) 70%),
+    #F4F6FA;
+  color: var(--navy);
+}
+.auth-view:focus { outline: none; }
+.auth-wrap {
+  min-height: 100%; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 36px 20px 30px;
+}
+.auth-brand { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.auth-logo {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 70px; height: 70px; border-radius: 20px;
+  background: #fff; border: 1px solid #E9EEF6;
+  box-shadow: 0 8px 22px rgba(15, 30, 54, .08);
+}
+.auth-logo svg { display: block; width: 46px; height: 46px; }
+.auth-wordmark {
+  margin-top: 14px; font-size: 30px; font-weight: 900; letter-spacing: -0.04em;
+  line-height: 1.1; color: #0b1220;
+}
+.auth-tagline { margin: 12px 0 0; font-size: 14.5px; font-weight: 500; color: #64748b; letter-spacing: -0.01em; }
+
+.auth-card {
+  width: 100%; max-width: 420px; margin-top: 26px; box-sizing: border-box;
+  background: #fff; border: 1px solid #E7EDF5; border-radius: 18px;
+  box-shadow: 0 12px 34px rgba(15, 30, 54, .07);
+  padding: 26px 22px 20px;
+}
+.auth-title { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -0.02em; color: #0b1220; }
+.auth-sub { margin: 6px 0 0; font-size: 13.5px; font-weight: 500; color: #64748b; }
+.auth-social { display: flex; flex-direction: column; gap: 9px; margin-top: 18px; }
+.auth-social-btn {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  width: 100%; height: 50px; border-radius: 10px;
+  font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1;
+  cursor: pointer; transition: background .15s, border-color .15s, transform .1s;
+}
+.auth-social-btn:active { transform: translateY(1px); }
+.auth-social-btn svg { flex: none; display: block; }
+.auth-google { background: #F8FAFC; border: 1px solid #E2E8F0; color: #1e293b; }
+.auth-google:hover { background: #F1F5F9; border-color: #CBD5E1; }
+.auth-kakao { background: #FEE500; border: 1px solid #FEE500; color: #191600; }
+.auth-kakao:hover { background: #F7DC00; border-color: #F7DC00; }
+.auth-divider { display: flex; align-items: center; gap: 10px; margin: 16px 0 14px; color: #94a3b8; font-size: 12.5px; font-weight: 600; }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: #E5EAF1; }
+.auth-form { display: flex; flex-direction: column; }
+.auth-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; font-size: 13px; font-weight: 800; color: #1e293b; }
+.auth-field input {
+  width: 100%; height: 48px; padding: 0 14px;
+  font-family: inherit; font-size: 15px; font-weight: 600; color: var(--navy);
+  background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.auth-field input::placeholder { color: #94a3b8; font-weight: 500; }
+.auth-field input:focus { outline: none; background: #fff; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59, 130, 246, .18); }
+.auth-pass-wrap { position: relative; display: block; }
+.auth-pass-wrap input { padding-right: 50px; }
+.auth-eye {
+  position: absolute; top: 50%; right: 4px; transform: translateY(-50%);
+  width: 40px; height: 40px; border: 0; border-radius: 9px; background: transparent;
+  color: #64748b; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.auth-eye:hover { background: #EEF2F7; color: var(--navy); }
+.auth-eye svg { display: block; }
+.auth-eye .eye-off { display: none; }
+.auth-eye[aria-pressed="true"] .eye-on { display: none; }
+.auth-eye[aria-pressed="true"] .eye-off { display: block; }
+.auth-error {
+  margin: 0 0 10px; padding: 9px 12px; border-radius: 9px;
+  background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C;
+  font-size: 12.5px; font-weight: 700; line-height: 1.45;
+}
+.auth-ok {
+  margin: 0 0 10px; padding: 9px 12px; border-radius: 9px;
+  background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534;
+  font-size: 12.5px; font-weight: 700; line-height: 1.45;
+}
+.auth-submit {
+  width: 100%; height: 50px; margin-top: 4px; border: 0; border-radius: 10px;
+  background: var(--blue); color: #fff; font-family: inherit; font-size: 15.5px; font-weight: 800;
+  cursor: pointer; box-shadow: 0 8px 20px rgba(59, 130, 246, .28);
+  transition: background .15s, transform .1s, box-shadow .15s;
+}
+.auth-submit:hover { background: var(--blue-600); }
+.auth-submit:active { transform: translateY(1px); }
+.auth-links {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px;
+  margin-top: 14px; font-size: 12.5px; font-weight: 600; color: #64748b;
+}
+.auth-link {
+  border: 0; background: none; padding: 4px 0; margin: -4px 0; cursor: pointer;
+  color: var(--blue-600); font-family: inherit; font-size: inherit; font-weight: 800; text-decoration: none;
+}
+.auth-link:hover { color: var(--blue-700); text-decoration: underline; }
+.auth-demo-note {
+  margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #F1F5F9;
+  text-align: center; font-size: 11.5px; font-weight: 500; color: #94a3b8; line-height: 1.5;
+}
+.auth-home {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 20px; padding: 0 10px;
+  color: #64748b; font-size: 14px; font-weight: 700; text-decoration: none;
+}
+.auth-home:hover { color: var(--blue-700); }
+.auth-demo-msg { margin: 0; font-size: 14px; color: #334155; line-height: 1.65; }
+.modal-dialog.modal-sm { width: min(460px, 100%); }
+
+/* 헤더 로그인 · 프로필 배지 (v1.2.4) */
+.nav-user {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 38px; max-width: 160px;
+  padding: 4px 10px 4px 4px; border: 1px solid var(--line); border-radius: 999px; background: #fff;
+}
+.nav-user-avatar {
+  flex: none; width: 28px; height: 28px; border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff;
+  font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+}
+.nav-user-name { font-size: 12.5px; font-weight: 800; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; }
+.mobile-nav-user {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; padding: 6px 12px;
+  border-radius: 10px; background: var(--blue-50); color: var(--navy); box-sizing: border-box;
+}
+.mobile-nav-user .nav-user-avatar { width: 32px; height: 32px; font-size: 13px; }
+.mobile-nav-user-txt { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.mobile-nav-user-txt strong { font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+.mobile-nav-user-txt small { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+@media (max-width: 1200px) and (min-width: 961px) {
+  /* v1.2.4 — 헤더에 로그인/프로필 영역이 추가되어 961~1200px 구간을 조밀하게 */
+  .nav-links a { font-size: 13px; padding: 8px 6px; }
+  .nav-links { gap: 2px; }
+  .brand-text strong { font-size: 16px; }
+  .nav-actions { gap: 5px; }
+  .nav-actions .btn-sm { padding: 0 10px; font-size: 13px; }
+  .nav-user-name { max-width: 96px; }
+}
+@media (max-width: 1080px) and (min-width: 961px) {
+  .brand-text small { display: none; }
+  .brand-text strong { font-size: 14px; }
+  .brand-mark svg { width: 32px; height: 32px; }
+  .nav-inner { gap: 10px; }
+  .nav-links a { font-size: 12px; padding: 8px 4px; }
+  .nav-actions { gap: 4px; }
+  .nav-actions .btn-sm { padding: 0 8px; font-size: 12px; }
+  .nav-user { max-width: 100px; padding: 4px 6px 4px 4px; gap: 4px; }
+  .nav-user-avatar { width: 24px; height: 24px; font-size: 10.5px; }
+  .nav-user-name { max-width: 62px; font-size: 11px; }
+  #navLogoutBtn { padding: 0 8px; font-size: 12px; }
+}
+@media (max-width: 520px) {
+  .auth-wrap { padding: 26px 16px 24px; }
+  .auth-logo { width: 62px; height: 62px; border-radius: 18px; }
+  .auth-logo svg { width: 40px; height: 40px; }
+  .auth-wordmark { font-size: 26px; margin-top: 12px; }
+  .auth-tagline { font-size: 13.5px; margin-top: 10px; }
+  .auth-card { padding: 22px 18px 18px; margin-top: 20px; border-radius: 16px; }
+  .auth-title { font-size: 20px; }
+  .auth-social-btn { height: 48px; }
+  .auth-links { font-size: 12px; }
+  /* 헤더에 로그인 버튼이 추가되어 좁은 화면에서는 설정(⚙)을 모바일 메뉴로 일원화 */
+  #btnSettingsNav { display: none; }
+  .nav-user { max-width: 100px; padding: 4px 6px 4px 4px; gap: 4px; }
+  .nav-user-name { max-width: 60px; font-size: 11px; }
+  .nav-user-avatar { width: 24px; height: 24px; font-size: 10.5px; }
+  #navLogoutBtn { padding: 0 8px; font-size: 11.5px; }
+}
+@media (max-width: 370px) {
+  /* 360px급 초소형 화면: 로그인 버튼 추가로 좁아진 헤더를 더 조밀하게 */
+  .brand-text strong { font-size: 13px; }
+  .brand-mark svg { width: 26px; height: 26px; }
+  .nav-inner { gap: 4px; }
+  .nav-actions { gap: 3px; }
+  .nav-actions .btn { padding: 0 7px; font-size: 11.5px; }
+  .nav-menu-btn { width: 36px; height: 36px; }
 }

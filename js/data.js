@@ -1,12 +1,13 @@
-/* 쇼피메이트 AI v1.2.3 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 운영·트렌드) */
+/* 쇼피메이트 AI v1.2.4 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 운영·트렌드) */
 window.SM = window.SM || {};
 
-SM.VERSION = '1.2.3';
+SM.VERSION = '1.2.4';
 SM.SETTINGS_KEY = 'shopeemate.settings.v1';
 SM.GEMINI_KEY = 'shopeemate.gemini.v1';
 SM.INPUTS_KEY = 'shopeemate.inputs.v1';
 SM.OPS_KEY = 'shopeemate.ops.v1';
 SM.BILLING_KEY = 'shopeemate.billing.v1';
+SM.AUTH_KEY = 'shopeemate.auth.v1';
 
 /* 기준일: 2026-12-23
  * 환율: open.er-api.com (2026-12-23 00:02 UTC) — 1 현지통화 = X KRW
