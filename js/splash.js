@@ -1,15 +1,17 @@
-/* 쇼피메이트 AI v1.2.2 — 첫 화면 스플래시 인트로
+/* 쇼피메이트 AI v1.2.3 — 첫 화면 스플래시 인트로
    공식 로고 → 블루 1줄 → 볼드 2줄 → 서브 문구 순서로 페이드인/업 후
-   2.5초 뒤 부드럽게 페이드아웃되어 메인 화면으로 자동 전환됩니다.
+   3.5초 뒤 부드럽게 페이드아웃되어 메인 화면으로 자동 전환됩니다.
+   (v1.2.3: 페이드인 1.1s 종료 후에도 충분히 읽히도록 2.5초 → 3.5초로 조정,
+    하단 진행 바 애니메이션도 3.5s로 동기화)
    · 매 로드 시 표시(대표님이 링크를 열 때마다 바로 확인 가능)
    · '건너뛰기' 버튼 · 인트로 영역 클릭/탭 · Esc 키로 즉시 닫기
-   · prefers-reduced-motion: reduce 환경에서는 애니메이션 없이 짧게 표시 후 닫힘 */
+   · prefers-reduced-motion: reduce 환경에서는 애니메이션 없이 3초 정적 표시 후 닫힘 */
 (function () {
   'use strict';
 
-  var AUTO_MS = 2500;      /* 자동 전환: 2.5초 후 페이드아웃 시작 (요구: 2.4~2.8초) */
-  var LEAVE_MS = 440;      /* 페이드아웃 길이 (CSS .splash transition) */
-  var REDUCE_MS = 1400;    /* 모션 최소화 환경: 정적으로 잠깐 보여준 뒤 닫힘 */
+  var AUTO_MS = 3500;      /* 자동 전환: 3.5초 후 페이드아웃 시작 (요구: 메인 첫 화면 3초 정도 노출) */
+  var LEAVE_MS = 440;      /* 페이드아웃 길이 (CSS .splash transition 0.42s + 여유 20ms) */
+  var REDUCE_MS = 3000;    /* 모션 최소화 환경: 애니메이션 없이 3초 정적 표시 후 닫힘 */
 
   var splash = document.getElementById('appSplash');
   if (!splash) return;

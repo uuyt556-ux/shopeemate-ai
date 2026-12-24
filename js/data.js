@@ -1,7 +1,7 @@
-/* 쇼피메이트 AI v1.2.2 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 운영·트렌드) */
+/* 쇼피메이트 AI v1.2.3 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 운영·트렌드) */
 window.SM = window.SM || {};
 
-SM.VERSION = '1.2.2';
+SM.VERSION = '1.2.3';
 SM.SETTINGS_KEY = 'shopeemate.settings.v1';
 SM.GEMINI_KEY = 'shopeemate.gemini.v1';
 SM.INPUTS_KEY = 'shopeemate.inputs.v1';

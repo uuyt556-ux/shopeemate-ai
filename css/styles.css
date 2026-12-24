@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.2.2 — 밝고 깔끔한 화이트/블루/오렌지 SaaS 테마 (v1.2.2: 모바일 메뉴·터치 영역·가독성 개선)
+/* 쇼피메이트 AI v1.2.3 — 밝고 깔끔한 화이트/블루/오렌지 SaaS 테마 (v1.2.3: 스플래시 인트로 3.5초 · 진행 바 3.5s 동기화)
    ※ 삼성 인터넷 강제 다크 모드 방지: color-scheme: light only (meta + CSS) */
 :root {
   color-scheme: light only;
@@ -830,7 +830,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   v1.2.2 — 공식 로고 워드마크 · 첫 화면 스플래시 인트로
+   v1.2.2 — 공식 로고 워드마크 · 첫 화면 스플래시 인트로 (v1.2.3: 자동 전환 3.5초 · 진행 바 3.5s)
    ═══════════════════════════════════════════════════════════════ */
 .brand-ai {
   background: linear-gradient(92deg, #38bdf8 0%, #2563eb 100%);
@@ -944,7 +944,7 @@ html.splash-open, body.splash-open { overflow: hidden; }
   transform-origin: 0 50%; transform: scaleX(0);
   background: linear-gradient(90deg, #38bdf8 0%, #3b82f6 55%, #1d4ed8 100%);
   box-shadow: 0 0 12px rgba(59, 130, 246, .5);
-  animation: splashBar 2.5s linear forwards;
+  animation: splashBar 3.5s linear forwards; /* v1.2.3 — JS 자동 전환(3500ms)과 동기화 */
 }
 @keyframes splashBar { to { transform: scaleX(1); } }
 

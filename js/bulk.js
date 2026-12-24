@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.2.2 — 원클릭 AI 대량 소싱 파이프라인 + 반자동 소싱 AI 이미지 3종 변형 + 부가 서비스 카드
+/* 쇼피메이트 AI v1.2.3 — 원클릭 AI 대량 소싱 파이프라인 + 반자동 소싱 AI 이미지 3종 변형 + 부가 서비스 카드
  * - 입력: 줄바꿈 텍스트 / CSV 업로드 / 기존 마진 탭 상품 가져오기
  * - 실행: 1/4 상품 분석 → 2/4 8개국(선택 국가) 마진·판매가 → 3/4 현지화 카피 → 4/4 1:1 썸네일 Canvas
  * - 출력: 상품별 카드(마진 표·현지화 카피·썸네일 PNG) + 쇼피 대량등록용 CSV (UTF-8 BOM)
@@ -424,7 +424,7 @@
     if (!state.results.length) { toast('먼저 「⚡ 원클릭 AI 대량 소싱 실행」을 눌러 주세요'); return; }
     const codes = state.results[0].codes;
     const rows = bulkExportRows(state.results, codes);
-    C.downloadText('shopeemate-bulk-registration-v1.2.2.csv', C.toCsv(rows), 'text/csv');
+    C.downloadText('shopeemate-bulk-registration-v1.2.3.csv', C.toCsv(rows), 'text/csv');
     toast('쇼피 대량등록 CSV를 내보냈습니다 (' + state.results.length + '상품 × ' + codes.length + '개국 = ' + (rows.length - 1) + '행 · UTF-8 BOM)');
   }
 
