@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.2.1 — 8개국 마진·판매가 계산기 + CSV */
+/* 쇼피메이트 AI v1.2.2 — 8개국 마진·판매가 계산기 + CSV */
 (function () {
   const S = window.SM;
   const num = (v, d) => { const n = Number(v); return isFinite(n) ? n : (d || 0); };

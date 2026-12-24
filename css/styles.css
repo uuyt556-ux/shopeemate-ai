@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.2.1 — 밝고 깔끔한 화이트/블루/오렌지 SaaS 테마 (v1.2.1: 모바일 메뉴·터치 영역·가독성 개선)
+/* 쇼피메이트 AI v1.2.2 — 밝고 깔끔한 화이트/블루/오렌지 SaaS 테마 (v1.2.2: 모바일 메뉴·터치 영역·가독성 개선)
    ※ 삼성 인터넷 강제 다크 모드 방지: color-scheme: light only (meta + CSS) */
 :root {
   color-scheme: light only;
@@ -827,4 +827,140 @@ button, input, select, textarea { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   v1.2.2 — 공식 로고 워드마크 · 첫 화면 스플래시 인트로
+   ═══════════════════════════════════════════════════════════════ */
+.brand-ai {
+  background: linear-gradient(92deg, #38bdf8 0%, #2563eb 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* 인트로 표시 중 배경 스크롤 잠금 */
+html.splash-open, body.splash-open { overflow: hidden; }
+
+.splash {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px 22px 58px;
+  background:
+    radial-gradient(880px 480px at 50% -6%, rgba(56, 189, 248, .22), rgba(56, 189, 248, 0) 70%),
+    radial-gradient(760px 460px at 90% 106%, rgba(37, 99, 235, .13), rgba(37, 99, 235, 0) 72%),
+    radial-gradient(560px 380px at 4% 94%, rgba(125, 211, 252, .16), rgba(125, 211, 252, 0) 70%),
+    #f8fafc;
+  color: var(--navy);
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 1;
+  transition: opacity .42s ease;
+}
+.splash::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(37, 99, 235, .17) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 68% 58% at 50% 46%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 68% 58% at 50% 46%, #000 0%, transparent 78%);
+  opacity: .6;
+}
+.splash.is-leaving { opacity: 0; pointer-events: none; }
+
+.splash-inner {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  width: 100%; max-width: 1080px;
+}
+.splash-logo {
+  display: inline-flex; align-items: center; gap: 16px;
+  margin-bottom: clamp(26px, 4.6vh, 46px);
+}
+.splash-mark { display: inline-flex; line-height: 0; }
+.splash-mark svg {
+  display: block; width: clamp(58px, 6.6vw, 78px); height: clamp(58px, 6.6vw, 78px);
+  filter: drop-shadow(0 14px 26px rgba(37, 99, 235, .30));
+}
+.splash-word {
+  font-size: clamp(27px, 3.1vw, 40px); font-weight: 900; letter-spacing: -0.035em;
+  line-height: 1; color: var(--navy); white-space: nowrap;
+}
+.splash-line1 {
+  margin: 0;
+  font-size: clamp(19px, 2.7vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.32;
+  background: linear-gradient(92deg, #38bdf8 0%, #3b82f6 46%, #1d4ed8 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.splash-line2 {
+  margin: 8px 0 0;
+  font-size: clamp(28px, 4.6vw, 58px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.22;
+  color: #0b1220; text-wrap: balance;
+}
+.splash-line3 {
+  margin: clamp(16px, 2.6vh, 26px) 0 0;
+  font-size: clamp(14.5px, 1.5vw, 20px); font-weight: 500; letter-spacing: -0.01em; line-height: 1.5;
+  color: #64748b;
+}
+
+/* 순차 페이드인/업 (transform + opacity) */
+.splash-item {
+  opacity: 0; transform: translate3d(0, 22px, 0);
+  animation: splashUp .68s cubic-bezier(.22, 1, .36, 1) forwards;
+  will-change: transform, opacity;
+}
+.splash-logo.splash-item { animation-delay: .10s; }
+.splash-line1.splash-item { animation-delay: .46s; }
+.splash-line2.splash-item { animation-delay: .76s; }
+.splash-line3.splash-item { animation-delay: 1.12s; }
+@keyframes splashUp { to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+/* 건너뛰기 버튼 (우측 상단) */
+.splash-skip {
+  position: absolute; top: 20px; right: 22px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 42px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid #e2e8f0; background: rgba(255, 255, 255, .86);
+  color: #475569; font-family: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
+  cursor: pointer; box-shadow: 0 4px 14px rgba(15, 30, 54, .06);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: background .15s, color .15s, border-color .15s;
+  animation: splashFade .5s ease .2s both;
+}
+.splash-skip:hover { background: #fff; color: var(--blue-700); border-color: var(--blue-200); }
+@keyframes splashFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* 하단 안내 · 얇은 진행 바 */
+.splash-hint {
+  position: absolute; left: 0; right: 0; bottom: 24px; z-index: 2;
+  text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .01em;
+  color: #94a3b8; pointer-events: none;
+  animation: splashFade .6s ease 1.3s both;
+}
+.splash-progress {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+  height: 4px; background: rgba(148, 163, 184, .18); overflow: hidden;
+}
+.splash-progress span {
+  display: block; width: 100%; height: 100%;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #38bdf8 0%, #3b82f6 55%, #1d4ed8 100%);
+  box-shadow: 0 0 12px rgba(59, 130, 246, .5);
+  animation: splashBar 2.5s linear forwards;
+}
+@keyframes splashBar { to { transform: scaleX(1); } }
+
+@media (max-width: 520px) {
+  .splash { padding: 20px 18px 56px; }
+  .splash-skip { top: 14px; right: 14px; height: 40px; padding: 0 14px; font-size: 13px; }
+  .splash-logo { gap: 12px; margin-bottom: 30px; }
+  .splash-word { font-size: 27px; }
+  .splash-line1 { font-size: 19.5px; }
+  .splash-line2 { font-size: 28px; }
+  .splash-line3 { font-size: 14.5px; padding: 0 4px; }
+  .splash-hint { bottom: 22px; font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash { transition: none; }
+  .splash-item { animation: none; opacity: 1; transform: none; }
+  .splash-skip, .splash-hint { animation: none; opacity: 1; }
+  .splash-progress span { animation: none; transform: scaleX(1); }
 }

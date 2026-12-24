@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.2.1 — 앱 로직 (탭, 마진 계산기, CSV, 현지화, 크리에이터, 설정, 모달, 대량 소싱, 운영·트렌드 연동) */
+/* 쇼피메이트 AI v1.2.2 — 앱 로직 (탭, 마진 계산기, CSV, 현지화, 크리에이터, 설정, 모달, 대량 소싱, 운영·트렌드 연동) */
 (function () {
   const S = window.SM;
   const C = S.calc;
@@ -292,7 +292,7 @@
     $('btnExportCsv').addEventListener('click', () => {
       const products = (batch && batch.products.length) ? batch.products : [readProduct()];
       const rows = C.exportRows(products, settings);
-      C.downloadText('shopeemate-shopee-reference-v1.2.1.csv', C.toCsv(rows), 'text/csv');
+      C.downloadText('shopeemate-shopee-reference-v1.2.2.csv', C.toCsv(rows), 'text/csv');
       toast('쇼피 참고용 CSV를 내보냈습니다 (' + products.length + '개 상품 × 8개국)');
     });
     updateCsvStatus();
@@ -485,8 +485,8 @@
       e.target.value = '';
     });
     $('btnRenderCreative').addEventListener('click', () => { renderCreative(); toast('미리보기를 다시 그렸습니다'); });
-    $('btnDlSquare').addEventListener('click', async () => { await S.creative.downloadPng($('cvSquare'), 'shopeemate-thumbnail-1x1-v1.2.1.png'); toast('1:1 썸네일 PNG를 저장했습니다'); });
-    $('btnDlTall').addEventListener('click', async () => { await S.creative.downloadPng($('cvTall'), 'shopeemate-shortcard-9x16-v1.2.1.png'); toast('9:16 숏폼 카드 PNG를 저장했습니다'); });
+    $('btnDlSquare').addEventListener('click', async () => { await S.creative.downloadPng($('cvSquare'), 'shopeemate-thumbnail-1x1-v1.2.2.png'); toast('1:1 썸네일 PNG를 저장했습니다'); });
+    $('btnDlTall').addEventListener('click', async () => { await S.creative.downloadPng($('cvTall'), 'shopeemate-shortcard-9x16-v1.2.2.png'); toast('9:16 숏폼 카드 PNG를 저장했습니다'); });
 
     /* 10초 모션 영상 미리보기/저장 (.webm · Canvas + MediaRecorder) */
     let motionBlob = null, motionUrl = null;
@@ -536,7 +536,7 @@
         const url = motionUrl || URL.createObjectURL(motionBlob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'shopeemate-promo-' + dur + 's-v1.2.1.webm';
+        a.download = 'shopeemate-promo-' + dur + 's-v1.2.2.webm';
         document.body.appendChild(a); a.click();
         setTimeout(() => a.remove(), 1500);
         toast('.webm 모션 영상을 저장했습니다 (' + dur + '초)');

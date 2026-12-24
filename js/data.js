@@ -1,7 +1,7 @@
-/* 쇼피메이트 AI v1.2.1 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 운영·트렌드) */
+/* 쇼피메이트 AI v1.2.2 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 운영·트렌드) */
 window.SM = window.SM || {};
 
-SM.VERSION = '1.2.1';
+SM.VERSION = '1.2.2';
 SM.SETTINGS_KEY = 'shopeemate.settings.v1';
 SM.GEMINI_KEY = 'shopeemate.gemini.v1';
 SM.INPUTS_KEY = 'shopeemate.inputs.v1';
@@ -162,7 +162,7 @@ SM.PLANS = [
   }
 ];
 
-/* ───── 운영·트렌드 (v1.2.1) — BUSINESS 7개 기능 실사용 프로토타입 (브라우저 localStorage) ───── */
+/* ───── 운영·트렌드 (v1.2.2) — BUSINESS 7개 기능 실사용 프로토타입 (브라우저 localStorage) ───── */
 SM.OPS_SAMPLES = {
   purchases: [
     { id: 'p1', name: '제주 조각 감귤 1kg', supplier: '제주 산지직송', costKrw: 8500, weightG: 1100, memo: '겨울 시즌 · 산지직송', domesticKrw: 3000, packingKrw: 500, targetMarginPct: 20 },
