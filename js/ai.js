@@ -41,10 +41,11 @@
 
   function fmtReset(iso) {
     try {
+      if (!iso) return '내일 00:00(KST)';
       const d = new Date(iso);
-      if (!isFinite(d.getTime())) return '내일';
+      if (!isFinite(d.getTime())) return '내일 00:00(KST)';
       return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
-    } catch (e) { return '내일'; }
+    } catch (e) { return '내일 00:00(KST)'; }
   }
 
   async function postProxy(body) {
@@ -79,6 +80,8 @@
   }
 
   function readProxyPayload(r) {
+    /* 오류 응답에도 quota 가 들어올 수 있어 먼저 반영 (초기화 시각 표시용) */
+    if (r.json && r.json.quota && typeof r.json.quota === 'object') quota = r.json.quota;
     if (r.ok && r.json && r.json.ok && typeof r.json.text === 'string') return r.json;
     const code = (r.json && r.json.error && r.json.error.code) || '';
     const msg = (r.json && r.json.error && r.json.error.message) || '';

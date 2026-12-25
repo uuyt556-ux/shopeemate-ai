@@ -759,7 +759,7 @@
     el.innerHTML = '<div class="matrix-head"><h3>기능 제공 범위 <span>v' + esc(S.VERSION) + ' 기준</span></h3>' +
       '<p>지금 바로 쓸 수 있는 기능과 2단계 예정 기능을 정직하게 구분해 표시합니다.</p></div>' +
       '<div class="table-wrap"><table class="feature-table"><thead><tr><th>기능</th><th>지금 제공</th><th>2단계 예정 · 비고</th></tr></thead><tbody>' +
-      S.FEATURE_MATRIX.map(r => '<tr><td><strong>' + esc(r[0]) + '</strong></td><td>' + tag(r[1]) + '</td><td>' + (r[2] ? tag(r[2]) : '<span class="muted">—</span>') + '</td></tr>').join('') +
+      S.FEATURE_MATRIX.map(r => '<tr><td><strong>' + esc(r[0]) + '</strong></td><td>' + tag(r[1]) + '</td><td>' + (r[2] ? (/^지금|2단계|준비/.test(r[2]) ? tag(r[2]) : '<span class="mtag mtag-soon">2단계 예정</span> <span class="mtext">' + esc(r[2]) + '</span>') : '<span class="muted">—</span>') + '</td></tr>').join('') +
       '</tbody></table></div>';
   }
   function renderPlans() {
