@@ -407,7 +407,7 @@
     $('btnExportCsv').addEventListener('click', () => {
       const products = productsForExport();
       const rows = C.exportRows(products, settings);
-      C.downloadText('shopeemate-shopee-reference-v1.3.0.csv', C.toCsv(rows), 'text/csv');
+      C.downloadText('shopeemate-shopee-reference-v' + S.VERSION + '.csv', C.toCsv(rows), 'text/csv');
       toast('쇼피 참고용 CSV를 내보냈습니다 (' + products.length + '개 상품 × 8개국)');
     });
     const xlsxBtn = $('btnExportXlsx');
@@ -421,7 +421,7 @@
           toast('쇼피 참고용 엑셀(.xlsx)을 내보냈습니다 — ' + res.products + '개 상품 × 8개국 = ' + res.rows + '행 · 시트: ' + res.sheets.join(', '), 3600);
         } catch (err) {
           const rows = C.exportRows(products, settings);
-          C.downloadText('shopeemate-shopee-reference-v1.3.0.csv', C.toCsv(rows), 'text/csv');
+          C.downloadText('shopeemate-shopee-reference-v' + S.VERSION + '.csv', C.toCsv(rows), 'text/csv');
           toast('엑셀 파일 생성에 실패해 CSV로 대신 저장했습니다 — ' + (err && err.message ? err.message : err), 4400);
         } finally {
           xlsxBtn.disabled = false; xlsxBtn.textContent = old;

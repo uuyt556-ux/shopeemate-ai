@@ -336,7 +336,7 @@
         rows.push([item.name, item.supplier, Math.round(item.costKrw), Math.round(item.weightG), s.discountPct, s.minMarginPct, '', '', '', '', '', '', status.label]);
       }
     });
-    C.downloadText('shopeemate-campaign-simulation-v1.3.0.csv', C.toCsv(rows), 'text/csv');
+    C.downloadText('shopeemate-campaign-simulation-v' + S.VERSION + '.csv', C.toCsv(rows), 'text/csv');
     toast('캠페인 시뮬레이션 CSV를 내보냈습니다 (' + state.purchases.length + '개 상품 · UTF-8 BOM)');
   }
 

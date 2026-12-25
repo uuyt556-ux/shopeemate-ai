@@ -439,7 +439,7 @@
     if (!state.results.length) { toast('먼저 「⚡ 원클릭 AI 대량 소싱 실행」을 눌러 주세요'); return; }
     const codes = state.results[0].codes;
     const rows = bulkExportRows(state.results, codes);
-    C.downloadText('shopeemate-bulk-registration-v1.3.0.csv', C.toCsv(rows), 'text/csv');
+    C.downloadText('shopeemate-bulk-registration-v' + S.VERSION + '.csv', C.toCsv(rows), 'text/csv');
     toast('쇼피 대량등록 CSV를 내보냈습니다 (' + state.results.length + '상품 × ' + codes.length + '개국 = ' + (rows.length - 1) + '행 · UTF-8 BOM)');
   }
 
@@ -455,7 +455,7 @@
       toast('쇼피 대량등록 엑셀(.xlsx)을 내보냈습니다 (' + res.products + '상품 × ' + codes.length + '개국 = ' + res.rows + '행 · 시트: ' + res.sheets.join(', ') + ')', 3800);
     } catch (err) {
       const rows = bulkExportRows(state.results, codes);
-      C.downloadText('shopeemate-bulk-registration-v1.3.0.csv', C.toCsv(rows), 'text/csv');
+      C.downloadText('shopeemate-bulk-registration-v' + S.VERSION + '.csv', C.toCsv(rows), 'text/csv');
       toast('엑셀 파일 생성에 실패해 CSV로 대신 저장했습니다 — ' + (err && err.message ? err.message : err), 4400);
     } finally {
       if (btn) { btn.disabled = !state.results.length; btn.textContent = old; }
