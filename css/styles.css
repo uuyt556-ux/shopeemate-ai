@@ -971,7 +971,7 @@ html.splash-open, body.splash-open { overflow: hidden; }
 /* #login 해시로 바로 진입: 스플래시를 건너뛰고 로그인 화면을 먼저 그린다 */
 html.auth-hash #appSplash { display: none !important; }
 html.auth-hash, html.auth-hash body { overflow: hidden !important; }
-html.auth-hash #loginView { display: block !important; }
+html.auth-hash #loginView:not([hidden]) { display: block !important; }
 
 html.auth-open, body.auth-open { overflow: hidden; }
 .auth-view {

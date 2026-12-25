@@ -154,6 +154,8 @@
     v.hidden = true;
     document.documentElement.classList.remove('auth-open');
     document.body.classList.remove('auth-open');
+    /* v1.3.0 — #login 해시로 진입한 경우에도 닫으면 스크롤 잠금·강제 표시를 풀어준다 */
+    document.documentElement.classList.remove('auth-hash');
     if (location.hash === '#login') {
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
     }
