@@ -6,11 +6,11 @@
   <meta name="color-scheme" content="light only">
   <meta name="theme-color" content="#ffffff">
   <title>쇼피메이트 AI — 8개국 마진 계산 · AI 현지화 · 숏폼 썸네일 · 원클릭 대량 소싱 · 운영·트렌드</title>
-  <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기(실시간 환율·CSV·엑셀 .xlsx), 내장 AI 현지화 상품명·상세 카피(키리스), 10초 숏폼·썸네일·모션 영상(.webm), 원클릭 AI 대량 소싱, BUSINESS 운영·트렌드. 쇼피 API 심사 없이 바로 쓰는 v1.3.0.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.3.0">
-  <link rel="stylesheet" href="css/styles.css?v=1.3.0">
+  <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기(실시간 환율·CSV·엑셀 .xlsx), 내장 AI 현지화 상품명·상세 카피(키리스), 10초 숏폼·썸네일·모션 영상(.webm), 원클릭 AI 대량 소싱, BUSINESS 운영·트렌드. 포트원(PortOne V2) + KG이니시스 정기결제·구독 관리 연동(v1.4.0).">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.4.0">
+  <link rel="stylesheet" href="css/styles.css?v=1.4.0">
   <script>
-    /* v1.3.0 — #login 해시로 진입하면 스플래시 인트로를 건너뛰고 로그인 화면을 바로 표시 */
+    /* v1.4.0 — #login 해시로 진입하면 스플래시 인트로를 건너뛰고 로그인 화면을 바로 표시 */
     if (location.hash === '#login') document.documentElement.className += ' auth-hash';
   </script>
 </head>
@@ -63,6 +63,7 @@
           <span class="nav-user-avatar" id="navUserAvatar" aria-hidden="true">D</span>
           <span class="nav-user-name" id="navUserName"></span>
         </span>
+        <button class="btn btn-ghost btn-sm" id="navAccountBtn" type="button">💳 내 구독</button>
         <button class="btn btn-outline btn-sm" id="navLogoutBtn" type="button" hidden>로그아웃</button>
       </div>
     </div>
@@ -77,8 +78,9 @@
       <button class="mobile-nav-item" id="btnMobileLogin" type="button">🔐 로그인</button>
       <span class="mobile-nav-user" id="btnMobileUser" hidden>
         <span class="nav-user-avatar" id="mobileUserAvatar" aria-hidden="true">D</span>
-        <span class="mobile-nav-user-txt"><strong id="mobileUserName"></strong><small>데모 로그인 · 브라우저 저장</small></span>
+        <span class="mobile-nav-user-txt"><strong id="mobileUserName"></strong><small id="mobileUserSub">데모 로그인 · 브라우저 저장</small></span>
       </span>
+      <button class="mobile-nav-item" id="btnMobileAccount" type="button">💳 내 구독·결제</button>
       <button class="mobile-nav-item" id="btnMobileLogout" type="button" hidden>🚪 로그아웃</button>
       <button class="mobile-nav-item" id="btnNavSettings" type="button">⚙ 설정</button>
     </nav>
@@ -106,7 +108,7 @@
           <button class="btn btn-outline btn-lg" id="btnHeroPricing" type="button">요금제 보기</button>
           <button class="btn btn-ghost btn-lg hero-guide-btn" id="btnGuideAgain" type="button">🚀 3단계 빠른 시작 가이드</button>
         </div>
-        <p class="hero-meta">v1.3.0 · 실시간 환율 반영 · 요율은 <strong>참고용 기본값</strong>(직접 수정 가능) · 결제 연동 준비 중</p>
+        <p class="hero-meta">v1.4.0 · 실시간 환율 반영 · 요율은 <strong>참고용 기본값</strong>(직접 수정 가능) · 결제 <strong>포트원 + KG이니시스</strong> (PG 심사·키 등록 대기)</p>
       </div>
     </section>
 
@@ -392,8 +394,8 @@
           <div class="bulk-notice" role="note">
             <span class="bulk-notice-ico" aria-hidden="true">⚡</span>
             <div>
-              <strong>원클릭 AI 대량 소싱 <span class="bulk-ver">v1.3.0</span> — 상품 등록 준비를 원클릭으로 완성!</strong>
-              <p>쇼피 오픈플랫폼 API 직접 등록·서버 기반 AI 실사 이미지 생성·월간 결제는 2단계 연동 예정입니다. 현재 v1.3.0은 내장 AI 현지화 + 대량 마진·썸네일 생성 + 대량등록용 CSV·엑셀(.xlsx) 파일 출력을 제공합니다.</p>
+              <strong>원클릭 AI 대량 소싱 <span class="bulk-ver">v1.4.0</span> — 상품 등록 준비를 원클릭으로 완성!</strong>
+              <p>쇼피 오픈플랫폼 API 직접 등록·서버 기반 AI 실사 이미지 생성은 2단계 예정입니다. 월간 등록권 결제는 포트원 + KG이니시스 PG 심사·키 등록 후 열립니다. 현재 v1.4.0은 내장 AI 현지화 + 대량 마진·썸네일 생성 + 대량등록용 CSV·엑셀(.xlsx) 파일 출력을 제공합니다.</p>
             </div>
           </div>
 
@@ -524,7 +526,7 @@
           <div class="ops-banner" role="note">
             <span class="ops-banner-ico" aria-hidden="true">📊</span>
             <div>
-              <strong>운영·트렌드 <span class="bulk-ver">v1.3.0</span> — BUSINESS 7개 기능 실사용 도구</strong>
+              <strong>운영·트렌드 <span class="bulk-ver">v1.4.0</span> — BUSINESS 7개 기능 실사용 도구</strong>
               <p>2단계 쇼피 API 연동 예정 (현재 시뮬레이션·예약 큐 관리) — 매입가·캠페인·부스팅·플래시딜·트렌드 데이터는 이 브라우저(localStorage)에만 저장되며 실제 쇼피 판매자센터에는 반영되지 않습니다.</p>
               <div class="ops-feature-chips">
                 <span>① 통합 대시보드</span><span>② 상품 매입가 관리</span><span>③ 스마트 마진 계산</span><span>④ 대량 할인 및 캠페인</span><span>⑤ 자동 부스팅</span><span>⑥ 플래시딜 자동화</span><span>⑦ AI 트렌드 상품 탐색</span>
@@ -660,12 +662,13 @@
         <div class="section-head center">
           <span class="eyebrow">PRICING</span>
           <h2>성장 단계에 맞는 플랜을 선택하세요</h2>
-          <p>월간 / 연간(15% 할인) 결제 주기를 선택하세요. 현재 v1.3.0은 모든 기능을 무료로 사용할 수 있으며, 실제 결제(PG) 연동은 준비 중입니다. 카드에는 <strong>지금 제공되는 기능</strong>과 <strong>2단계 예정 기능</strong>을 구분해 표시했습니다.</p>
+          <p>월간 / 연간(15% 할인) 결제 주기를 선택하세요. 현재 v1.4.0은 모든 기능을 무료로 사용할 수 있으며, 유료 결제는 <strong>포트원(PortOne V2) + KG이니시스</strong>로 연동되어 키 등록·PG 심사 후 열립니다. 카드에는 <strong>지금 제공되는 기능</strong>과 <strong>2단계 예정 기능</strong>을 구분해 표시했습니다.</p>
         </div>
         <div class="billing-toggle" role="group" aria-label="결제 주기 선택">
           <button class="billing-btn" type="button" data-billing="monthly" aria-pressed="false">월간 결제</button>
           <button class="billing-btn is-active" type="button" data-billing="yearly" aria-pressed="true">연간 결제 <span class="billing-save">15% 할인</span></button>
         </div>
+        <p class="pg-status is-checking" id="pgStatusBadge" role="status">⏳ 결제 서버 상태 확인 중…</p>
         <div class="plans" id="pricingSectionPlans"></div>
         <div class="addon-grid" id="addonGridSection">
           <div id="bulkAddonSection"></div>
@@ -673,7 +676,7 @@
         </div>
         <div class="feature-matrix" id="featureMatrix" aria-label="기능 제공 범위"></div>
         <div class="pricing-note">
-          <p><strong>안내</strong> — 실제 결제(PG) 연동은 아직 구현되지 않았습니다. 도입 문의·사전 신청은 <a href="mailto:uuyt77@naver.com">uuyt77@naver.com</a> 으로 연락 주세요.</p>
+          <p><strong>안내</strong> — 결제는 포트원(PortOne V2) + KG이니시스로 연동되어 있으며, 현재는 <strong>키 등록·PG 심사 대기 중</strong>입니다. 유료 플랜·부가 서비스 버튼을 누르면 결제 예정 금액과 안내를 확인할 수 있고, 키 등록 전에는 어떤 금액도 청구되지 않습니다. 도입 문의·사전 신청: <a href="mailto:uuyt77@naver.com">uuyt77@naver.com</a></p>
           <p class="pricing-legal-links"><button class="link-btn" data-open-modal="modalRefund" type="button">환불규정</button> · <button class="link-btn" data-open-modal="modalTerms" type="button">이용약관</button> · <button class="link-btn" data-open-modal="modalPrivacy" type="button">개인정보처리방침</button> · <button class="link-btn" data-open-modal="modalHelp" type="button">고객센터 · FAQ</button></p>
           <button class="btn btn-orange" id="btnInquiry" type="button">사전 신청 / 도입 문의</button>
         </div>
@@ -713,11 +716,15 @@
         </details>
         <details>
           <summary>원클릭 AI 대량 소싱은 실제로 쇼피에 상품을 등록하나요?</summary>
-          <p>v1.3.0에서는 여러 상품의 <strong>마진·판매가 계산, 현지어 SEO 상품명·상세 카피(내장 AI 또는 템플릿), 1:1 썸네일(1080×1080 PNG), 쇼피 대량등록용 CSV(UTF-8 BOM)·엑셀(.xlsx)</strong>까지 브라우저에서 즉시 생성합니다. 쇼피 오픈플랫폼 API를 통한 직접 등록, 서버 기반 AI 실사 이미지 생성, 월간 등록권 결제는 2단계 연동 예정입니다.</p>
+          <p>v1.4.0에서는 여러 상품의 <strong>마진·판매가 계산, 현지어 SEO 상품명·상세 카피(내장 AI 또는 템플릿), 1:1 썸네일(1080×1080 PNG), 쇼피 대량등록용 CSV(UTF-8 BOM)·엑셀(.xlsx)</strong>까지 브라우저에서 즉시 생성합니다. 쇼피 오픈플랫폼 API를 통한 직접 등록, 서버 기반 AI 실사 이미지 생성은 2단계 연동 예정이고, 월간 등록권 결제는 포트원(PortOne V2) + KG이니시스 연동(키 등록 대기)으로 준비되어 있습니다.</p>
         </details>
         <details>
           <summary>부가 서비스(대량 소싱 등록권 · AI 상품 비디오) 요금은 어떻게 되나요?</summary>
-          <p>유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스로 <strong>원클릭 AI 대량 소싱 ₩80,000~ / 월</strong>(월간 등록권 100 / 200 / 300 / 500건), <strong>AI 상품 비디오 생성 ₩95,000~ / 월</strong>(월간 영상 10 / 30 / 50편), VAT 별도입니다. 제공 범위는 카드에 표시된 <b>지금 제공 기능</b>과 <b>2단계 예정 기능</b>을 참고해 주세요. 현재는 예상 요금 미리보기·사전 신청만 가능하며 실제 결제(PG)는 연동되어 있지 않습니다. 도입 문의: uuyt77@naver.com</p>
+          <p>유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스로 <strong>원클릭 AI 대량 소싱 ₩80,000~ / 월</strong>(월간 등록권 100 / 200 / 300 / 500건), <strong>AI 상품 비디오 생성 ₩95,000~ / 월</strong>(월간 영상 10 / 30 / 50편), VAT 별도입니다. 제공 범위는 카드에 표시된 <b>지금 제공 기능</b>과 <b>2단계 예정 기능</b>을 참고해 주세요. 결제는 포트원(PortOne V2) + KG이니시스 1회 결제로 연동되어 있으며, 현재는 PG 심사·키 등록 대기 중입니다. 도입 문의: uuyt77@naver.com</p>
+        </details>
+        <details>
+          <summary>유료 결제·정기결제는 어떻게 이뤄지나요?</summary>
+          <p>유료 플랜은 <strong>포트원(PortOne V2) + KG이니시스</strong> 빌링키(카드 등록) 방식의 정기결제로, 부가 서비스는 단건 결제로 진행합니다. 결제 전에 이메일 서버 회원으로 로그인해야 하며(데모 체험과 구분), 결제 금액은 반드시 서버가 포트원 API로 다시 조회해 검증한 뒤에만 구독·이용권이 등록됩니다. 정기결제는 <b>내 구독·결제</b>에서 언제든 해지 예약할 수 있고, 해지 시 다음 결제가 중지됩니다. <strong>현재는 포트원 키 등록·PG 심사 대기 중이라 실제 결제는 이뤄지지 않습니다.</strong></p>
         </details>
         <details>
           <summary>BUSINESS 플랜과 운영·트렌드 탭은 실제 쇼피와 연동되나요?</summary>
@@ -729,7 +736,7 @@
         </details>
         <details>
           <summary>환불과 이용 조건은 어떻게 되나요?</summary>
-          <p>현재는 유료 결제(PG)가 연동되어 있지 않아 결제가 발생하지 않습니다. 유료 전환 이후 적용될 환불 기준은 <button class="link-btn" data-open-modal="modalRefund" type="button">환불규정</button>, 서비스 이용 조건은 <button class="link-btn" data-open-modal="modalTerms" type="button">이용약관</button>, 개인정보 처리 방식은 <button class="link-btn" data-open-modal="modalPrivacy" type="button">개인정보처리방침</button>에서 확인할 수 있습니다.</p>
+          <p>현재는 포트원 키 등록 전이라 <b>실제 결제가 발생하지 않습니다</b>. 유료 결제가 시작되면 환불 기준은 <button class="link-btn" data-open-modal="modalRefund" type="button">환불규정</button>, 서비스 이용 조건은 <button class="link-btn" data-open-modal="modalTerms" type="button">이용약관</button>, 개인정보 처리 방식은 <button class="link-btn" data-open-modal="modalPrivacy" type="button">개인정보처리방침</button>에서 확인할 수 있습니다.</p>
         </details>
       </div>
     </section>
@@ -758,6 +765,7 @@
         <div>
           <h4>서비스</h4>
           <a href="#pricing">요금제</a>
+          <button class="link-btn" id="btnFooterAccount" type="button">💳 내 구독·결제</button>
           <button class="link-btn" id="btnFooterSettings" type="button">환율·수수료 설정</button>
           <button class="link-btn" id="btnFooterPricing" type="button">요금제 모달 보기</button>
           <button class="link-btn" id="btnFooterBackup" type="button">데이터 백업·복원</button>
@@ -778,8 +786,8 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 원철프로그램연구소 · Shopeemate AI v1.3.0</span>
-      <span>※ 쇼피메이트 AI는 Shopee 공식 서비스가 아닌 독립 서비스이며, 요율·환율은 참고용 기본값입니다.</span>
+      <span>© 2026 원철프로그램연구소 · Shopeemate AI v1.4.0</span>
+      <span>※ 쇼피메이트 AI는 Shopee 공식 서비스가 아닌 독립 서비스이며, 요율·환율은 참고용 기본값입니다. 결제: 포트원(PortOne V2) + KG이니시스</span>
     </div>
   </footer>
 
@@ -798,7 +806,7 @@
         <!-- ① 로그인 -->
         <div class="auth-pane" id="authPaneLogin">
           <h1 class="auth-title">로그인</h1>
-          <p class="auth-sub">계정에 로그인하세요</p>
+          <p class="auth-sub">이메일 계정으로 로그인하세요 — 유료 결제·구독은 서버 회원만 가능합니다</p>
 
           <div class="auth-social">
             <button class="auth-social-btn auth-google" id="btnGoogleLogin" type="button">
@@ -836,7 +844,7 @@
         <!-- ② 회원가입 -->
         <div class="auth-pane" id="authPaneSignup" hidden>
           <h1 class="auth-title">회원가입</h1>
-          <p class="auth-sub">데모 계정을 만들어 바로 체험해 보세요</p>
+          <p class="auth-sub">이메일 계정을 만들면 결제·구독을 서버에 안전하게 보관합니다</p>
           <form class="auth-form" id="formSignup" novalidate>
             <label class="auth-field"><span>이름</span>
               <input id="signupName" type="text" autocomplete="name" placeholder="이름을 입력하세요">
@@ -846,7 +854,7 @@
             </label>
             <label class="auth-field"><span>비밀번호</span>
               <span class="auth-pass-wrap">
-                <input id="signupPassword" type="password" autocomplete="new-password" placeholder="비밀번호 (6자 이상)">
+                <input id="signupPassword" type="password" autocomplete="new-password" placeholder="비밀번호 (8자 이상)">
                 <button class="auth-eye" type="button" data-pw-toggle="signupPassword" aria-label="비밀번호 보기" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.2 12S5.7 5.5 12 5.5 21.8 12 21.8 12 18.3 18.5 12 18.5 2.2 12 2.2 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="eye-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1c.46-.06.93-.1 1.4-.1 6.3 0 9.8 6.5 9.8 6.5a17.6 17.6 0 0 1-3.2 4M6.4 7.5A17.4 17.4 0 0 0 2.2 12s3.5 6.5 9.8 6.5c1.5 0 2.9-.37 4.1-.95M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               </span>
             </label>
@@ -881,7 +889,7 @@
           </div>
         </div>
 
-        <p class="auth-demo-note">※ 현재 데모 로그인(브라우저 저장) · 실제 Google/카카오 OAuth는 2단계 예정</p>
+        <p class="auth-demo-note">※ 이메일 회원가입·로그인은 서버 저장(Cloudflare D1) · Google/카카오 버튼은 데모 체험(실제 OAuth는 2단계 예정)</p>
         <p class="auth-legal-links">
           <button class="auth-link" data-open-modal="modalTerms" type="button">이용약관</button>
           <span aria-hidden="true">·</span>
@@ -904,7 +912,7 @@
       <div class="modal-head">
         <div>
           <h3 id="modalPricingTitle">요금제 안내</h3>
-          <p>v1.3.0 · 실제 결제는 아직 연동되어 있지 않습니다. 월간 / 연간(15% 할인) 토글로 요금을 비교해 보세요.</p>
+          <p>v1.4.0 · 결제: 포트원(PortOne V2) + KG이니시스 (키 등록 대기). 월간 / 연간(15% 할인) 토글로 요금을 비교해 보세요.</p>
         </div>
         <button class="icon-btn" type="button" data-close="modalPricing" aria-label="닫기">✕</button>
       </div>
@@ -913,13 +921,14 @@
           <button class="billing-btn" type="button" data-billing="monthly" aria-pressed="false">월간 결제</button>
           <button class="billing-btn is-active" type="button" data-billing="yearly" aria-pressed="true">연간 결제 <span class="billing-save">15% 할인</span></button>
         </div>
+        <p class="pg-status is-checking" id="pgStatusBadgeModal" role="status">⏳ 결제 서버 상태 확인 중…</p>
         <div class="plans plans-modal" id="pricingModalPlans"></div>
         <div class="addon-grid" id="addonGridModal">
           <div id="bulkAddonModal"></div>
           <div id="videoAddonModal"></div>
         </div>
         <div class="pricing-note">
-          <p><strong>안내</strong> — 표시된 가격은 출시 예정 요금제이며 현재 결제(PG) 연동은 미구현입니다. 도입 문의·사전 신청: <a href="mailto:uuyt77@naver.com">uuyt77@naver.com</a></p>
+          <p><strong>안내</strong> — 결제는 포트원(PortOne V2) + KG이니시스로 연동되어 있으며, 현재는 키 등록·PG 심사 대기 중입니다. 도입 문의·사전 신청: <a href="mailto:uuyt77@naver.com">uuyt77@naver.com</a></p>
           <p class="pricing-legal-links"><button class="link-btn" data-open-modal="modalRefund" type="button">환불규정</button> · <button class="link-btn" data-open-modal="modalTerms" type="button">이용약관</button> · <button class="link-btn" data-open-modal="modalPrivacy" type="button">개인정보처리방침</button> · <button class="link-btn" data-open-modal="modalHelp" type="button">고객센터 · FAQ</button></p>
           <button class="btn btn-orange" id="btnInquiryModal" type="button">사전 신청 / 도입 문의</button>
         </div>
@@ -1024,8 +1033,8 @@
     <div class="modal-dialog modal-sm">
       <div class="modal-head">
         <div>
-          <h3 id="modalAuthDemoTitle">🔐 <span id="authDemoVia">Google</span> 로그인 — 데모</h3>
-          <p>실제 OAuth 인증은 아직 연동되어 있지 않습니다.</p>
+          <h3 id="modalAuthDemoTitle">🔐 <span id="authDemoVia">Google</span> 로그인 — 데모 체험</h3>
+          <p>Google/카카오 버튼은 실제 OAuth가 아닌 데모 체험입니다.</p>
         </div>
         <button class="icon-btn" type="button" data-close="modalAuthDemo" aria-label="닫기">✕</button>
       </div>
@@ -1111,9 +1120,9 @@
           <li>데이터 JSON 백업·복원</li>
         </ul>
         <h4>제3조 (제공 범위와 2단계 예정 기능)</h4>
-        <p>① 서비스는 Shopee 공식 서비스가 아닌 독립 도구입니다. ② <strong>쇼피 오픈플랫폼 API 연동(자동 상품 등록·자동 부스팅·플래시딜 자동 실행·주문 수집), 서버 AI 실사 이미지·영상 생성, 유료 결제(PG)·구독 관리, 실제 Google/카카오 OAuth·클라우드 동기화</strong>는 아직 제공되지 않으며 <strong>2단계 예정</strong>입니다. ③ 화면에 "2단계 예정"·"준비 중"으로 표시된 기능은 현재 제공되지 않습니다.</p>
+        <p>① 서비스는 Shopee 공식 서비스가 아닌 독립 도구입니다. ② <strong>쇼피 오픈플랫폼 API 연동(자동 상품 등록·자동 부스팅·플래시딜 자동 실행·주문 수집), 서버 AI 실사 이미지·영상 생성, 실제 Google/카카오 OAuth·클라우드 데이터 동기화</strong>는 아직 제공되지 않으며 <strong>2단계 예정</strong>입니다. ③ 화면에 "2단계 예정"·"준비 중"으로 표시된 기능은 현재 제공되지 않습니다. ④ 유료 결제·정기결제는 포트원(PortOne V2) + KG이니시스로 연동되어 있으며, 포트원 키 등록·PG 심사 완료 전까지는 실제 결제가 이뤄지지 않습니다.</p>
         <h4>제4조 (요금과 결제)</h4>
-        <p>현재 유료 결제는 연동되어 있지 않아 모든 기능을 무료로 이용할 수 있습니다. 요금제 카드의 금액은 출시 예정 기준이며, 유료 결제 도입 시 요금·결제·환불 조건을 사전에 공지합니다.</p>
+        <p>현재는 PG 심사·키 등록 대기 중이어서 모든 기능을 무료로 이용할 수 있습니다. 유료 결제가 개시되면 요금제 카드의 금액(VAT 별도)을 따르며, 정기결제는 카드 빌링키 등록 후 첫 결제와 함께 시작됩니다. 결제 금액은 서버가 포트원 API로 재조회해 검증한 뒤에만 구독·이용권을 등록합니다. 정기결제는 「내 구독·결제」에서 언제든 해지 예약할 수 있고, 해지 시 다음 결제가 중지되며 이미 결제한 이용 기간까지 이용할 수 있습니다.</p>
         <h4>제5조 (이용자의 의무)</h4>
         <ul>
           <li>타인의 권리를 침해하거나 법령·쇼피 정책에 위반되는 상품 정보를 생성·게시하는 데 서비스를 사용해서는 안 됩니다.</li>
@@ -1150,7 +1159,13 @@
       </div>
       <div class="modal-body legal-doc">
         <h4>1. 수집하는 정보</h4>
-        <p>쇼피메이트 AI는 회원가입 없이 이용할 수 있으며, 회원 데이터베이스 서버를 운영하지 않습니다. 이용자가 입력한 상품 정보·설정·매입가·캠페인·부스팅·플래시딜·입력값과 데모 계정(이름·이메일·데모 비밀번호 해시)은 <strong>이용자의 브라우저 localStorage에만 저장</strong>되고 운영사 서버로 전송되지 않습니다. 문의 이메일로 제공한 정보는 답변 목적으로만 사용합니다.</p>
+        <p>쇼피메이트 AI는 <strong>회원가입 없이도 무료 기능을 이용</strong>할 수 있으며, 이 경우 입력한 상품 정보·설정·매입가·캠페인·부스팅·플래시딜·입력값과 데모 계정은 <strong>이용자의 브라우저 localStorage에만 저장</strong>되고 운영사 서버로 전송되지 않습니다. 다만 <strong>유료 결제·구독을 위해 이메일 회원가입·로그인을 하면</strong> 아래 정보가 서비스 운영 서버(Cloudflare Workers + D1)에 저장됩니다.</p>
+        <ul>
+          <li><strong>회원 정보</strong>: 이름, 이메일 주소, 비밀번호 해시(PBKDF2-SHA256 랜덤 솔트 — 비밀번호 원문은 저장하지 않음), 결제창 필수 항목으로 입력한 휴대폰 번호</li>
+          <li><strong>구독·결제 정보</strong>: 구독 플랜·결제 주기·상태·다음 결제일, 결제 내역(상품·금액·상태·거래 번호), 포트원이 발급한 카드 빌링키(해지 시 즉시 삭제)</li>
+          <li><strong>로그인 세션</strong>: 랜덤 세션 토큰의 SHA-256 해시와 만료 시각(30일) — 토큰 원문은 저장하지 않음</li>
+        </ul>
+        <p>카드 번호·유효기간·비밀번호(CVC) 등 결제 카드 정보는 운영사 서버를 거치지 않고 포트원(PortOne V2) · KG이니시스 결제창에서 직접 처리됩니다.</p>
         <h4>2. 브라우저 저장 구조 (localStorage)</h4>
         <div class="table-wrap">
           <table class="data-table legal-table">
@@ -1164,6 +1179,8 @@
               <tr><td><code>shopeemate.clientId.v1</code></td><td>내장 AI 하루 사용 횟수 집계용 익명 브라우저 식별자</td></tr>
               <tr><td><code>shopeemate.onboarding.v1</code> / <code>shopeemate.billing.v1</code> / <code>shopeemate.lastBackup.v1</code></td><td>온보딩 표시 여부·결제 주기 토글·마지막 백업 시각</td></tr>
               <tr><td><code>shopeemate.gemini.v1</code> (선택)</td><td>이용자가 직접 입력한 Gemini API 키와 모델명 — 입력한 경우에만 저장</td></tr>
+              <tr><td><code>shopeemate.session.v1</code></td><td>서버 회원 로그인 세션 토큰과 회원 표시 정보(이름·이메일) — 서버 회원가입·로그인 시에만 저장</td></tr>
+              <tr><td><code>shopeemate.pending.v1</code> (sessionStorage)</td><td>포트원 결제창 리디렉트 복귀 시 결제 확인용 임시 정보 — 처리 후 즉시 삭제</td></tr>
             </tbody>
           </table>
         </div>
@@ -1178,12 +1195,14 @@
           <li>환율 조회: open.er-api.com (요청 시 IP 등 일반 접속 정보가 해당 서비스에 전달됨)</li>
           <li>AI: Cloudflare Workers(중계) · Google Gemini API</li>
           <li>엑셀(.xlsx) 생성: SheetJS CDN (라이브러리 파일만 내려받음)</li>
+          <li>결제: 포트원(PortOne V2 · api.portone.io, 브라우저 SDK cdn.portone.io) · KG이니시스 — 결제 시 이름·이메일·휴대폰 번호가 결제 대행사로 전달됩니다</li>
+          <li>회원·결제 저장: Cloudflare Workers + D1 (해외 리전에 저장될 수 있음)</li>
         </ul>
         <p>JSON 백업 파일에는 보안을 위해 <strong>Gemini API 키가 포함되지 않습니다</strong>.</p>
         <h4>5. 보관 기간과 파기</h4>
-        <p>브라우저 저장 정보는 이용자가 <b>⚙ 설정 → 데이터 초기화</b> 또는 브라우저의 사이트 데이터 삭제로 언제든 지울 수 있습니다. 내장 AI 사용 횟수 집계는 일 단위로 초기화됩니다.</p>
+        <p>브라우저 저장 정보는 이용자가 <b>⚙ 설정 → 데이터 초기화</b> 또는 브라우저의 사이트 데이터 삭제로 언제든 지울 수 있습니다. 서버 회원·결제 정보는 회원 탈퇴 또는 삭제 요청 시까지 보관하며, 관련 법령(전자상거래법 등)에 따라 결제 기록을 일정 기간 보관해야 하는 경우 해당 기간 동안 보관 후 파기합니다. 정기결제를 해지하면 카드 빌링키는 즉시 삭제합니다. 내장 AI 사용 횟수 집계는 일 단위로 초기화됩니다.</p>
         <h4>6. 이용자의 권리와 문의</h4>
-        <p>이용자는 자신의 데이터를 <b>JSON 백업</b>으로 내려받거나 삭제할 수 있습니다. 개인정보 관련 문의: <strong>uuyt77@naver.com</strong></p>
+        <p>이용자는 자신의 데이터를 <b>JSON 백업</b>으로 내려받거나, 문의 이메일로 서버 회원 정보·결제 내역의 열람·정정·삭제를 요청할 수 있습니다. 개인정보 관련 문의: <strong>uuyt77@naver.com</strong></p>
       </div>
       <div class="modal-foot">
         <button class="btn btn-outline" type="button" data-close="modalPrivacy">닫기</button>
@@ -1205,7 +1224,7 @@
       <div class="modal-body legal-doc">
         <div class="legal-callout">
           <strong>지금은 결제가 없습니다</strong>
-          <p>현재 v1.3.0은 <b>유료 결제(PG)가 연동되어 있지 않아 결제가 발생하지 않으며</b>, 모든 기능을 무료로 이용합니다. 아래 기준은 유료 결제가 시작된 이후 결제 건에 적용됩니다.</p>
+          <p>현재 v1.4.0은 포트원 키 등록·PG 심사 대기 중이어서 <b>실제 결제가 발생하지 않으며</b>, 모든 기능을 무료로 이용합니다. 아래 기준은 유료 결제가 시작된 이후 결제 건에 적용됩니다.</p>
         </div>
         <h4>1. 디지털 서비스·이용권의 특성</h4>
         <p>쇼피메이트 AI의 유료 상품(월간 구독, 원클릭 대량 소싱 등록권, AI 상품 비디오 생성권 등)은 결제 즉시 제공되는 디지털 콘텐츠·이용권입니다. 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항 및 콘텐츠이용자보호지침에 따라, 제공이 시작된 경우 청약철회가 제한될 수 있습니다. 다만 아래 기준에 해당하면 환불합니다.</p>
@@ -1220,9 +1239,9 @@
         <h4>3. 환불 요청 방법</h4>
         <p>문의 이메일(<strong>uuyt77@naver.com</strong>)로 결제일·결제 수단·주문 번호를 보내 주세요. 영업일 기준 3일 내 확인 후, 환불 사유가 인정되면 7일 이내 결제 수단으로 환불합니다. 카드사·결제대행사(PG)의 처리 기간은 별도로 소요될 수 있습니다.</p>
         <h4>4. 부가 서비스(등록권·비디오 생성권)</h4>
-        <p>월간 등록권·비디오 생성권은 결제 주기 중 미사용분에 대해 위 기준을 적용합니다. 실제 결제가 시작되면 요금·제공 범위·환불 기준을 요금제 화면과 이 규정에 다시 공지합니다.</p>
-        <h4>5. 데모·체험 범위</h4>
-        <p>현재 모든 기능은 무료 체험 범위이며 결제가 없으므로 환불 대상 금액이 없습니다. 유료 전환 전에 충분히 기능을 확인해 주세요.</p>
+        <p>월간 등록권·비디오 생성권은 단건 결제 상품으로, 결제 주기 중 미사용분에 대해 위 기준을 적용합니다. 실제 결제가 시작되는 시점의 요금·제공 범위·환불 기준은 요금제 화면과 이 규정에 최신 내용으로 적용됩니다.</p>
+        <h4>5. 정기결제 해지</h4>
+        <p>정기결제는 「내 구독·결제」에서 언제든 해지 예약할 수 있으며, 해지 시 다음 결제가 중지되고 이미 결제한 이용 기간이 끝날 때까지 이용할 수 있습니다. 해지 예약 이후 이용 기간 중 남은 기간에 대한 환불은 「단순 변심(이용 중)」 기준을 따릅니다.</p>
       </div>
       <div class="modal-foot">
         <button class="btn btn-outline" type="button" data-close="modalRefund">닫기</button>
@@ -1272,11 +1291,11 @@
           </details>
           <details>
             <summary>요금·결제·환불은 어떻게 되나요?</summary>
-            <p>현재 <b>유료 결제(PG)가 연동되어 있지 않아 모든 기능이 무료</b>입니다. 요금제 카드의 금액은 출시 예정 기준이며, 결제가 시작되면 환불 기준은 <button class="link-btn" data-open-modal="modalRefund" type="button">환불규정</button>을 따릅니다.</p>
+            <p>결제는 <b>포트원(PortOne V2) + KG이니시스</b>로 연동되어 있으며, 현재는 키 등록·PG 심사 대기 중이어서 <b>모든 기능을 무료</b>로 이용할 수 있습니다. 유료 플랜 버튼을 누르면 결제 예정 금액과 안내를 확인할 수 있고, 결제가 시작되면 환불 기준은 <button class="link-btn" data-open-modal="modalRefund" type="button">환불규정</button>을 따릅니다.</p>
           </details>
           <details>
             <summary>로그인한 계정이 다른 기기와 동기화되나요?</summary>
-            <p>현재 로그인은 <b>브라우저 데모 계정</b>(localStorage)이라 다른 기기와 자동 동기화되지 않습니다. 실제 Google/카카오 OAuth와 클라우드 동기화는 2단계 예정입니다. 기기를 옮길 때는 <b>JSON 백업·복원</b>을 사용하세요.</p>
+            <p><b>이메일 서버 회원</b>으로 로그인하면 구독·결제 정보가 서버(Cloudflare D1)에 저장되어 어느 기기에서도 「내 구독·결제」에서 확인할 수 있습니다. 마진 계산기·매입가 등 작업 데이터는 지금처럼 이 브라우저(localStorage)에만 저장되며, 기기를 옮길 때는 <b>JSON 백업·복원</b>을 사용하세요. Google/카카오 버튼은 데모 체험이고 실제 OAuth·작업 데이터 클라우드 동기화는 2단계 예정입니다.</p>
           </details>
           <details>
             <summary>AI가 만든 카피를 그대로 올려도 되나요?</summary>
@@ -1317,21 +1336,79 @@
     </div>
   </div>
 
+  <!-- ───────────── PG 심사·키 등록 대기 안내 모달 (v1.4.0 · 가짜 결제 성공 금지) ───────────── -->
+  <div class="modal" id="modalPgPending" role="dialog" aria-modal="true" aria-labelledby="modalPgPendingTitle" hidden>
+    <div class="modal-backdrop" data-close="modalPgPending"></div>
+    <div class="modal-dialog modal-md">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalPgPendingTitle">PG 심사·키 등록 대기 중</h3>
+          <p>포트원(PortOne V2) + KG이니시스 · 아직 실제 결제가 진행되지 않았습니다</p>
+        </div>
+        <button class="icon-btn" type="button" data-close="modalPgPending" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body" id="pgPendingBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" type="button" data-close="modalPgPending">닫기</button>
+        <button class="btn btn-primary" id="btnPgPendingInquiry" type="button">📋 사전 신청 메일 복사</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── 결제 정보 확인 모달 (v1.4.0 · 키 설정 완료 시) ───────────── -->
+  <div class="modal" id="modalCheckout" role="dialog" aria-modal="true" aria-labelledby="modalCheckoutTitle" hidden>
+    <div class="modal-backdrop" data-close="modalCheckout"></div>
+    <div class="modal-dialog modal-md">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalCheckoutTitle">결제 정보 확인</h3>
+          <p>결제: 포트원(PortOne V2) + KG이니시스 · 결제 금액은 서버가 포트원 API로 재검증합니다</p>
+        </div>
+        <button class="icon-btn" type="button" data-close="modalCheckout" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body" id="checkoutBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" type="button" data-close="modalCheckout">취소</button>
+        <button class="btn btn-primary" id="btnCheckoutGo" type="button">결제창 열기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── 내 구독·결제 모달 (v1.4.0) ───────────── -->
+  <div class="modal" id="modalAccount" role="dialog" aria-modal="true" aria-labelledby="modalAccountTitle" hidden>
+    <div class="modal-backdrop" data-close="modalAccount"></div>
+    <div class="modal-dialog modal-md">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalAccountTitle">💳 내 구독·결제</h3>
+          <p>현재 플랜·다음 결제일·결제 내역·정기결제 해지 예약</p>
+        </div>
+        <button class="icon-btn" type="button" data-close="modalAccount" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body" id="accountBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" type="button" data-close="modalAccount">닫기</button>
+        <button class="btn btn-primary" type="button" data-close="modalAccount" data-open-modal="modalPricing">요금제 보기</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=1.3.0"></script>
-  <script src="js/l10n.js?v=1.3.0"></script>
-  <script src="js/fx.js?v=1.3.0"></script>
-  <script src="js/calculator.js?v=1.3.0"></script>
-  <script src="js/localize.js?v=1.3.0"></script>
-  <script src="js/ai.js?v=1.3.0"></script>
-  <script src="js/xlsx.js?v=1.3.0"></script>
-  <script src="js/creative.js?v=1.3.0"></script>
-  <script src="js/bulk.js?v=1.3.0"></script>
-  <script src="js/ops.js?v=1.3.0"></script>
-  <script src="js/splash.js?v=1.3.0"></script>
-  <script src="js/auth.js?v=1.3.0"></script>
-  <script src="js/extras.js?v=1.3.0"></script>
-  <script src="js/app.js?v=1.3.0"></script>
+  <script src="js/data.js?v=1.4.0"></script>
+  <script src="js/l10n.js?v=1.4.0"></script>
+  <script src="js/fx.js?v=1.4.0"></script>
+  <script src="js/calculator.js?v=1.4.0"></script>
+  <script src="js/localize.js?v=1.4.0"></script>
+  <script src="js/ai.js?v=1.4.0"></script>
+  <script src="js/xlsx.js?v=1.4.0"></script>
+  <script src="js/creative.js?v=1.4.0"></script>
+  <script src="js/bulk.js?v=1.4.0"></script>
+  <script src="js/ops.js?v=1.4.0"></script>
+  <script src="js/splash.js?v=1.4.0"></script>
+  <script src="js/billing.js?v=1.4.0"></script>
+  <script src="js/auth.js?v=1.4.0"></script>
+  <script src="js/extras.js?v=1.4.0"></script>
+  <script src="js/app.js?v=1.4.0"></script>
 </body>
 </html>

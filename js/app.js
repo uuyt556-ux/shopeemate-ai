@@ -799,6 +799,9 @@
           closeModal('modalPricing'); switchTab('margin');
           const el = $('workspace'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' });
           toast('FREE 플랜 — 지금 바로 무료로 체험할 수 있습니다');
+        } else if (S.billing && S.billing.startPlan) {
+          /* v1.4.0 — 유료 플랜: 서버 회원 로그인 확인 → PG 키 설정 시 결제창 / 미설정 시 안내 모달 */
+          S.billing.startPlan(id);
         } else {
           toast(planBtn.textContent.trim() + ' — 현재는 결제 없이 모든 기능을 무료로 사용할 수 있습니다 (결제 연동 준비 중 · 도입 문의: uuyt77@naver.com)', 3200);
         }
@@ -969,6 +972,7 @@
     renderMargin();
     updateModeUI();
     if (S.ops) S.ops.init();
+    if (S.billing) S.billing.init(); /* v1.4.0 — 서버 회원 세션·결제 설정(config)·결제 모달 바인딩 */
     /* 실시간 환율 (v1.3.0): 캐시 즉시 반영 → 오래됐으면 백그라운드 갱신 → 실패 시 기존/기본 환율 유지 */
     if (S.fx) {
       window.addEventListener('sm:fxchange', onFxChange);

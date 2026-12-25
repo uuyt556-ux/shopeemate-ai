@@ -566,10 +566,10 @@
       '</div>' +
       '<div class="bulk-addon-price">' +
         '<div class="bulk-addon-base">' + A.basePrice + ' <small>' + A.period + '</small></div>' +
-        '<p class="bulk-addon-preview" data-addon-preview="video">선택: <strong>월간 비디오 생성권 ' + q.count + '편</strong> · 예상 월 요금 <strong>' + fmtWon(q.price) + '</strong> (VAT 별도) · 편당 ' + fmtWon(per) + ' <span class="bulk-addon-preview-note">— 예상 요금 미리보기 (실결제 미연동)</span></p>' +
+        '<p class="bulk-addon-preview" data-addon-preview="video">선택: <strong>월간 비디오 생성권 ' + q.count + '편</strong> · 예상 월 요금 <strong>' + fmtWon(q.price) + '</strong> (VAT 별도) · 편당 ' + fmtWon(per) + ' <span class="bulk-addon-preview-note">— 결제 예정 금액 (서버 확정가 · 포트원 + KG이니시스 · 키 등록 대기)</span></p>' +
       '</div>' +
       '<button class="btn btn-purple btn-lg btn-block bulk-addon-cta" data-video-cta type="button">' + A.cta + '</button>' +
-      '<p class="bulk-addon-foot">유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스 · 실제 결제(PG) 연동은 2단계 예정</p>' +
+      '<p class="bulk-addon-foot">유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스 · 결제: 포트원(PortOne V2) + KG이니시스 · PG 심사·키 등록 대기</p>' +
     '</section>';
   }
   function renderVideoAddon() {
@@ -683,6 +683,11 @@
       }
       const cta = e.target.closest('[data-video-cta]');
       if (cta) {
+        /* v1.4.0 — 부가 서비스 결제(단건): 서버 로그인 → 설정 시 결제창 / 키 등록 대기 시 안내 모달 */
+        if (S.billing && S.billing.startAddon) {
+          S.billing.startAddon('video', videoQuota);
+          return;
+        }
         const ok = await S.app.copyText('uuyt77@naver.com');
         toast(ok ? '도입 문의 이메일 uuyt77@naver.com 을 복사했습니다 ✓ (AI 상품 비디오 생성 · ' + videoQuota + '편)' : '도입 문의: uuyt77@naver.com', 3200);
       }

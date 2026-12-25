@@ -1,0 +1,30 @@
+#:schema node_modules/wrangler/config-schema.json
+# 쇼피메이트 AI — 포트원(PortOne V2) + KG이니시스 결제 백엔드
+#   · 기존 harudam-aikey-proxy Worker 와는 완전히 별개입니다. 절대 함께 배포하지 마세요.
+#   · 비밀 값(PORTONE_STORE_ID·PORTONE_CHANNEL_KEY·PORTONE_API_SECRET·PORTONE_WEBHOOK_SECRET)은
+#     `wrangler secret put <이름>` 으로 넣고 이 파일에는 쓰지 않습니다.
+#   · STORE_ID / CHANNEL_KEY 는 브라우저 SDK 가 쓰는 공개 식별자이지만, 키를 아직 발급받기 전에는
+#     빈 값으로 두어야 하므로 똑같이 secret 으로 관리합니다(값이 없으면 mode: "unconfigured").
+name = "shopeemate-billing"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# CORS 허용 오리진 (쉼표 구분) — 운영 도메인 + 로컬 개발 서버
+ALLOWED_ORIGINS = "https://woncheollab.com,https://www.woncheollab.com,https://uuyt556-ux.github.io,http://127.0.0.1:8912,http://localhost:8912,http://127.0.0.1:8914,http://localhost:8914"
+# 포트원 결제창 리디렉트가 돌아올 앱 주소
+APP_BASE_URL = "https://woncheollab.com/shopeemate-ai/"
+
+# D1 데이터베이스 (2026-12-25 대시보드에서 생성: shopeemate-billing-db)
+[[d1_databases]]
+binding = "DB"
+database_name = "shopeemate-billing-db"
+database_id = "4b5993ff-3ec7-4c66-a7ef-ad4ddd6f0a89"
+
+# 정기결제 갱신 배치 — 매일 03:00 KST (18:00 UTC)
+[triggers]
+crons = ["0 18 * * *"]
+
+[observability]
+enabled = true

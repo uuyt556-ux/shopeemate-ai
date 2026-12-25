@@ -1,0 +1,16 @@
+{
+  "name": "shopeemate-billing",
+  "private": true,
+  "version": "1.4.0",
+  "description": "쇼피메이트 AI — 포트원(PortOne V2) + KG이니시스 결제 백엔드 (Cloudflare Worker + D1)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute shopeemate-billing-db --remote --file=./schema.sql",
+    "secret:store-id": "wrangler secret put PORTONE_STORE_ID",
+    "secret:channel-key": "wrangler secret put PORTONE_CHANNEL_KEY",
+    "secret:api-secret": "wrangler secret put PORTONE_API_SECRET",
+    "secret:webhook-secret": "wrangler secret put PORTONE_WEBHOOK_SECRET"
+  }
+}

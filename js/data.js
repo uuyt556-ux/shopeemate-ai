@@ -1,7 +1,7 @@
-/* 쇼피메이트 AI v1.3.0 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 운영·트렌드) */
+/* 쇼피메이트 AI v1.4.0 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 운영·트렌드) */
 window.SM = window.SM || {};
 
-SM.VERSION = '1.3.0';
+SM.VERSION = '1.4.0';
 SM.SETTINGS_KEY = 'shopeemate.settings.v1';
 SM.GEMINI_KEY = 'shopeemate.gemini.v1';
 SM.INPUTS_KEY = 'shopeemate.inputs.v1';
@@ -32,10 +32,19 @@ SM.FX_CONFIG = {
 SM.AI_PROXY = {
   url: 'https://harudam-aikey-proxy.uuyt556.workers.dev',
   app: 'shopeemate',
-  version: '1.3.0',
+  version: '1.4.0',
   appToken: 'hd-ak-app-2026-1',
   timeoutMs: 26000,
   chunkSize: 4
+};
+
+/* ───── 결제·구독 백엔드 (v1.4.0 — 포트원 PortOne V2 + KG이니시스) ─────
+ * Cloudflare Worker `shopeemate-billing` + D1 `shopeemate-billing-db`.
+ * 브라우저 SDK(CDN)는 실제 결제를 시작할 때만 지연 로드합니다(js/billing.js).
+ * 포트원 키(Store ID · Channel Key · API Secret)는 서버 시크릿에만 있으며, 여기에는 넣지 않습니다. */
+SM.BILLING_API = {
+  baseUrl: 'https://shopeemate-billing.uuyt556.workers.dev',
+  sdkUrl: 'https://cdn.portone.io/v2/browser-sdk.js'
 };
 
 /* 기본 환율 기준일: 2026-12-23 (실시간 API 실패 시 폴백)
@@ -123,7 +132,7 @@ SM.BULK_SAMPLES = [
 
 SM.BULK_DEFAULTS = { domesticKrw: 3000, packingKrw: 500, targetMarginPct: 20, discountPct: 15, weightG: 500 };
 
-/* 전용 부가 서비스 카드 — 월간 상품 등록권 선택 시 예상 요금 미리보기 전용 (실결제 미연동) */
+/* 전용 부가 서비스 카드 — 월간 상품 등록권 (v1.4.0: 포트원 + KG이니시스 단건 결제 연동 · 키 등록 대기) */
 SM.BULK_ADDON = {
   name: '원클릭 AI 대량 소싱',
   badges: ['★ 추천', '부가 서비스', '월간 구독'],
@@ -139,10 +148,10 @@ SM.BULK_ADDON = {
     { count: 300, price: 190000 },
     { count: 500, price: 290000 }
   ],
-  cta: '사전 신청 / 도입 문의'
+  cta: '월간 등록권 결제하기'
 };
 
-/* 보라색 글로우 부가 서비스 카드 — AI 상품 비디오 생성 (월간 비디오 생성권, 실결제 미연동) */
+/* 보라색 글로우 부가 서비스 카드 — AI 상품 비디오 생성 (월간 비디오 생성권, v1.4.0: 포트원 + KG이니시스 단건 결제 연동 · 키 등록 대기) */
 SM.VIDEO_ADDON = {
   name: 'AI 상품 비디오 생성',
   badges: ['🎬 NEW', '부가 서비스', '월간 구독'],
@@ -157,10 +166,10 @@ SM.VIDEO_ADDON = {
     { count: 30, price: 240000 },
     { count: 50, price: 370000 }
   ],
-  cta: '사전 신청 / 도입 문의'
+  cta: '월간 생성권 결제하기'
 };
 
-/* 요금제 (결제 미연동 — 유료 결제는 준비 중). 연간 = 월간 정가의 15% 할인된 월 환산 금액
+/* 요금제 (v1.4.0 — 정기결제: 포트원 PortOne V2 + KG이니시스 빌링키, 서버 확정 금액은 worker/billing/src/catalog.js 가 기준). 연간 = 월간 정가의 15% 할인된 월 환산 금액
  * features = 지금 v1.3.0에서 제공되는 기능 / soon = 2단계 예정 기능(정직 표기) */
 SM.PLANS = [
   {
@@ -176,7 +185,7 @@ SM.PLANS = [
     desc: '가볍게 시작하는 셀러',
     monthly: 29000, yearly: 24650,
     features: ['8개국 마진 계산 · CSV/.xlsx 일괄 변환', '실시간 환율 자동 반영 (6시간 캐시)', '내장 AI 현지화(키리스) + 내 Gemini 키(BYO)', '썸네일·숏폼 카드 무제한', '데이터 JSON 백업·복원'],
-    soon: ['AI 현지화 월 100건 전용 한도', '유료 결제·구독 관리'],
+    soon: ['AI 현지화 월 100건 전용 한도'],
     cta: 'STARTER 선택하기'
   },
   {
@@ -209,8 +218,8 @@ SM.FEATURE_MATRIX = [
   ['원클릭 대량 소싱 (마진·카피·썸네일·CSV/.xlsx)', '지금 제공', '쇼피 자동 등록'],
   ['운영·트렌드 7기능 (브라우저 저장)', '지금 제공 (시뮬레이션)', '쇼피 API 실연동'],
   ['데이터 JSON 백업 · 복원', '지금 제공', ''],
-  ['유료 결제(PG) · 구독 관리', '준비 중', ''],
-  ['Google/카카오 소셜 로그인 · 클라우드 동기화', '2단계 예정', '']
+  ['유료 결제(PG) · 구독 관리 (포트원 + KG이니시스)', '지금 제공 (PG 심사·키 등록 대기)', '키 등록 후 결제 개시'],
+  ['Google/카카오 소셜 로그인', '2단계 예정', '이메일 서버 회원 로그인은 지금 제공']
 ];
 
 /* ───── 운영·트렌드 (v1.2.2) — BUSINESS 7개 기능 실사용 프로토타입 (브라우저 localStorage) ───── */

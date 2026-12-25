@@ -1,12 +1,31 @@
-# 쇼피메이트 AI (ShopeeMate AI) v1.3.0 — 상용 퀄리티 업그레이드
+# 쇼피메이트 AI (ShopeeMate AI) v1.4.0 — 포트원(PortOne V2) + KG이니시스 결제·정기결제 연동
 
 쇼피(Shopee) 8개국 크로스보더 셀러를 위한 **8개국 마진·판매가 계산기(실시간 환율 · CSV · 엑셀 .xlsx) + 내장 AI 현지화 카피(키리스) + 10초 숏폼·썸네일·모션 영상(.webm) + 원클릭 AI 대량 소싱 + BUSINESS 운영·트렌드** 웹앱입니다.
-쇼피 공식 API 심사 없이 브라우저에서 바로 사용하며, 별도 서버·빌드 없이 정적 파일로 동작합니다.
+쇼피 공식 API 심사 없이 브라우저에서 바로 사용합니다. 유료 플랜·부가 서비스 결제는 **포트원(PortOne V2) + KG이니시스** 연동 코드가 준비되어 있으며, 포트원 키 등록·PG 심사 후 열립니다(현재는 모든 기능 무료).
 
-- 라이브: https://woncheollab.com/shopeemate-ai/?v=1.3.0
-- 로그인 화면 바로 열기: https://woncheollab.com/shopeemate-ai/?v=1.3.0#login
+- 라이브: https://woncheollab.com/shopeemate-ai/?v=1.4.0
+- 로그인 화면 바로 열기: https://woncheollab.com/shopeemate-ai/?v=1.4.0#login
+- 결제 백엔드(Cloudflare Worker): https://shopeemate-billing.uuyt556.workers.dev (health: `/health`)
 - 운영: 원철프로그램연구소
-- 버전: v1.3.0 (2026-12-25)
+- 버전: v1.4.0 (2026-12-25)
+
+## v1.4.0 변경 내역 (포트원 + KG이니시스 결제 연동)
+
+1. **결제 백엔드 `shopeemate-billing` (Cloudflare Worker + D1 `shopeemate-billing-db`)** — `worker/billing/`
+   - D1 스키마 5테이블: `users`(PBKDF2-SHA256 비밀번호 해시) · `sessions`(토큰 SHA-256 해시, 30일) · `subscriptions`(플랜·주기·상태·빌링키·다음 결제일) · `payments`(구독·부가 서비스 결제 내역) · `webhook_events`(멱등성)
+   - 엔드포인트: `GET /health` · `GET /api/billing/config` · `POST /api/auth/signup|login|logout` · `GET /api/auth/me` · `POST /api/billing/payments/verify` · `POST /api/billing/subscriptions/activate` · `POST /api/billing/subscriptions/cancel` · `GET /api/billing/history` · `POST /api/billing/webhook`
+   - **서버 검증 필수**: 단건 결제는 `GET https://api.portone.io/payments/{paymentId}` 재조회, 정기결제는 빌링키 결제(`POST /payments/{id}/billing-key`) 후 다시 단건 조회로 상태·금액·통화·고객을 확인. 브라우저가 보낸 금액은 무시하고 `worker/billing/src/catalog.js` 의 서버 확정 금액만 사용
+   - 정기결제 갱신 크론(매일 03:00 KST) · 해지 예약(다음 결제 중지 + 빌링키 삭제) · 웹훅 Standard Webhooks 서명 검증(`Transaction.Paid`/`Cancelled`/`Failed`, `BillingKey.Deleted`)
+   - 테스트 15개(node:test + node:sqlite 가짜 D1 + 가짜 PortOne V2 API): `cd worker/billing && node --test`
+   - ⏳ 포트원 키 4종(`PORTONE_STORE_ID` · `PORTONE_CHANNEL_KEY` · `PORTONE_API_SECRET` · `PORTONE_WEBHOOK_SECRET`)은 아직 미등록 → `config.mode: "unconfigured"`. 이 상태에서는 결제 검증·구독 활성화가 `503 portone_not_configured` 로 거부되고, 화면은 **“PG 심사·키 등록 대기 중”** 안내 모달만 표시(가짜 결제 성공 없음)
+2. **프론트엔드 `js/billing.js` (PortOne V2 브라우저 SDK 지연 로드)**
+   - 로그인 화면(`#login`) 이메일 회원가입·로그인·로그아웃을 서버(Worker+D1)로 연결. 서버에 연결할 수 없을 때만 localStorage 데모 계정으로 대체하고 화면에 “데모” 표시를 유지(Google/카카오 버튼은 데모 체험 모달, 실제 OAuth는 2단계 예정)
+   - 요금제 카드(월간/연간) → 정기결제: 비로그인 시 로그인 안내 → 키 미설정 시 대기 모달 → 설정 시 `PortOne.requestIssueBillingKey`(KG이니시스 카드) → `/api/billing/subscriptions/activate`
+   - 부가 서비스 카드(대량 소싱 등록권·AI 상품 비디오) → 단건 결제: `PortOne.requestPayment` → `/api/billing/payments/verify`
+   - **「내 구독·결제」 모달** (헤더 `💳 내 구독` · 모바일 메뉴 · 푸터): 현재 플랜·상태·다음 결제일·이용 기간·보유 부가 서비스·결제 내역·합계·**정기결제 해지 예약**(확인 모달 → `/subscriptions/cancel`)
+   - 결제하지 않은 상태에서 성공을 흉내내지 않으며, 리디렉트 복귀(`?paymentId` · `?billingKey` · `?code`)도 처리
+3. **문서·약관 최신화** — `docs/PG_SETUP_GUIDE.md`(포트원·KG이니시스 설정 절차 + PG 심사 체크리스트) · 개인정보처리방침(서버 회원·결제 정보·PortOne/KG이니시스 위탁 반영) · 이용약관·환불규정·FAQ를 v1.4.0 기준으로 수정
+4. **버전업**: `v1.4.0` · 캐시 버스팅 `?v=1.4.0` · 신규 파일 `js/billing.js`, `worker/billing/**`, `docs/PG_SETUP_GUIDE.md`
 
 ## v1.3.0 변경 내역 (상용 퀄리티 업그레이드)
 
@@ -60,17 +79,18 @@
 5. 플래시딜 자동화 설정 + 적용 대상 미리보기
 6. AI 트렌드 상품 탐색 (샘플 큐레이션 6종)
 
-### 요금제 · 부가 서비스 (결제 미연동 — 실제 유료 결제는 준비 중)
+### 요금제 · 부가 서비스 (v1.4.0 — 포트원 + KG이니시스 연동 · 키 등록 대기)
 
-| 플랜 | 월간 정가 | 연간(15% 할인) 월 요금 | 요약 |
-| --- | --- | --- | --- |
-| FREE | 0원 | 0원 | 마진 계산 무제한 · 내장 AI 체험(하루 30회) |
-| STARTER | ₩29,000 | ₩24,650 | 실시간 환율 · CSV/.xlsx · 내장 AI + BYO · JSON 백업 |
-| PRO | ₩59,000 | ₩50,150 | STARTER + 원클릭 대량 소싱 · 운영·트렌드 |
-| BUSINESS | ₩196,800 | ₩166,400 | 대규모 운영용 · 운영·트렌드 7기능 포함 |
+| 플랜 | 월간 정가 | 연간(15% 할인) 월 요금 | 연간 총 결제액 | 요약 |
+| --- | --- | --- | --- | --- |
+| FREE | 0원 | 0원 | 0원 | 마진 계산 무제한 · 내장 AI 체험(하루 30회) |
+| STARTER | ₩29,000 | ₩24,650 | ₩295,800 | 실시간 환율 · CSV/.xlsx · 내장 AI + BYO · JSON 백업 |
+| PRO | ₩59,000 | ₩50,150 | ₩601,800 | STARTER + 원클릭 대량 소싱 · 운영·트렌드 |
+| BUSINESS | ₩196,800 | ₩166,400 | ₩1,996,800 | 대규모 운영용 · 운영·트렌드 7기능 포함 |
 
-- 부가 서비스(예상 요금 미리보기 전용): 원클릭 AI 대량 소싱 등록권 `₩80,000~ / 월`, AI 상품 비디오 생성권 `₩95,000~ / 월` (VAT 별도)
-- 카드마다 **지금 제공 기능**과 **2단계 예정 기능**(AI 월 건수 전용 한도, 쇼피 API 실연동, 결제·구독 관리 등)을 분리 표시하고, 기능 제공 범위 표를 함께 제공
+- 부가 서비스(단건 결제): 원클릭 AI 대량 소싱 월간 등록권 100/200/300/500건 `₩80,000 / ₩140,000 / ₩190,000 / ₩290,000`, AI 상품 비디오 생성 월간 생성권 10/30/50편 `₩95,000 / ₩240,000 / ₩370,000` (VAT 별도)
+- 금액은 VAT 별도이며, 서버 확정 금액은 `worker/billing/src/catalog.js` 가 기준입니다. 요금제 카드에는 **지금 제공 기능**과 **2단계 예정 기능**을 분리 표시하고, 기능 제공 범위 표를 함께 제공
+- PG 심사·키 등록 전에는 버튼을 누르면 “PG 심사·키 등록 대기 중” 안내 모달만 표시(결제 없음). 상세 절차: `docs/PG_SETUP_GUIDE.md`
 
 ## 참고용 기본값 출처
 
@@ -86,23 +106,24 @@
 
 > ⚠️ 수수료·배송비는 **참고용 기본값**이며 최신 쇼피 공식 요율·정산 환율과 다를 수 있습니다. ⚙ 설정에서 직접 수정해 사용하세요.
 
-## AI 프록시 연동 정보 (v1.3.0)
+## AI 프록시 연동 정보 (v1.4.0)
 
 - 엔드포인트: `https://harudam-aikey-proxy.uuyt556.workers.dev` (하루담·아이키와 함께 쓰는 운영 중 Cloudflare Workers)
-- 요청: `POST { contents, generationConfig }` + 헤더 `X-Client-Id`(익명 브라우저 식별자) · `X-App: shopeemate` · `X-App-Version: 1.3.0` · `X-App-Token`(앱 식별용 공개 값 — Google API 키 아님, 키는 서버에만 보관)
+- 요청: `POST { contents, generationConfig }` + 헤더 `X-Client-Id`(익명 브라우저 식별자) · `X-App: shopeemate` · `X-App-Version: 1.4.0` · `X-App-Token`(앱 식별용 공개 값 — Google API 키 아님, 키는 서버에만 보관)
 - 응답: `{ ok, model, text(Gemini 응답 JSON 문자열), quota:{limit,used,left,resetAt}, app, ver }`
 - 한도(2026-12-25 쇼피메이트 전용 버킷 분리): 브라우저당 30회/일 · IP당 300회/일(쇼피메이트 전용) · 쇼피메이트 앱 전체 1,500회/일(전용) · 모든 앱 합계 3,000회/일(공용 안전선). 하루담·아이키(IP 60회·전체 3,000회 공용)와 버킷을 나눠 서로 영향을 주지 않음. 서버에는 호출 횟수 키만 저장되며 상품 내용은 저장하지 않음
 - 허용 출처(Origin): `https://woncheollab.com`, `https://www.woncheollab.com`, `https://uuyt556-ux.github.io` (로컬 `http://127.0.0.1:8912·8914`) — **로컬 임의 포트에서는 CORS로 차단되어 템플릿 폴백으로 동작**
 
-## 알려진 한계 (v1.3.0 기준 — 정직 고지)
+## 알려진 한계 (v1.4.0 기준 — 정직 고지)
 
-- **유료 결제(PG) 미연동** — 요금제·부가 서비스는 안내·예상 요금 미리보기 전용, 실제 결제 없음
+- **유료 결제는 포트원 키 등록 후 개시** — 포트원(PortOne V2) + KG이니시스 연동 코드·백엔드는 배포 완료했지만, 포트원 키 4종이 아직 없어 결제창은 열리지 않습니다(`mode: "unconfigured"`). 키 등록 후 실결제·웹훅 수신 검증이 필요합니다
+- **PG 가맹 심사용 사업자 정보 미기재** — 대표자명·사업자등록번호·통신판매업신고번호·주소·전화번호·호스팅 제공자 (값을 지어내지 않고 체크리스트로 보고 — `docs/PG_SETUP_GUIDE.md` 7장)
 - **내장 AI 하루 30회 한도** — 브라우저(clientId) 기준 30회/일, 쇼피메이트 전용 IP 300회/일·앱 전체 1,500회/일, 모든 앱 합계 3,000회/일 안전선(2026-12-25 프록시에서 하루담·아이키와 분리). 초과·실패 시 템플릿 결과로 대체
-- **로그인은 데모** — 실제 Google/카카오 OAuth·원격 DB·비밀번호 재설정 메일 없음 (localStorage 데모 계정)
+- **로그인** — 이메일 서버 회원(Worker + D1)은 지금 제공. Google/카카오 OAuth·비밀번호 재설정 메일·작업 데이터 클라우드 동기화는 2단계 예정(소셜 버튼은 데모 체험)
 - **쇼피 오픈플랫폼 API 자동 실행 없음** — 자동 부스팅·플래시딜·캠페인은 시뮬레이션·예약 큐 관리까지 (2단계 예정)
 - **실시간 AI 트렌드 크롤링 없음** — 트렌드 상품 6종은 샘플 큐레이션
 - **서버 AI 실사 영상 생성·Shopee Global SKU 상품 비디오 자동 등록 없음** — 탭 3 모션 영상은 브라우저 Canvas + MediaRecorder `.webm`
-- **월간 등록권·비디오 생성권 결제·차감 시스템 없음** — 예상 월 요금 미리보기만 제공
+- **부가 서비스 이용권 자동 차감·사용 한도 시스템 없음** — 결제·구독 관리는 되지만, 등록권/생성권을 쓰는 기능(서버 AI 실사 이미지·영상) 자체는 2단계 예정
 - SLS 배송비는 구간 앵커값의 선형 보간 근사이며 실제 청구무게(부피무게 포함)·프로모션에 따라 달라질 수 있음
 - 운영·트렌드 데이터는 브라우저 localStorage에만 저장 (기기·브라우저 간 동기화 없음 — JSON 백업/복원으로 이동)
 - `.xlsx` 생성·업로드는 SheetJS CDN 로드가 필요 (첫 사용 시 인터넷 필요, 실패 시 CSV 대체)
@@ -123,9 +144,12 @@ js/creative.js    — Canvas 1:1 / 9:16 카드 렌더 + PNG 저장 + 5~10초 모
 js/bulk.js        — 원클릭 대량 소싱 파이프라인(AI 통합 엔진) + 1:1 썸네일 Canvas + 반자동 3종 변형 + 부가 서비스 카드
 js/ops.js         — 운영·트렌드 탭(대시보드·매입가 CRUD·캠페인·부스팅·플래시딜·트렌드) + 비디오 부가 서비스 카드
 js/splash.js      — 3.5초 스플래시 인트로 (#login 해시 스킵)
-js/auth.js        — 로그인·회원가입·비밀번호 재설정 데모 화면, #login 해시 라우팅
+js/billing.js     — v1.4.0 결제·구독: 서버 회원 세션, PortOne V2 SDK 지연 로드(requestPayment/requestIssueBillingKey), 결제 모달(대기·확인), 「내 구독·결제」·해지 예약
+js/auth.js        — 로그인·회원가입·비밀번호 재설정 화면(이메일 서버 회원 우선 + 데모 대체), #login 해시 라우팅
 js/extras.js      — 법적 모달 열기, 첫 방문 3단계 가이드, JSON 백업/복원/초기화, 확인 모달
 js/app.js         — 탭·모달·설정·실시간 환율 반영·마진/CSV/XLSX·현지화·요금제·기능 표·운영 연동
+worker/billing/   — v1.4.0 결제 백엔드 (Cloudflare Worker + D1): src/*.js, schema.sql, wrangler.toml, test/, package.json, README.md
+docs/PG_SETUP_GUIDE.md — 포트원(PortOne V2) + KG이니시스 설정 절차 · 대표님 발급 값 목록 · PG 심사 체크리스트
 ```
 
 ## 로컬 실행
@@ -138,6 +162,7 @@ python3 -m http.server 8912   # AI 프록시 허용 출처에 포함된 포트 (
 
 ## 버전 기록
 
+- **v1.4.0 (2026-12-25)** — 포트원(PortOne V2) + KG이니시스 결제 연동: 결제 백엔드 Worker + D1, 서버 회원 로그인, 정기결제 빌링키·단건 부가 서비스 결제, 서버 재검증, 웹훅, 갱신 크론, 「내 구독·결제」 모달, PG 대기 정직 안내 모달, PG 설정 가이드
 - **v1.3.0 (2026-12-25)** — 상용 퀄리티 업그레이드: 엑셀(.xlsx) 다운로드/업로드 · 실시간 환율 · 내장 AI(키리스) 프록시 · 법적 모달 4종 · 기능 제공 범위 표기 · JSON 백업/복원 · 3단계 온보딩 · 유효성 검사
 - v1.2.4 (2026-12-24) — 로그인·회원가입 화면(데모, `#login`)
 - v1.2.3 (2026-12-23) — 스플래시 인트로 3.5초 조정

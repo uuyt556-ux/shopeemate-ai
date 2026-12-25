@@ -1,8 +1,9 @@
-/* 쇼피메이트 AI v1.3.0 — 로그인 / 회원가입 화면 (데모 — 실제 OAuth는 2단계 예정)
-   · 실제 Google/카카오 OAuth · 원격 DB는 아직 미연동 (정직 표기, 서버 인증 아님)
-   · localStorage 기반 데모 계정 생성·로그인·세션 유지 (이 브라우저에만 저장)
+/* 쇼피메이트 AI v1.4.0 — 로그인 / 회원가입 화면
+   · 이메일 회원가입·로그인은 서버(Cloudflare Worker + D1, SM_BILLING.serverSignup/serverLogin)로 처리
+   · 서버에 연결할 수 없을 때만 localStorage 데모 계정으로 대체하고, 화면·토스트에 데모임을 명시
+   · Google/카카오 버튼은 '데모 체험' 안내 모달 (실제 OAuth는 2단계 예정)
    · '#login' 해시로 바로 열기, 헤더 '로그인'·모바일 햄버거 메뉴에서 열기
-   · 로그인 후 헤더에 프로필 배지 + 로그아웃 버튼 표시 */
+   · 로그인 후 헤더에 프로필 배지 + 로그아웃 버튼 표시 (서버 로그인 / 데모 로그인 구분) */
 (function () {
   'use strict';
 
@@ -96,7 +97,7 @@
       var name = user.name || user.email;
       if ($('navUserName')) $('navUserName').textContent = name;
       if ($('navUserAvatar')) $('navUserAvatar').textContent = initialOf(user);
-      if (badge) badge.setAttribute('title', user.email + ' · 데모 로그인');
+      if (badge) badge.setAttribute('title', user.email + (user.via === 'server' ? ' · 서버 로그인' : ' · 데모 로그인'));
     }
 
     var mLogin = $('btnMobileLogin');
@@ -108,6 +109,7 @@
     if (on) {
       if ($('mobileUserName')) $('mobileUserName').textContent = (user.name || user.email) + ' · ' + user.email;
       if ($('mobileUserAvatar')) $('mobileUserAvatar').textContent = initialOf(user);
+      if ($('mobileUserSub')) $('mobileUserSub').textContent = user.via === 'server' ? '서버 회원 로그인' : '데모 로그인 · 브라우저 저장';
     }
     document.body.classList.toggle('is-authed', on);
   }
@@ -185,24 +187,74 @@
     toast(message, 3200);
   }
 
+  function demoAccount(email) {
+    for (var i = 0; i < store.accounts.length; i++) { if (store.accounts[i].email === email) return store.accounts[i]; }
+    return null;
+  }
+
+  /* localStorage 데모 계정 로그인 (서버 연결 불가 또는 이전 데모 계정일 때만) */
+  function demoLogin(email, pw, note) {
+    var acc = demoAccount(email);
+    if (!acc) { showError('loginError', '등록된 계정이 없습니다 — 회원가입으로 먼저 계정을 만들어 주세요.'); return false; }
+    if (acc.hash !== hashPw(pw)) { showError('loginError', '비밀번호가 일치하지 않습니다.'); $('loginPassword').focus(); return false; }
+    if (window.SM_BILLING && SM_BILLING.clearSessionLocal) SM_BILLING.clearSessionLocal();
+    signIn({ name: acc.name, email: acc.email, via: 'demo' }, (note || '') + (acc.name || acc.email) + '님, 데모 계정으로 로그인되었습니다');
+    return true;
+  }
+
+  var authBusy = false;
+  function setAuthBusy(form, busy) {
+    authBusy = !!busy;
+    var btn = form ? form.querySelector('button[type="submit"]') : null;
+    if (!btn) return;
+    if (busy) { btn.dataset.label = btn.textContent; btn.disabled = true; btn.textContent = '확인 중…'; }
+    else { btn.disabled = false; if (btn.dataset.label) btn.textContent = btn.dataset.label; }
+  }
+
   function submitLogin(e) {
     e.preventDefault();
+    if (authBusy) return;
     clearMessages();
+    var form = e.currentTarget;
     var email = ($('loginEmail').value || '').trim().toLowerCase();
     var pw = $('loginPassword').value || '';
     if (!email) { showError('loginError', '이메일을 입력해 주세요.'); $('loginEmail').focus(); return; }
     if (!EMAIL_RE.test(email)) { showError('loginError', '올바른 이메일 형식으로 입력해 주세요.'); $('loginEmail').focus(); return; }
     if (!pw) { showError('loginError', '비밀번호를 입력해 주세요.'); $('loginPassword').focus(); return; }
-    var acc = null;
-    for (var i = 0; i < store.accounts.length; i++) { if (store.accounts[i].email === email) { acc = store.accounts[i]; break; } }
-    if (!acc) { showError('loginError', '등록된 데모 계정이 없습니다 — 회원가입으로 먼저 계정을 만들어 주세요.'); return; }
-    if (acc.hash !== hashPw(pw)) { showError('loginError', '비밀번호가 일치하지 않습니다.'); $('loginPassword').focus(); return; }
-    signIn({ name: acc.name, email: acc.email, via: 'email' }, (acc.name || acc.email) + '님, 데모 로그인되었습니다');
+
+    if (window.SM_BILLING && SM_BILLING.serverLogin) {
+      setAuthBusy(form, true);
+      SM_BILLING.serverLogin(email, pw).then(function (out) {
+        setAuthBusy(form, false);
+        var u = out.user || {};
+        signIn({ name: u.name || '', email: u.email || email, via: 'server' }, (u.name || u.email || email) + '님, 로그인되었습니다');
+      }).catch(function (err) {
+        setAuthBusy(form, false);
+        if (err && err.code === 'network_error') {
+          /* 서버에 연결할 수 없을 때만 이 브라우저의 데모 계정으로 대체 */
+          demoLogin(email, pw, '서버에 연결할 수 없어 ');
+          return;
+        }
+        /* 서버 계정과 일치하지 않으면 이 브라우저의 이전 데모 계정인지 확인 */
+        if (err && (err.code === 'invalid_credentials' || err.status === 401)) {
+          var acc = demoAccount(email);
+          if (acc && acc.hash === hashPw(pw)) { demoLogin(email, pw, ''); return; }
+          showError('loginError', (err && err.message) || '이메일 또는 비밀번호가 일치하지 않습니다.');
+          $('loginPassword').focus();
+          return;
+        }
+        showError('loginError', (err && err.message) || '로그인 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+      });
+      return;
+    }
+    demoLogin(email, pw, '');
   }
 
   function submitSignup(e) {
     e.preventDefault();
+    if (authBusy) return;
     clearMessages();
+    var form = e.currentTarget;
     var name = ($('signupName').value || '').trim();
     var email = ($('signupEmail').value || '').trim().toLowerCase();
     var pw = $('signupPassword').value || '';
@@ -210,8 +262,32 @@
     if (!name) { showError('signupError', '이름을 입력해 주세요.'); $('signupName').focus(); return; }
     if (!email) { showError('signupError', '이메일을 입력해 주세요.'); $('signupEmail').focus(); return; }
     if (!EMAIL_RE.test(email)) { showError('signupError', '올바른 이메일 형식으로 입력해 주세요.'); $('signupEmail').focus(); return; }
-    if (pw.length < 6) { showError('signupError', '비밀번호는 6자 이상 입력해 주세요.'); $('signupPassword').focus(); return; }
+    if (pw.length < 8) { showError('signupError', '비밀번호는 8자 이상 입력해 주세요.'); $('signupPassword').focus(); return; }
     if (pw !== pw2) { showError('signupError', '비밀번호가 서로 일치하지 않습니다.'); $('signupPassword2').focus(); return; }
+
+    if (window.SM_BILLING && SM_BILLING.serverSignup) {
+      setAuthBusy(form, true);
+      SM_BILLING.serverSignup(name, email, pw).then(function (out) {
+        setAuthBusy(form, false);
+        var u = out.user || {};
+        signIn({ name: u.name || name, email: u.email || email, via: 'server' }, '회원가입 완료 — ' + (u.name || name) + '님, 서버 계정으로 로그인되었습니다');
+      }).catch(function (err) {
+        setAuthBusy(form, false);
+        if (err && err.code === 'network_error') {
+          /* 서버 연결 불가 시에만 데모 계정 생성 */
+          for (var i = 0; i < store.accounts.length; i++) {
+            if (store.accounts[i].email === email) { showError('signupError', '이미 가입된 데모 계정입니다 — 로그인하거나 다른 이메일을 사용해 주세요.'); return; }
+          }
+          var acc = { name: name, email: email, hash: hashPw(pw) };
+          store.accounts.push(acc); save();
+          if (window.SM_BILLING && SM_BILLING.clearSessionLocal) SM_BILLING.clearSessionLocal();
+          signIn({ name: acc.name, email: acc.email, via: 'demo' }, '서버에 연결할 수 없어 데모 계정으로 생성했습니다 — ' + acc.name + '님, 환영합니다');
+          return;
+        }
+        showError('signupError', (err && err.message) || '회원가입 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+      });
+      return;
+    }
     for (var i = 0; i < store.accounts.length; i++) {
       if (store.accounts[i].email === email) {
         showError('signupError', '이미 가입된 데모 계정입니다 — 로그인하거나 다른 이메일을 사용해 주세요.');
@@ -221,7 +297,7 @@
     var acc = { name: name, email: email, hash: hashPw(pw) };
     store.accounts.push(acc);
     save();
-    signIn({ name: acc.name, email: acc.email, via: 'email' }, '데모 계정 생성 완료 — ' + acc.name + '님, 환영합니다');
+    signIn({ name: acc.name, email: acc.email, via: 'demo' }, '데모 계정 생성 완료 — ' + acc.name + '님, 환영합니다');
   }
 
   function submitReset(e) {
@@ -257,13 +333,31 @@
     closeModal('modalAuthDemo');
     var via = pendingSocial;
     var label = via === 'kakao' ? '카카오' : 'Google';
+    /* 데모 체험은 브라우저 로컬 전용 — 서버 회원 세션이 있으면 해제한다 */
+    if (window.SM_BILLING && SM_BILLING.clearSessionLocal) SM_BILLING.clearSessionLocal();
     signIn(
-      { name: '데모 체험', email: 'demo@shopeemate.ai', via: via },
-      '데모 체험으로 로그인했습니다 (' + label + ' 실제 인증 아님)'
+      { name: '데모 체험', email: 'demo@shopeemate.ai', via: 'demo' },
+      '데모 체험으로 로그인했습니다 (' + label + ' 실제 인증 아님 · 유료 결제·구독은 서버 회원 로그인 필요)'
     );
   }
 
+  /* 서버 세션 → 헤더 상태 반영 (billing.js 가 세션 검증·로그인 후 호출) */
+  function syncServerUser(user) {
+    if (user) {
+      store.user = { name: user.name || '', email: user.email, via: 'server', at: new Date().toISOString() };
+      save(); renderAuthState();
+    } else if (store.user && store.user.via === 'server') {
+      store.user = null; save(); renderAuthState();
+    }
+  }
+
   function logout() {
+    var wasServer = !!(store.user && store.user.via === 'server');
+    if (wasServer && window.SM_BILLING && SM_BILLING.serverLogout) {
+      SM_BILLING.serverLogout().catch(function () {});
+    } else if (window.SM_BILLING && SM_BILLING.clearSessionLocal) {
+      SM_BILLING.clearSessionLocal();
+    }
     store.user = null; save(); renderAuthState();
     var mn = $('mobileNav'); var mb = $('btnNavMenu');
     if (mn && !mn.hidden) {
@@ -275,6 +369,14 @@
 
   /* ───────── 초기화 ───────── */
   function init() {
+    /* 새로고침 후에도 서버 회원 세션이 있으면 헤더에 즉시 표시 */
+    var bs = (window.SM_BILLING && SM_BILLING.getSession) ? SM_BILLING.getSession() : null;
+    if (bs && bs.user && !store.user) {
+      store.user = { name: bs.user.name || '', email: bs.user.email, via: 'server', at: new Date().toISOString() };
+      save();
+    } else if (store.user && store.user.via === 'server' && !bs) {
+      store.user = null; save();
+    }
     renderAuthState();
 
     var navLogin = $('navLoginBtn');
@@ -353,6 +455,7 @@
     open: openLogin,
     close: closeLogin,
     logout: logout,
+    syncServerUser: syncServerUser,
     getUser: function () { return store.user; },
     isOpen: function () { var v = $('loginView'); return !!(v && !v.hidden); }
   };

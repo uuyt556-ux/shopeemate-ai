@@ -945,10 +945,10 @@
       '</div>' +
       '<div class="bulk-addon-price">' +
         '<div class="bulk-addon-base">' + A.basePrice + ' <small>' + A.period + '</small></div>' +
-        '<p class="bulk-addon-preview" data-addon-preview="bulk">선택: <strong>월간 등록권 ' + q.count + '건</strong> · 예상 월 요금 <strong>' + won(q.price) + '</strong> (VAT 별도) · 건당 ' + won(per) + ' <span class="bulk-addon-preview-note">— 예상 요금 미리보기 (실결제 미연동)</span></p>' +
+        '<p class="bulk-addon-preview" data-addon-preview="bulk">선택: <strong>월간 등록권 ' + q.count + '건</strong> · 예상 월 요금 <strong>' + won(q.price) + '</strong> (VAT 별도) · 건당 ' + won(per) + ' <span class="bulk-addon-preview-note">— 결제 예정 금액 (서버 확정가 · 포트원 + KG이니시스 · 키 등록 대기)</span></p>' +
       '</div>' +
       '<button class="btn btn-primary btn-lg btn-block bulk-addon-cta" data-addon-cta type="button">✦ ' + A.cta + '</button>' +
-      '<p class="bulk-addon-foot">유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스 · 실제 결제(PG) 연동은 2단계 예정</p>' +
+      '<p class="bulk-addon-foot">유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스 · 결제: 포트원(PortOne V2) + KG이니시스 · PG 심사·키 등록 대기</p>' +
     '</section>';
   }
 
@@ -973,6 +973,11 @@
           return;
         }
         if (e.target.closest('[data-addon-cta]')) {
+          /* v1.4.0 — 부가 서비스 결제(단건): 서버 로그인 → 설정 시 결제창 / 키 등록 대기 시 안내 모달 */
+          if (S.billing && S.billing.startAddon) {
+            S.billing.startAddon('bulk', state.addonQuota);
+            return;
+          }
           const ok = await S.app.copyText('uuyt77@naver.com');
           toast(ok ? '도입 문의 이메일 uuyt77@naver.com 을 복사했습니다 ✓ (원클릭 AI 대량 소싱 · ' + state.addonQuota + '건)' : '도입 문의: uuyt77@naver.com', 3200);
         }
