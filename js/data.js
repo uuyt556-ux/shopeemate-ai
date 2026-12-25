@@ -1,7 +1,7 @@
-/* 쇼피메이트 AI v1.4.0 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 운영·트렌드) */
+/* 쇼피메이트 AI v1.4.1 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 운영·트렌드) */
 window.SM = window.SM || {};
 
-SM.VERSION = '1.4.0';
+SM.VERSION = '1.4.1';
 SM.SETTINGS_KEY = 'shopeemate.settings.v1';
 SM.GEMINI_KEY = 'shopeemate.gemini.v1';
 SM.INPUTS_KEY = 'shopeemate.inputs.v1';
@@ -32,7 +32,7 @@ SM.FX_CONFIG = {
 SM.AI_PROXY = {
   url: 'https://harudam-aikey-proxy.uuyt556.workers.dev',
   app: 'shopeemate',
-  version: '1.4.0',
+  version: '1.4.1',
   appToken: 'hd-ak-app-2026-1',
   timeoutMs: 26000,
   chunkSize: 4

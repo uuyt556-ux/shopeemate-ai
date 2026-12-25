@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.4.0 — 결제·구독 (포트원 PortOne V2 + KG이니시스)
+/* 쇼피메이트 AI v1.4.1 — 결제·구독 (포트원 PortOne V2 + KG이니시스)
  *  · 서버 회원 세션(Cloudflare Worker + D1)과 PortOne V2 브라우저 SDK(requestPayment / requestIssueBillingKey) 지연 로드
  *  · 키 미설정(mode: 'unconfigured')이면 결제 성공을 흉내내지 않고 "PG 심사·키 등록 대기 중" 안내 모달을 표시
  *  · 금액·플랜은 config(서버 확정 금액)에서만 읽고, 결제 후 서버(/verify, /activate)가 PortOne V2 API 로 재검증
@@ -419,7 +419,7 @@
   function clearPending() { try { sessionStorage.removeItem(PENDING_KEY); } catch (e) { /* ignore */ } }
 
   function redirectUrl() {
-    return location.origin + location.pathname + '?v=' + (S.VERSION || '1.4.0');
+    return location.origin + location.pathname + '?v=' + (S.VERSION || '1.4.1');
   }
 
   /* ───────── 실제 결제 흐름 (mode === 'configured') ───────── */
@@ -534,7 +534,7 @@
     try { q = new URLSearchParams(location.search); } catch (e) { return; }
     var has = q.has('paymentId') || q.has('billingKey') || q.has('code') || q.has('issueId');
     if (!has) return;
-    var strip = function () { try { history.replaceState(null, '', location.pathname + '?v=' + (S.VERSION || '1.4.0')); } catch (e) { /* ignore */ } };
+    var strip = function () { try { history.replaceState(null, '', location.pathname + '?v=' + (S.VERSION || '1.4.1')); } catch (e) { /* ignore */ } };
     var pending = loadPending();
     clearPending();
     if (q.get('code')) {

@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.3.0 — 원클릭 AI 대량 소싱 파이프라인 + 반자동 소싱 AI 이미지 3종 변형 + 부가 서비스 카드
+/* 쇼피메이트 AI v1.4.1 — 원클릭 AI 대량 소싱 파이프라인 + 반자동 소싱 AI 이미지 3종 변형 + 부가 서비스 카드
  * - 입력: 줄바꿈 텍스트 / CSV 업로드 / 기존 마진 탭 상품 가져오기
  * - 실행: 1/4 상품 분석 → 2/4 8개국(선택 국가) 마진·판매가 → 3/4 현지화 카피 → 4/4 1:1 썸네일 Canvas
  * - 출력: 상품별 카드(마진 표·현지화 카피·썸네일 PNG) + 쇼피 대량등록용 CSV (UTF-8 BOM)
@@ -151,7 +151,7 @@
     geminiUsed: false,
     geminiError: '',
     addonQuota: 100,
-    semi: { sampleIdx: 0, img: null, imgIsUpload: false, rendered: false, busy: false }
+    semi: { sampleIdx: 0, img: null, imgIsUpload: false, rendered: false, busy: false, fit: 'cover', previewSrc: '', fileName: '', fileMetaBase: '' }
   };
 
   function selectedBulkCountries() {
@@ -731,7 +731,13 @@
     ctx.fillText(cta, 1020 - cw2 + 32, 906 + 40);
   }
 
-  /* ═════════════ 반자동 소싱 AI 이미지 3종 변형 ═════════════ */
+  /* ═════════════ 반자동 소싱 AI 이미지 3종 변형 ═════════════
+   * v1.4.1: 내 상품 사진 업로드(파일 선택·드래그&드롭) → 1080×1080 3종 변형 자동 합성.
+   * 사진은 FileReader + Canvas로 브라우저(내 기기)에서만 처리 — 서버 전송 없음 · API 비용 0원. */
+  const SEMI_MAX_BYTES = 10 * 1024 * 1024;
+  const SEMI_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+  const SEMI_EXT_RE = /\.(jpe?g|png|webp)$/i;
+
   function loadImage(src) {
     return new Promise((resolve, reject) => {
       const im = new Image();
@@ -740,14 +746,45 @@
       im.src = src;
     });
   }
-  function drawCover(ctx, img, x, y, w, h, r) {
+  function readAsDataURL(file) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(String(fr.result || ''));
+      fr.onerror = () => reject(new Error('파일을 읽지 못했습니다. 사진 파일을 다시 선택해 주세요.'));
+      fr.readAsDataURL(file);
+    });
+  }
+  function formatBytes(n) {
+    const b = Number(n) || 0;
+    if (b >= 1024 * 1024) return (b / (1024 * 1024)).toFixed(1) + 'MB';
+    if (b >= 1024) return Math.round(b / 1024) + 'KB';
+    return b + 'B';
+  }
+  function validateSemiFile(file) {
+    if (!file) return '사진 파일을 선택해 주세요.';
+    const type = String(file.type || '').toLowerCase();
+    const name = String(file.name || '');
+    const typeOk = SEMI_TYPES.indexOf(type) >= 0 || (!type && SEMI_EXT_RE.test(name));
+    if (!typeOk) return '지원하지 않는 파일 형식입니다. JPG · PNG · WEBP 사진을 선택해 주세요. (GIF·HEIC·문서 파일은 지원되지 않습니다)';
+    if (file.size > SEMI_MAX_BYTES) return '사진 용량이 10MB를 넘습니다(' + formatBytes(file.size) + '). 10MB 이하로 줄여 다시 올려 주세요.';
+    return '';
+  }
+  /* 채우기(cover) / 전체보기(contain) 비율 맞춤 — 라운드 클리핑 유지 */
+  function drawCover(ctx, img, x, y, w, h, r, fit, pad) {
     ctx.save();
     if (r) { rr(ctx, x, y, w, h, r); ctx.clip(); }
     const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
     if (iw && ih) {
-      const scale = Math.max(w / iw, h / ih);
-      const dw = iw * scale, dh = ih * scale;
-      ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+      if (fit === 'contain') {
+        ctx.fillStyle = pad || '#f1f5f9'; ctx.fillRect(x, y, w, h);
+        const scale = Math.min(w / iw, h / ih);
+        const dw = iw * scale, dh = ih * scale;
+        ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+      } else {
+        const scale = Math.max(w / iw, h / ih);
+        const dw = iw * scale, dh = ih * scale;
+        ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+      }
     }
     ctx.restore();
   }
@@ -787,6 +824,72 @@
     });
   }
 
+  /* 업로드 UI 상태 동기화 (미리보기·파일명·맞춤 토글·샘플 칩) */
+  function syncSemiFromState() {
+    const up = !!(state.semi.imgIsUpload && state.semi.img);
+    const bar = $('semiPhotoBar');
+    if (bar) bar.hidden = !up;
+    if (up) {
+      const th = $('semiPhotoThumb'); if (th) th.src = state.semi.previewSrc || (state.semi.img ? state.semi.img.src : '');
+      if ($('semiPhotoName')) { $('semiPhotoName').textContent = state.semi.fileName || '상품 사진'; $('semiPhotoName').title = state.semi.fileName || '상품 사진'; }
+      if ($('semiPhotoMeta')) { const mt = (state.semi.fileMetaBase || '') + ' · ' + ((state.semi.fit === 'contain') ? '전체보기' : '채우기'); $('semiPhotoMeta').textContent = mt; $('semiPhotoMeta').title = mt; }
+      if ($('semiFileName')) $('semiFileName').textContent = '업로드: ' + (state.semi.fileName || '상품 사진');
+      $$('.sample-semi-btn').forEach(x => x.classList.remove('is-active'));
+    } else {
+      const idx = state.semi.sampleIdx || 0;
+      const smp = S.creative && S.creative.SAMPLES && S.creative.SAMPLES[idx];
+      if ($('semiFileName')) $('semiFileName').textContent = '샘플 그래픽: ' + (smp ? smp.label : '');
+      $$('.sample-semi-btn').forEach(x => x.classList.toggle('is-active', Number(x.getAttribute('data-semi-sample')) === idx));
+    }
+    $$('.semi-fit-btn').forEach(b => {
+      const on = b.getAttribute('data-semi-fit') === (state.semi.fit || 'cover');
+      b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function showSemiUploadMsg(msg) {
+    const el = $('semiUploadMsg'); if (!el) return;
+    el.hidden = !msg; el.textContent = msg || '';
+  }
+  /* 업로드한 사진을 숏폼·썸네일 탭과 공유 */
+  function pushPhotoToCreative() {
+    const cs = S.creative && S.creative.state;
+    if (!cs) return;
+    if (state.semi.imgIsUpload && state.semi.img) {
+      cs.img = state.semi.img; cs.imgIsSample = false; cs.fit = state.semi.fit || 'cover';
+      if ($('creativeFileName')) $('creativeFileName').textContent = '업로드: ' + (state.semi.fileName || '상품 사진');
+      $$('.sample-img-btn').forEach(x => x.classList.remove('is-active'));
+    } else {
+      const idx = state.semi.sampleIdx || 0;
+      if (S.creative.setSample) S.creative.setSample(idx);
+      cs.fit = 'cover';
+      const smp = S.creative.SAMPLES && S.creative.SAMPLES[idx];
+      if ($('creativeFileName')) $('creativeFileName').textContent = '샘플 그래픽: ' + (smp ? smp.label : '');
+      $$('.sample-img-btn').forEach(x => x.classList.toggle('is-active', Number(x.getAttribute('data-sample-img')) === idx));
+    }
+    const cpanel = $('panel-creative');
+    if (cpanel && !cpanel.hidden && S.app && S.app.renderCreative) S.app.renderCreative();
+  }
+  /* 숏폼·썸네일 탭에서 업로드한 사진을 3종 변형 생성기로 가져오기 */
+  function adoptPhotoFromCreative(im, info) {
+    if (!im) return;
+    state.semi.img = im; state.semi.imgIsUpload = true;
+    state.semi.previewSrc = im.src || '';
+    state.semi.fileName = (info && info.fileName) || '상품 사진';
+    state.semi.fileMetaBase = (info && info.fileMetaBase) || '숏폼·썸네일 탭에서 업로드';
+    state.semi.fit = (info && info.fit) || 'cover';
+    showSemiUploadMsg('');
+    syncSemiFromState();
+    renderSemi().catch(() => {});
+  }
+  /* 숏폼·썸네일 탭에서 샘플을 고르면 3종 변형도 같은 샘플로 */
+  function adoptSampleFromCreative(idx) {
+    setSemiSample(Number(idx) || 0);
+    state.semi.previewSrc = ''; state.semi.fileName = ''; state.semi.fileMetaBase = '';
+    showSemiUploadMsg('');
+    syncSemiFromState();
+    renderSemi().catch(() => {});
+  }
+
   /* 변형 A — 미니멀 화이트 */
   function renderSemiMinimal(canvas, data, img) {
     const ctx = canvas.getContext('2d'); const W = 1080, H = 1080;
@@ -799,7 +902,7 @@
     ctx.fillText('MINIMAL WHITE · 반자동 소싱', 250, 92);
     const ix = 74, iy = 128, iw = 932, ih = 620;
     fillRR(ctx, ix, iy, iw, ih, 34, '#f8fafc');
-    drawCover(ctx, img, ix, iy, iw, ih, 34);
+    drawCover(ctx, img, ix, iy, iw, ih, 34, state.semi.fit, '#f8fafc');
     rr(ctx, ix, iy, iw, ih, 34); ctx.lineWidth = 2; ctx.strokeStyle = '#e2e8f0'; ctx.stroke();
     if (data.badge) {
       ctx.font = '800 32px ' + FONT;
@@ -847,7 +950,7 @@
     const ix = 70, iy = 176, iw = 940, ih = 540;
     ctx.save(); ctx.shadowColor = 'rgba(120,53,15,.35)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16;
     fillRR(ctx, ix, iy, iw, ih, 44, '#ffffff'); ctx.restore();
-    drawCover(ctx, img, ix + 10, iy + 10, iw - 20, ih - 20, 36);
+    drawCover(ctx, img, ix + 10, iy + 10, iw - 20, ih - 20, 36, state.semi.fit, '#ffffff');
     drawHeadline(ctx, data.name, 70, 804, 940, 2, 64, 1.15, '#ffffff', 900);
     ctx.font = '900 100px ' + FONT; ctx.fillStyle = '#fff7ed'; ctx.textBaseline = 'alphabetic';
     ctx.fillText(String(data.price || ''), 70, 1000);
@@ -887,7 +990,7 @@
     const ix = 70, iy = 164, iw = 940, ih = 520;
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
     fillRR(ctx, ix, iy, iw, ih, 44, '#ffffff'); ctx.restore();
-    drawCover(ctx, img, ix + 8, iy + 8, iw - 16, ih - 16, 36);
+    drawCover(ctx, img, ix + 8, iy + 8, iw - 16, ih - 16, 36, state.semi.fit, '#ffffff');
     rr(ctx, ix, iy, iw, ih, 44); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(250,204,21,.78)'; ctx.stroke();
     drawHeadline(ctx, data.name, 70, 800, 940, 2, 64, 1.15, '#ffffff', 900);
     ctx.font = '900 96px ' + FONT; ctx.fillStyle = '#fcd34d'; ctx.textBaseline = 'alphabetic';
@@ -1093,47 +1196,137 @@
   }
 
   function bindSemi() {
+    const fileInput = $('semiFile');
+    const drop = $('semiDrop');
+    if (!fileInput || !drop) return;
+
+    async function handleSemiFile(file) {
+      const err = validateSemiFile(file);
+      if (err) { showSemiUploadMsg(err); toast(err, 3600); return; }
+      showSemiUploadMsg('');
+      let dataUrl, im;
+      try { dataUrl = await readAsDataURL(file); }
+      catch (e) { const m = (e && e.message) || '파일을 읽지 못했습니다.'; showSemiUploadMsg(m); toast(m, 3200); return; }
+      try { im = await loadImage(dataUrl); }
+      catch (e) {
+        const m = '이미지를 불러오지 못했습니다. 파일이 손상됐거나 지원하지 않는 형식일 수 있습니다. JPG · PNG · WEBP 사진으로 다시 시도해 주세요.';
+        showSemiUploadMsg(m); toast(m, 3600); return;
+      }
+      state.semi.img = im; state.semi.imgIsUpload = true;
+      state.semi.previewSrc = dataUrl;
+      state.semi.fileName = file.name || '상품 사진';
+      state.semi.fileMetaBase = (im.naturalWidth || im.width) + ' × ' + (im.naturalHeight || im.height) + 'px · ' + formatBytes(file.size);
+      syncSemiFromState();
+      pushPhotoToCreative();
+      await renderSemi();
+      toast('업로드한 사진으로 3종 변형을 합성했습니다');
+    }
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) handleSemiFile(file);
+      e.target.value = '';
+    });
+
+    /* 드래그 & 드롭 */
+    const hasFiles = (e) => {
+      const dt = e.dataTransfer;
+      if (!dt) return false;
+      const types = Array.from(dt.types || []);
+      return types.indexOf('Files') >= 0 || (dt.files && dt.files.length > 0);
+    };
+    ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, (e) => {
+      e.preventDefault(); e.stopPropagation();
+      drop.classList.add('is-drag');
+      if (e.dataTransfer) { try { e.dataTransfer.dropEffect = 'copy'; } catch (err) { /* ignore */ } }
+    }));
+    ['dragleave', 'dragend'].forEach(ev => drop.addEventListener(ev, (e) => {
+      e.preventDefault(); drop.classList.remove('is-drag');
+    }));
+    drop.addEventListener('drop', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      drop.classList.remove('is-drag');
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length) handleSemiFile(files[0]);
+    });
+    /* 페이지 밖으로 사진을 떨어뜨렸을 때 브라우저가 파일을 새 창으로 열지 않도록 */
+    window.addEventListener('dragover', (e) => { if (hasFiles(e) && drop.closest('.is-active')) e.preventDefault(); });
+    window.addEventListener('drop', (e) => { if (hasFiles(e) && drop.closest('.is-active')) e.preventDefault(); });
+
+    /* 영역 클릭·키보드로도 파일 선택창 열기 */
+    drop.addEventListener('click', (e) => { if (!e.target.closest('label')) fileInput.click(); });
+    drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+    const dropLbl = drop.querySelector('label');
+    if (dropLbl) dropLbl.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+
+    /* 사진 제거 → 기본 일러스트로 복귀 */
+    const rm = $('btnSemiRemovePhoto');
+    if (rm) rm.addEventListener('click', async () => {
+      state.semi.imgIsUpload = false; state.semi.img = null;
+      state.semi.previewSrc = ''; state.semi.fileName = ''; state.semi.fileMetaBase = '';
+      state.semi.fit = 'cover';
+      showSemiUploadMsg('');
+      await ensureSemiImage().catch(() => {});
+      setSemiSample(state.semi.sampleIdx || 0);
+      await ensureSemiImage().catch(() => {});
+      syncSemiFromState();
+      pushPhotoToCreative();
+      await renderSemi().catch(() => {});
+      toast('사진을 제거하고 기본 일러스트로 되돌렸습니다');
+    });
+
+    /* 채우기(cover) / 전체보기(contain) 토글 */
+    $$('.semi-fit-btn').forEach(b => b.addEventListener('click', async () => {
+      const fit = b.getAttribute('data-semi-fit') === 'contain' ? 'contain' : 'cover';
+      if (state.semi.fit === fit) return;
+      state.semi.fit = fit;
+      syncSemiFromState();
+      pushPhotoToCreative();
+      if (state.semi.rendered) await renderSemi().catch(() => {});
+      toast(fit === 'contain' ? '사진 전체가 보이도록 맞췄습니다 (전체보기)' : '사진이 영역을 꽉 채우도록 맞췄습니다 (채우기)');
+    }));
+
     $$('.sample-semi-btn').forEach(b => b.addEventListener('click', async () => {
-      $$('.sample-semi-btn').forEach(x => x.classList.remove('is-active'));
-      b.classList.add('is-active');
       const idx = Number(b.getAttribute('data-semi-sample'));
       setSemiSample(idx);
-      $('semiFileName').textContent = '샘플 그래픽: ' + S.creative.SAMPLES[idx].label;
+      state.semi.previewSrc = ''; state.semi.fileName = ''; state.semi.fileMetaBase = '';
+      showSemiUploadMsg('');
+      await ensureSemiImage().catch(() => {});
+      syncSemiFromState();
+      pushPhotoToCreative();
       await renderSemi();
       toast('샘플 그래픽으로 3종 변형을 다시 그렸습니다');
     }));
-    $('semiFile').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0]; if (!file) return;
-      setSemiImageFile(file).then(async () => {
-        $$('.sample-semi-btn').forEach(x => x.classList.remove('is-active'));
-        $('semiFileName').textContent = '업로드: ' + file.name;
-        await renderSemi();
-        toast('업로드한 사진으로 3종 변형을 그렸습니다');
-      }).catch(err => toast(err.message || '이미지를 읽지 못했습니다'));
-      e.target.value = '';
-    });
+
     ['semiName', 'semiPrice', 'semiBadge', 'semiSub'].forEach(id => {
       const el = $(id); if (!el) return;
       const h = () => { if (state.semi.rendered) renderSemi(); };
       el.addEventListener('input', h);
       el.addEventListener('change', h);
     });
+
     $('btnSemiGenerate').addEventListener('click', async () => {
       const btn = $('btnSemiGenerate'); const old = btn.textContent;
       btn.disabled = true; btn.textContent = '생성 중…';
       try {
         await renderSemi();
         toast('반자동 소싱 AI 이미지 3종 변형(미니멀 화이트 · 오렌지 세일 · 네이비 프리미엄)을 생성했습니다');
+      } catch (err) {
+        toast('이미지 합성에 실패했습니다. 다른 사진으로 다시 시도해 주세요', 3200);
       } finally { btn.disabled = false; btn.textContent = old; }
     });
+
     const files = { minimal: 'shopeemate-semi-minimal-white.png', sale: 'shopeemate-semi-orange-sale.png', premium: 'shopeemate-semi-navy-premium.png' };
     const ids = { minimal: 'cvSemiMinimal', sale: 'cvSemiSale', premium: 'cvSemiPremium' };
     $$('[data-semi-dl]').forEach(b => b.addEventListener('click', async () => {
       const k = b.getAttribute('data-semi-dl');
       const cv = $(ids[k]); if (!cv) return;
+      try { await renderSemi(); } catch (e) { /* 현재 캔버스로 저장 */ }
       await S.creative.downloadPng(cv, files[k]);
-      toast(files[k] + ' PNG를 저장했습니다');
+      toast(files[k] + ' PNG(1080×1080)를 저장했습니다');
     }));
+
+    syncSemiFromState();
   }
 
   function onShow() {
@@ -1149,6 +1342,7 @@
 
   S.bulk = {
     init, onShow, runPipeline, exportBulkCsv, exportBulkXlsx, renderSemi, renderAddon,
+    adoptPhotoFromCreative, adoptSampleFromCreative, validateSemiFile,
     parseBulkText, parseBulkCsv: productsFromBulkCsv, catKey, catKo,
     bulkExportRows, renderBulkThumb,
     getState: () => state,

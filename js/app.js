@@ -620,20 +620,31 @@
       const idx = Number(b.getAttribute('data-sample-img'));
       S.creative.setSample(idx);
       $('creativeFileName').textContent = '샘플 그래픽: ' + S.creative.SAMPLES[idx].label;
+      /* v1.4.1 — 같은 사진 상태를 반자동 3종 변형 생성기와 공유 */
+      if (S.bulk && S.bulk.adoptSampleFromCreative) S.bulk.adoptSampleFromCreative(idx);
       renderCreative();
     }));
     $('creativeFile').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0]; if (!file) return;
-      S.creative.setImageFromFile(file).then(() => {
+      S.creative.setImageFromFile(file).then((im) => {
         $$('.sample-img-btn').forEach(x => x.classList.remove('is-active'));
         $('creativeFileName').textContent = '업로드: ' + file.name;
+        /* v1.4.1 — 숏폼·썸네일 탭에서 올린 사진도 3종 변형 생성기와 공유 */
+        if (S.bulk && S.bulk.adoptPhotoFromCreative && im) {
+          const kb = file.size >= 1024 * 1024 ? (file.size / 1024 / 1024).toFixed(1) + 'MB' : Math.max(1, Math.round(file.size / 1024)) + 'KB';
+          S.bulk.adoptPhotoFromCreative(im, {
+            fileName: file.name,
+            fileMetaBase: (im.naturalWidth || im.width) + ' × ' + (im.naturalHeight || im.height) + 'px · ' + kb,
+            fit: S.creative.state.fit
+          });
+        }
         renderCreative(); toast('업로드한 사진으로 카드를 그렸습니다');
       }).catch(err => toast(err.message || '이미지를 읽지 못했습니다'));
       e.target.value = '';
     });
     $('btnRenderCreative').addEventListener('click', () => { renderCreative(); toast('미리보기를 다시 그렸습니다'); });
-    $('btnDlSquare').addEventListener('click', async () => { await S.creative.downloadPng($('cvSquare'), 'shopeemate-thumbnail-1x1-v1.3.0.png'); toast('1:1 썸네일 PNG를 저장했습니다'); });
-    $('btnDlTall').addEventListener('click', async () => { await S.creative.downloadPng($('cvTall'), 'shopeemate-shortcard-9x16-v1.3.0.png'); toast('9:16 숏폼 카드 PNG를 저장했습니다'); });
+    $('btnDlSquare').addEventListener('click', async () => { await S.creative.downloadPng($('cvSquare'), 'shopeemate-thumbnail-1x1-v1.4.1.png'); toast('1:1 썸네일 PNG를 저장했습니다'); });
+    $('btnDlTall').addEventListener('click', async () => { await S.creative.downloadPng($('cvTall'), 'shopeemate-shortcard-9x16-v1.4.1.png'); toast('9:16 숏폼 카드 PNG를 저장했습니다'); });
 
     /* 10초 모션 영상 미리보기/저장 (.webm · Canvas + MediaRecorder) */
     let motionBlob = null, motionUrl = null;
@@ -683,7 +694,7 @@
         const url = motionUrl || URL.createObjectURL(motionBlob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'shopeemate-promo-' + dur + 's-v1.3.0.webm';
+        a.download = 'shopeemate-promo-' + dur + 's-v1.4.1.webm';
         document.body.appendChild(a); a.click();
         setTimeout(() => a.remove(), 1500);
         toast('.webm 모션 영상을 저장했습니다 (' + dur + '초)');
@@ -985,7 +996,7 @@
   }
 
   S.app = {
-    switchTab, renderMargin, openModal, closeModal, toast, copyText, sendToMargin,
+    switchTab, renderMargin, renderCreative, openModal, closeModal, toast, copyText, sendToMargin,
     getState: () => ({ settings, gemini, current, batch, billing }),
     openSettings: openSettingsModal,
     updateModeUI, renderFxUI, refreshFx, applyFxRates,

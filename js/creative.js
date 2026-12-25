@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.3.0 — Canvas 기반 1:1 썸네일 · 9:16 숏폼 카드 */
+/* 쇼피메이트 AI v1.4.1 — Canvas 기반 1:1 썸네일 · 9:16 숏폼 카드 (상품 사진 채우기/전체보기 공유) */
 (function () {
   const S = window.SM;
   const FONT = "'Pretendard','Noto Sans KR','Liberation Sans','Noto Sans CJK KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif";
@@ -23,7 +23,7 @@
     }
   ];
 
-  const state = { sampleIdx: 0, img: null, imgIsSample: true };
+  const state = { sampleIdx: 0, img: null, imgIsSample: true, fit: 'cover' };
 
   function loadImage(src) {
     return new Promise((resolve, reject) => {
@@ -70,15 +70,23 @@
   }
   function fillRR(ctx, x, y, w, h, r, fill) { rr(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); }
 
-  function drawCover(ctx, img, x, y, w, h, r) {
+  function drawCover(ctx, img, x, y, w, h, r, fit) {
     ctx.save();
     rr(ctx, x, y, w, h, r); ctx.clip();
     const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
     if (!iw || !ih) { ctx.restore(); return; }
-    // 소스 영역 자르기 대신 스케일·이동으로 cover 처리 (SVG 이미지에서도 안전)
-    const scale = Math.max(w / iw, h / ih);
-    const dw = iw * scale, dh = ih * scale;
-    ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    if (fit === 'contain') {
+      // 전체보기: 사진이 잘리지 않도록 비율 유지해 중앙 배치 (남는 영역은 연한 배경)
+      ctx.fillStyle = '#f1f5f9'; ctx.fillRect(x, y, w, h);
+      const scale = Math.min(w / iw, h / ih);
+      const dw = iw * scale, dh = ih * scale;
+      ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    } else {
+      // 소스 영역 자르기 대신 스케일·이동으로 cover 처리 (SVG 이미지에서도 안전)
+      const scale = Math.max(w / iw, h / ih);
+      const dw = iw * scale, dh = ih * scale;
+      ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    }
     ctx.restore();
   }
 
@@ -179,7 +187,7 @@
     ctx.shadowColor = 'rgba(15,30,54,.18)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 14;
     fillRR(ctx, ix, iy, iw, ih, 40, '#fff');
     ctx.restore();
-    if (state.img) drawCover(ctx, state.img, ix + 8, iy + 8, iw - 16, ih - 16, 34);
+    if (state.img) drawCover(ctx, state.img, ix + 8, iy + 8, iw - 16, ih - 16, 34, state.fit);
     else fillRR(ctx, ix + 8, iy + 8, iw - 16, ih - 16, 34, '#f1f5f9');
 
     // 헤드라인
@@ -228,7 +236,7 @@
     ctx.shadowColor = 'rgba(15,30,54,.20)'; ctx.shadowBlur = 44; ctx.shadowOffsetY = 18;
     fillRR(ctx, ix, iy, iw, ih, 52, '#fff');
     ctx.restore();
-    if (state.img) drawCover(ctx, state.img, ix + 10, iy + 10, iw - 20, ih - 20, 44);
+    if (state.img) drawCover(ctx, state.img, ix + 10, iy + 10, iw - 20, ih - 20, 44, state.fit);
     else fillRR(ctx, ix + 10, iy + 10, iw - 20, ih - 20, 44, '#f1f5f9');
 
     // 헤드라인
@@ -341,9 +349,16 @@
       if (iw0 && ih0) {
         const zoom = 1.02 + 0.12 * t;
         const cw = iw - 16, ch = ih - 16;
-        const scale = Math.max(cw / iw0, ch / ih0) * zoom;
-        const dw = iw0 * scale, dh = ih0 * scale;
-        ctx.drawImage(state.img, ix + 8 + (cw - dw) / 2, iy + 8 + (ch - dh) / 2, dw, dh);
+        if (state.fit === 'contain') {
+          ctx.fillStyle = '#f1f5f9'; ctx.fillRect(ix + 8, iy + 8, cw, ch);
+          const scale = Math.min(cw / iw0, ch / ih0) * (0.98 + 0.04 * t);
+          const dw = iw0 * scale, dh = ih0 * scale;
+          ctx.drawImage(state.img, ix + 8 + (cw - dw) / 2, iy + 8 + (ch - dh) / 2, dw, dh);
+        } else {
+          const scale = Math.max(cw / iw0, ch / ih0) * zoom;
+          const dw = iw0 * scale, dh = ih0 * scale;
+          ctx.drawImage(state.img, ix + 8 + (cw - dw) / 2, iy + 8 + (ch - dh) / 2, dw, dh);
+        }
       }
       ctx.restore();
     } else {
@@ -456,8 +471,10 @@
     return { blob, mime, durationSec: dur };
   }
 
+  function setFit(fit) { state.fit = (fit === 'contain') ? 'contain' : 'cover'; }
+
   S.creative = {
-    SAMPLES, initSamples, setSample, setImageFromFile, renderAll, downloadPng, state,
+    SAMPLES, initSamples, setSample, setImageFromFile, setFit, renderAll, downloadPng, state,
     drawMotionFrame, isMotionSupported, recordMotionVideo, pickMotionMime
   };
 })();

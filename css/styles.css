@@ -402,12 +402,59 @@ button, input, select, textarea { font-family: inherit; }
 /* 반자동 소싱 AI 이미지 3종 변형 */
 .bulk-semi-card { margin-top: 18px; }
 .bulk-semi-grid { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 20px; margin-top: 16px; align-items: start; }
+.bulk-semi-form { min-width: 0; }
 .bulk-semi-form .field-grid { margin-top: 12px; }
-.semi-previews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.semi-item { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.semi-previews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.semi-item { display: flex; flex-direction: column; gap: 8px; min-width: 0; height: 100%; }
 .semi-frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-soft); box-shadow: 0 6px 18px rgba(15, 30, 54, .09); }
 .semi-frame canvas { display: block; width: 100%; height: auto; }
-.semi-item .creative-meta { justify-content: space-between; }
+/* v1.4.1 — 모바일 3열 정렬 버그 수정: 3종 카드 모두 "썸네일 → 라벨 → PNG 저장 버튼" 동일한 수직 스택
+ * (라벨 길이에 따라 가운데 '오렌지 세일'만 한 줄에 붙던 flex-wrap 문제를 nowrap 세로 스택으로 고정) */
+.semi-item .creative-meta {
+  display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch;
+  justify-content: flex-start; gap: 6px; margin-top: auto;
+}
+.semi-item .creative-meta strong {
+  display: block; height: 18px; line-height: 18px; font-size: 13.5px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.semi-item .creative-meta .btn {
+  width: 100%; height: 34px; padding: 0 8px; border-radius: 9px;
+  justify-content: center; white-space: nowrap;
+}
+
+/* v1.4.1 — 내 상품 사진 업로드 UI (브라우저 로컬 처리 · 서버 전송 없음 · API 비용 0원) */
+.semi-drop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 6px; padding: 14px 12px; border: 1.5px dashed var(--line-strong); border-radius: 14px;
+  background: var(--bg-soft); text-align: center; cursor: pointer;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.semi-drop:hover, .semi-drop.is-drag { border-color: var(--blue); background: var(--blue-50); }
+.semi-drop.is-drag { box-shadow: 0 0 0 3px rgba(59, 130, 246, .18); }
+.semi-drop-hint { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+.semi-photo-bar {
+  display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 10px;
+  border: 1px solid #bfdbfe; border-radius: 14px; background: #f8fafc;
+}
+.semi-photo-thumb {
+  flex: 0 0 60px; width: 60px; height: 60px; border-radius: 10px; object-fit: cover;
+  border: 1px solid var(--line); background: #fff;
+}
+.semi-photo-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.semi-photo-info strong { font-size: 12px; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.semi-photo-info > span { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.semi-fit-toggle { display: inline-flex; align-self: flex-start; margin-top: 2px; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: #fff; }
+.semi-fit-btn {
+  border: 0; background: transparent; padding: 4px 9px; font-size: 11.5px; font-weight: 700;
+  color: var(--muted); cursor: pointer; font-family: inherit; line-height: 1.4; white-space: nowrap;
+}
+.semi-fit-btn + .semi-fit-btn { border-left: 1px solid var(--line-strong); }
+.semi-fit-btn.is-active { background: var(--blue); color: #fff; }
+.semi-photo-remove { flex: 0 0 auto; padding: 0 8px; font-size: 11.5px; color: var(--muted); }
+.semi-privacy { margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: #166534; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 6px 9px; }
+.semi-upload-msg { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; font-size: 12px; line-height: 1.5; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-weight: 600; }
+.semi-sample-row { margin-top: 10px; }
 
 /* 전용 부가 서비스 카드 */
 #bulkAddonSection, #bulkAddonModal { margin-top: 26px; }
@@ -780,7 +827,8 @@ button, input, select, textarea { font-family: inherit; }
   .motion-stage { grid-template-columns: 1fr; }
   .motion-frame { max-width: 280px; }
   .ops-sim-bar .field-inline { flex: 1 1 140px; max-width: none; }
-  .bulk-semi-grid { grid-template-columns: 1fr; }
+  .bulk-semi-grid { grid-template-columns: minmax(0, 1fr); }
+  .bulk-semi-form { min-width: 0; }
   .semi-previews { gap: 8px; }
   .bulk-card-body { grid-template-columns: 1fr; }
   .bulk-thumb-wrap { max-width: 220px; }
@@ -802,8 +850,17 @@ button, input, select, textarea { font-family: inherit; }
   .creative-item:nth-child(2) { max-width: 300px; margin: 0 auto; width: 100%; }
   .ccard-grid { grid-template-columns: 1fr 1fr 1fr; }
   .tabbar { max-width: 100%; }
-  .semi-previews { grid-template-columns: 1fr; }
-  .semi-item { max-width: 300px; margin: 0 auto; width: 100%; }
+  /* v1.4.1 — 모바일에서도 3종 카드를 나란히 비교: 라벨·버튼 수평 정렬 유지 + 가로 넘침 방지 */
+  .semi-previews { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .semi-item { max-width: none; margin: 0; width: auto; }
+  .semi-frame { border-radius: 10px; }
+  .semi-item .creative-meta { gap: 5px; }
+  .semi-item .creative-meta strong { font-size: clamp(10px, 2.9vw, 13px); height: 16px; line-height: 16px; }
+  .semi-item .creative-meta .btn { height: 32px; padding: 0 3px; border-radius: 8px; font-size: clamp(9.5px, 2.75vw, 12px); gap: 3px; }
+  .semi-drop { padding: 12px 10px; }
+  /* v1.4.1 — 좁은 화면에서 사진 정보(파일명·해상도·맞춤 토글)와 사진 제거 버튼을 2줄로 정리 */
+  .semi-photo-bar { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 8px 10px; align-items: center; }
+  .semi-photo-remove { grid-column: 1 / -1; justify-self: end; height: 34px; min-height: 34px; }
   .bulk-steps { grid-template-columns: 1fr; }
   .bulk-addon-feats { grid-template-columns: 1fr; }
   .bulk-addon-base { font-size: 34px; }

@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.4.0 — 로그인 / 회원가입 화면
+/* 쇼피메이트 AI v1.4.1 — 로그인 / 회원가입 화면
    · 이메일 회원가입·로그인은 서버(Cloudflare Worker + D1, SM_BILLING.serverSignup/serverLogin)로 처리
    · 서버에 연결할 수 없을 때만 localStorage 데모 계정으로 대체하고, 화면·토스트에 데모임을 명시
    · Google/카카오 버튼은 '데모 체험' 안내 모달 (실제 OAuth는 2단계 예정)
