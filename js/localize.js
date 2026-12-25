@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.2.4 — AI 현지화 카피: 템플릿 즉시 생성 + 내 Gemini API 키(BYO) */
+/* 쇼피메이트 AI v1.3.0 — AI 현지화 카피: 템플릿 즉시 생성 + 내 Gemini API 키(BYO) + 내장 AI 프록시(ai.js) */
 (function () {
   const S = window.SM;
   const L = S.L10N;
@@ -154,15 +154,14 @@
     return list.map(code => templateForCountry(code, input));
   }
 
-  /* 내 Gemini API 키(BYO)로 실제 생성 */
-  async function generateWithGemini(input, codes, apiKey, model) {
-    const list = (codes && codes.length ? codes : S.COUNTRIES.map(c => c.code));
+  /* 프롬프트 빌더 — BYO 키 경로와 내장 AI 프록시(ai.js)가 함께 사용 */
+  function buildPrompt(input, list) {
     const markets = list.map(code => {
       const c = S.COUNTRIES.find(x => x.code === code);
       return { code: c.code, name: c.name, lang: c.lang, langName: LANG_NAMES[c.lang] };
     });
     const catKey = L.CATEGORIES[input.category] ? input.category : 'other';
-    const prompt = [
+    return [
       'You are a senior Shopee cross-border e-commerce copywriter specializing in localizing Korean products for Southeast Asia and Latin America.',
       '',
       'Korean product name: ' + String(input.name || '').trim(),
@@ -184,7 +183,34 @@
       'Return ONLY valid JSON in this exact shape (no markdown fences):',
       '{"results":[{"market":"SG","language":"en","seoTitle":"...","points":["...","...","...","...","..."],"description":"...","hashtags":["#..."]}]}'
     ].join('\n');
+  }
 
+  /* Gemini 응답 배열(results) → 국가별 결과 객체로 매핑 */
+  function mapGeminiResults(arr, list, modelName, source) {
+    const out = [];
+    list.forEach(code => {
+      const c = S.COUNTRIES.find(x => x.code === code);
+      const hit = arr.find(r => r && (String(r.market || '').toUpperCase() === code || String(r.language || '').toLowerCase() === c.lang)) ||
+        (out.length < arr.length ? arr[out.length] : null);
+      if (!hit) return;
+      const pts = Array.isArray(hit.points) ? hit.points.map(String) : [];
+      const tags = Array.isArray(hit.hashtags) ? hit.hashtags.map(String) : String(hit.hashtags || '').split(/\s+/).filter(Boolean);
+      out.push({
+        code: c.code, name: c.name, flag: c.flag, lang: c.lang, langLabel: c.langLabel, language: L.LANG_LABEL[c.lang],
+        seoTitle: String(hit.seoTitle || '').trim(),
+        points: pts.slice(0, 5),
+        description: String(hit.description || '').trim(),
+        hashtags: tags.slice(0, 12),
+        source: source || 'gemini', model: modelName || '', stats: null
+      });
+    });
+    return out;
+  }
+
+  /* 내 Gemini API 키(BYO)로 실제 생성 */
+  async function generateWithGemini(input, codes, apiKey, model) {
+    const list = (codes && codes.length ? codes : S.COUNTRIES.map(c => c.code));
+    const prompt = buildPrompt(input, list);
     const modelName = (model || 'gemini-3.5-flash-lite').trim();
     const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modelName) +
       ':generateContent?key=' + encodeURIComponent(apiKey);
@@ -220,27 +246,13 @@
     let parsed;
     try { parsed = JSON.parse(cleaned); } catch (e) { throw new Error('Gemini 응답을 JSON으로 해석하지 못했습니다 — ' + text.slice(0, 900)); }
     const arr = Array.isArray(parsed) ? parsed : (parsed.results || []);
-
-    const out = [];
-    list.forEach(code => {
-      const c = S.COUNTRIES.find(x => x.code === code);
-      const hit = arr.find(r => r && (String(r.market || '').toUpperCase() === code || String(r.language || '').toLowerCase() === c.lang)) ||
-        (out.length < arr.length ? arr[out.length] : null);
-      if (!hit) return;
-      const pts = Array.isArray(hit.points) ? hit.points.map(String) : [];
-      const tags = Array.isArray(hit.hashtags) ? hit.hashtags.map(String) : String(hit.hashtags || '').split(/\s+/).filter(Boolean);
-      out.push({
-        code: c.code, name: c.name, flag: c.flag, lang: c.lang, langLabel: c.langLabel, language: L.LANG_LABEL[c.lang],
-        seoTitle: String(hit.seoTitle || '').trim(),
-        points: pts.slice(0, 5),
-        description: String(hit.description || '').trim(),
-        hashtags: tags.slice(0, 12),
-        source: 'gemini', model: modelName, stats: null
-      });
-    });
+    const out = mapGeminiResults(arr, list, modelName, 'gemini');
     if (!out.length) throw new Error('결과가 비어 있습니다 — 응답 원문: ' + raw.slice(0, 800));
     return out;
   }
 
-  S.localize = { generateTemplates, generateWithGemini, localizeName, matchFeatures, splitFeatures };
+  S.localize = {
+    generateTemplates, generateWithGemini, localizeName, matchFeatures, splitFeatures,
+    buildPrompt, mapGeminiResults, LANG_NAMES
+  };
 })();

@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.2.4 — 운영·트렌드 탭 (BUSINESS 7개 기능 실사용 프로토타입) + AI 상품 비디오 생성 부가 서비스 카드
+/* 쇼피메이트 AI v1.3.0 — 운영·트렌드 탭 (BUSINESS 7개 기능 실사용 도구) + AI 상품 비디오 생성 부가 서비스 카드
  * - 통합 대시보드 / 상품 매입가 관리(CRUD) / 대량 할인·캠페인 시뮬레이터 / 자동 부스팅 스케줄러 / 플래시딜 자동화 설정 / AI 트렌드 상품 탐색
  * - 모든 데이터는 브라우저 localStorage에만 저장됩니다. 쇼피 API 자동 실행은 2단계 쇼피 API 연동 예정 (현재 시뮬레이션·예약 큐 관리)
  */
@@ -336,7 +336,7 @@
         rows.push([item.name, item.supplier, Math.round(item.costKrw), Math.round(item.weightG), s.discountPct, s.minMarginPct, '', '', '', '', '', '', status.label]);
       }
     });
-    C.downloadText('shopeemate-campaign-simulation-v1.2.4.csv', C.toCsv(rows), 'text/csv');
+    C.downloadText('shopeemate-campaign-simulation-v1.3.0.csv', C.toCsv(rows), 'text/csv');
     toast('캠페인 시뮬레이션 CSV를 내보냈습니다 (' + state.purchases.length + '개 상품 · UTF-8 BOM)');
   }
 
@@ -556,7 +556,8 @@
         '<p class="bulk-addon-tag">' + A.tagline + '</p>' +
         '<p class="bulk-addon-desc">' + A.desc + '</p>' +
       '</div>' +
-      '<ul class="bulk-addon-feats">' + A.features.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
+      '<ul class="bulk-addon-feats">' + A.features.map(f => '<li>' + f + '</li>').join('') +
+        (A.soon && A.soon.length ? A.soon.map(f => '<li class="is-soon">' + f + ' <span class="soon-badge">2단계 예정</span></li>').join('') : '') + '</ul>' +
       '<div class="bulk-addon-quota">' +
         '<span class="bulk-addon-quota-label">월간 비디오 생성권</span>' +
         '<div class="bulk-quota-chips" role="group" aria-label="월간 비디오 생성권 수량 선택">' +

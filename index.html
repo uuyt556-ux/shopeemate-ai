@@ -6,18 +6,18 @@
   <meta name="color-scheme" content="light only">
   <meta name="theme-color" content="#ffffff">
   <title>쇼피메이트 AI — 8개국 마진 계산 · AI 현지화 · 숏폼 썸네일 · 원클릭 대량 소싱 · 운영·트렌드</title>
-  <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기, AI 현지화 상품명·상세 카피, 10초 숏폼·썸네일·모션 영상(.webm) 크리에이터, 원클릭 AI 대량 소싱, BUSINESS 운영·트렌드(통합 대시보드·매입가 관리·대량 할인 캠페인·자동 부스팅·플래시딜·AI 트렌드 탐색). 쇼피 API 심사 없이 바로 체험하는 v1.2.4 프로토타입.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.2.4">
-  <link rel="stylesheet" href="css/styles.css?v=1.2.4">
+  <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기(실시간 환율·CSV·엑셀 .xlsx), 내장 AI 현지화 상품명·상세 카피(키리스), 10초 숏폼·썸네일·모션 영상(.webm), 원클릭 AI 대량 소싱, BUSINESS 운영·트렌드. 쇼피 API 심사 없이 바로 쓰는 v1.3.0.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.3.0">
+  <link rel="stylesheet" href="css/styles.css?v=1.3.0">
   <script>
-    /* v1.2.4 — #login 해시로 진입하면 스플래시 인트로를 건너뛰고 로그인 화면을 바로 표시 */
+    /* v1.3.0 — #login 해시로 진입하면 스플래시 인트로를 건너뛰고 로그인 화면을 바로 표시 */
     if (location.hash === '#login') document.documentElement.className += ' auth-hash';
   </script>
 </head>
 <body class="splash-open">
   <noscript><style>#appSplash{display:none!important} body.splash-open{overflow:auto!important}</style></noscript>
 
-  <!-- ───────────── 첫 화면 스플래시 인트로 (v1.2.4) ───────────── -->
+  <!-- ───────────── 첫 화면 스플래시 인트로 (v1.3.0) ───────────── -->
   <div class="splash" id="appSplash" role="dialog" aria-modal="true" aria-label="쇼피메이트 AI 시작 화면">
     <button class="splash-skip" id="splashSkip" type="button">건너뛰기 <span aria-hidden="true">→</span></button>
     <div class="splash-inner">
@@ -92,20 +92,21 @@
         <h1><span class="grad">쇼피메이트 AI</span>로<br>8개국 마진 계산부터 원클릭 대량 소싱·현지화·숏폼까지</h1>
         <p class="hero-sub">복잡한 크로스보더 계산을 <strong>하나의 웹앱</strong>으로 — 쇼피 API 심사 없이 지금 바로 체험하세요.</p>
         <div class="hero-checks" role="list">
-          <span role="listitem">✅ 8개국 마진·판매가 자동 계산 + CSV</span>
-          <span role="listitem">✅ AI 현지화 상품명·상세 카피 (6개 언어)</span>
+          <span role="listitem">✅ 8개국 마진·판매가 자동 계산 + CSV · <strong>엑셀(.xlsx)</strong></span>
+          <span role="listitem">✅ <strong>실시간 환율</strong> 자동 반영 (open.er-api.com · 6시간 캐시)</span>
+          <span role="listitem">✅ <strong>내장 AI 현지화</strong> 상품명·상세 카피 (별도 API 키 없이 · 6개 언어)</span>
           <span role="listitem">✅ 1:1 썸네일 · 9:16 숏폼 카드 무료 렌더</span>
-          <span role="listitem">⚡ <strong>원클릭 AI 대량 소싱</strong> — 5상품 한 번에 마진·현지화·썸네일·CSV</span>
+          <span role="listitem">⚡ <strong>원클릭 AI 대량 소싱</strong> — 5상품 한 번에 마진·현지화·썸네일·CSV/.xlsx</span>
           <span role="listitem">📊 <strong>운영·트렌드</strong> — 통합 대시보드·매입가·캠페인·부스팅·플래시딜·AI 트렌드</span>
           <span role="listitem">🎬 10초 모션 영상 미리보기(.webm) 무료 · AI 상품 비디오 부가 서비스</span>
-          <span role="listitem">✅ 내 Gemini API 키(BYO) 연결 지원</span>
-          <span role="listitem">✅ 내 PC·휴대폰에서 바로 실행, 설치 없음</span>
+          <span role="listitem">✅ 내 Gemini API 키(BYO) 고급 설정 지원 · 내 PC·휴대폰에서 바로 실행</span>
         </div>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#workspace">무료로 체험 시작하기 →</a>
           <button class="btn btn-outline btn-lg" id="btnHeroPricing" type="button">요금제 보기</button>
+          <button class="btn btn-ghost btn-lg hero-guide-btn" id="btnGuideAgain" type="button">🚀 3단계 빠른 시작 가이드</button>
         </div>
-        <p class="hero-meta">v1.2.4 프로토타입 · 요율은 <strong>참고용 기본값</strong>(최신 공식 요율과 다를 수 있음 · 직접 수정 가능) · 결제 미연동</p>
+        <p class="hero-meta">v1.3.0 · 실시간 환율 반영 · 요율은 <strong>참고용 기본값</strong>(직접 수정 가능) · 결제 연동 준비 중</p>
       </div>
     </section>
 
@@ -172,6 +173,7 @@
                   <input id="inDiscount" type="number" inputmode="decimal" min="0" max="90" step="1" value="15">
                 </label>
               </div>
+              <p class="form-warn" id="marginWarn" role="alert" hidden></p>
               <p class="hint">목표 마진율은 <strong>총원가(원가 + 국내택배 + 포장 + 해외배송비 + 고정비) 대비 목표 이익률</strong>입니다. 수수료를 뺀 실제 매출 대비 마진(실마진율)은 국가별 수수료율에 따라 달라집니다.</p>
               <div class="form-actions">
                 <button class="btn btn-outline btn-sm" id="btnLoadDefault" type="button">↺ 예시 상품 불러오기</button>
@@ -204,7 +206,14 @@
                 </table>
               </div>
               <div class="country-cards" id="countryCards" aria-hidden="true"></div>
-              <p class="rate-note">참고용 기본값 (최신 쇼피 공식 요율과 다를 수 있음 · 직접 수정 가능) · 기준일 2026-12-23 · <button class="link-btn" id="btnOpenSettings2" type="button">요율 직접 수정</button></p>
+              <div class="fx-bar" id="fxBar" role="status" aria-live="polite">
+                <span class="fx-status"><span class="fx-dot" id="fxDot" aria-hidden="true"></span><span id="fxStatusText">환율 확인 중…</span></span>
+                <span class="fx-actions">
+                  <button class="btn btn-outline btn-xs" id="btnFxRefresh" type="button">🔄 환율 새로고침</button>
+                  <button class="link-btn" id="btnFxManual" type="button">수동 환율 조정</button>
+                </span>
+              </div>
+              <p class="rate-note" id="rateNote">참고용 기본값 (최신 쇼피 공식 요율과 다를 수 있음 · 직접 수정 가능) · <span id="rateNoteText">기본 환율 기준 2026-12-23</span> · <button class="link-btn" id="btnOpenSettings2" type="button">요율 직접 수정</button></p>
             </div>
           </div>
 
@@ -216,9 +225,10 @@
               </div>
               <div class="btn-row">
                 <button class="btn btn-outline btn-sm" id="btnSampleCsv" type="button">⬇ 샘플 CSV 다운로드</button>
-                <label class="btn btn-outline btn-sm" for="csvFile" role="button" tabindex="0">⬆ CSV 업로드</label>
-                <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
-                <button class="btn btn-primary btn-sm" id="btnExportCsv" type="button">⬇ 쇼피 참고용 CSV 내보내기</button>
+                <label class="btn btn-outline btn-sm" for="csvFile" role="button" tabindex="0">⬆ CSV·엑셀 업로드</label>
+                <input id="csvFile" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+                <button class="btn btn-outline btn-sm" id="btnExportCsv" type="button">⬇ CSV 내보내기</button>
+                <button class="btn btn-primary btn-sm" id="btnExportXlsx" type="button">⬇ 쇼피 참고용 엑셀(.xlsx) 내보내기</button>
               </div>
             </div>
             <div class="csv-status" id="csvStatus">업로드된 파일 없음 · 내보내기 대상: 현재 상품 1건</div>
@@ -269,16 +279,16 @@
               </div>
               <div class="mode-bar">
                 <span class="mode-dot" id="modeDot"></span>
-                <span id="modeText">생성 모드: 샘플/템플릿 즉시 생성 (API 키 없이 체험)</span>
-                <button class="link-btn" id="btnGeminiSettings" type="button">🔑 Gemini 키 설정</button>
+                <span id="modeText">AI 생성 모드: 내장 AI (키리스 · 별도 API 키 불필요 · 하루 30회)</span>
+                <button class="link-btn" id="btnGeminiSettings" type="button">🔑 고급 설정: 내 Gemini API 키</button>
               </div>
               <button class="btn btn-primary btn-block" id="btnLocalize" type="button">✨ 현지화 카피 생성</button>
-              <p class="hint">즉시 체험 모드는 카테고리·키워드 사전 기반 템플릿으로 생성합니다. 임의의 한국어 문장을 자연스럽게 번역·현지화하려면 설정에서 내 Gemini API 키(BYO)를 연결하세요.</p>
+              <p class="hint">내장 AI가 별도 API 키 없이 자연스러운 현지화 카피를 생성합니다(하루 30회 · 브라우저 기준). 내 Gemini API 키(BYO)를 연결하면 본인 키를 먼저 사용하고, 실패·한도 초과 시 템플릿 엔진으로 자동 대체해 빈 화면이 되지 않습니다.</p>
             </div>
             <div class="card result-card">
               <div class="result-head">
                 <div><h3>현지화 결과</h3><p class="result-sub" id="locSub">아직 생성 전입니다.</p></div>
-                <span class="pill pill-blue" id="locModeBadge">샘플/템플릿 즉시 생성</span>
+                <span class="pill pill-blue" id="locModeBadge">내장 AI (키리스)</span>
               </div>
               <div id="locError" class="error-box" hidden></div>
               <div id="locResults" class="loc-results">
@@ -382,8 +392,8 @@
           <div class="bulk-notice" role="note">
             <span class="bulk-notice-ico" aria-hidden="true">⚡</span>
             <div>
-              <strong>원클릭 AI 대량 소싱 <span class="bulk-ver">v1.2.4</span> — AI 이미지 생성부터 상품 등록 준비까지 원클릭으로 완성!</strong>
-              <p>쇼피 오픈플랫폼 API 직접 등록·서버 기반 AI 실사 이미지 생성·월간 결제는 2단계 연동 예정입니다. 현재 v1.2.4는 브라우저에서 즉시 체험 가능한 대량 마진·현지화·썸네일 생성 + 대량등록용 CSV 파일 출력을 제공합니다.</p>
+              <strong>원클릭 AI 대량 소싱 <span class="bulk-ver">v1.3.0</span> — 상품 등록 준비를 원클릭으로 완성!</strong>
+              <p>쇼피 오픈플랫폼 API 직접 등록·서버 기반 AI 실사 이미지 생성·월간 결제는 2단계 연동 예정입니다. 현재 v1.3.0은 내장 AI 현지화 + 대량 마진·썸네일 생성 + 대량등록용 CSV·엑셀(.xlsx) 파일 출력을 제공합니다.</p>
             </div>
           </div>
 
@@ -402,8 +412,8 @@
                 <span class="hint inline">특징은 <b>/</b> 로 구분 · 카테고리: 식품·뷰티·패션·생활·디지털·키즈·반려동물·기타</span>
               </div>
               <div class="form-actions">
-                <label class="btn btn-outline btn-sm" for="bulkCsvFile" role="button" tabindex="0">⬆ CSV 업로드</label>
-                <input id="bulkCsvFile" type="file" accept=".csv,text/csv" hidden>
+                <label class="btn btn-outline btn-sm" for="bulkCsvFile" role="button" tabindex="0">⬆ CSV·엑셀 업로드</label>
+                <input id="bulkCsvFile" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
                 <button class="btn btn-outline btn-sm" id="btnBulkImportMargin" type="button">🧮 기존 마진 탭 상품 가져오기</button>
                 <button class="btn btn-ghost btn-sm" id="btnBulkClear" type="button">지우기</button>
               </div>
@@ -417,7 +427,7 @@
               </div>
               <div class="mode-bar">
                 <span class="mode-dot" id="bulkModeDot"></span>
-                <span id="bulkModeText">생성 모드: 템플릿 즉시 생성 (BYO Gemini 키 설정 시 실제 API 호출)</span>
+                <span id="bulkModeText">AI 생성 모드: 내장 AI (키리스 · 하루 30회) · 실패 시 템플릿 자동 대체</span>
               </div>
               <button class="btn btn-primary btn-block btn-lg" id="btnBulkRun" type="button">⚡ 원클릭 AI 대량 소싱 실행</button>
               <div class="bulk-progress" id="bulkProgress" hidden>
@@ -430,7 +440,7 @@
                 <div class="bulk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bulkBar"><div class="bulk-bar-fill" id="bulkBarFill"></div></div>
                 <p class="bulk-progress-text" id="bulkProgressText">대기 중…</p>
               </div>
-              <p class="hint">상품별로 선택 국가 기준 <b>권장 정가·순수익·실마진율</b>, <b>현지어 SEO 상품명·핵심 포인트·상세 카피</b>, 카테고리 테마의 <b>1:1 썸네일(1080×1080)</b>을 생성하고 쇼피 대량등록용 CSV(UTF-8 BOM)로 일괄 내보내기합니다.</p>
+              <p class="hint">상품별로 선택 국가 기준 <b>권장 정가·순수익·실마진율</b>, <b>현지어 SEO 상품명·핵심 포인트·상세 카피</b>, 카테고리 테마의 <b>1:1 썸네일(1080×1080)</b>을 생성하고 쇼피 대량등록용 <b>CSV(UTF-8 BOM) · 엑셀(.xlsx)</b>로 일괄 내보내기합니다.</p>
             </div>
 
             <div class="card result-card">
@@ -439,7 +449,8 @@
                 <span class="pill pill-blue" id="bulkBadge">대기</span>
               </div>
               <div class="btn-row">
-                <button class="btn btn-primary btn-sm" id="btnBulkExportCsv" type="button" disabled>📥 쇼피 대량등록 CSV 일괄 내보내기</button>
+                <button class="btn btn-outline btn-sm" id="btnBulkExportCsv" type="button" disabled>📥 쇼피 대량등록 CSV 내보내기</button>
+                <button class="btn btn-primary btn-sm" id="btnBulkExportXlsx" type="button" disabled>📥 쇼피 대량등록 엑셀(.xlsx) 다운로드</button>
                 <button class="btn btn-outline btn-sm" id="btnBulkDlAllPng" type="button" disabled>⬇ 1:1 썸네일 전체 PNG 저장</button>
               </div>
               <div id="bulkResults" class="bulk-results">
@@ -513,7 +524,7 @@
           <div class="ops-banner" role="note">
             <span class="ops-banner-ico" aria-hidden="true">📊</span>
             <div>
-              <strong>운영·트렌드 <span class="bulk-ver">v1.2.4</span> — BUSINESS 7개 기능 실사용 프로토타입</strong>
+              <strong>운영·트렌드 <span class="bulk-ver">v1.3.0</span> — BUSINESS 7개 기능 실사용 도구</strong>
               <p>2단계 쇼피 API 연동 예정 (현재 시뮬레이션·예약 큐 관리) — 매입가·캠페인·부스팅·플래시딜·트렌드 데이터는 이 브라우저(localStorage)에만 저장되며 실제 쇼피 판매자센터에는 반영되지 않습니다.</p>
               <div class="ops-feature-chips">
                 <span>① 통합 대시보드</span><span>② 상품 매입가 관리</span><span>③ 스마트 마진 계산</span><span>④ 대량 할인 및 캠페인</span><span>⑤ 자동 부스팅</span><span>⑥ 플래시딜 자동화</span><span>⑦ AI 트렌드 상품 탐색</span>
@@ -649,7 +660,7 @@
         <div class="section-head center">
           <span class="eyebrow">PRICING</span>
           <h2>성장 단계에 맞는 플랜을 선택하세요</h2>
-          <p>월간 / 연간(15% 할인) 결제 주기를 선택하세요. 지금은 v1.2.4 프로토타입이라 모든 기능을 무료로 체험할 수 있으며, 실제 결제 연동은 준비 중입니다.</p>
+          <p>월간 / 연간(15% 할인) 결제 주기를 선택하세요. 현재 v1.3.0은 모든 기능을 무료로 사용할 수 있으며, 실제 결제(PG) 연동은 준비 중입니다. 카드에는 <strong>지금 제공되는 기능</strong>과 <strong>2단계 예정 기능</strong>을 구분해 표시했습니다.</p>
         </div>
         <div class="billing-toggle" role="group" aria-label="결제 주기 선택">
           <button class="billing-btn" type="button" data-billing="monthly" aria-pressed="false">월간 결제</button>
@@ -660,8 +671,10 @@
           <div id="bulkAddonSection"></div>
           <div id="videoAddonSection"></div>
         </div>
+        <div class="feature-matrix" id="featureMatrix" aria-label="기능 제공 범위"></div>
         <div class="pricing-note">
           <p><strong>안내</strong> — 실제 결제(PG) 연동은 아직 구현되지 않았습니다. 도입 문의·사전 신청은 <a href="mailto:uuyt77@naver.com">uuyt77@naver.com</a> 으로 연락 주세요.</p>
+          <p class="pricing-legal-links"><button class="link-btn" data-open-modal="modalRefund" type="button">환불규정</button> · <button class="link-btn" data-open-modal="modalTerms" type="button">이용약관</button> · <button class="link-btn" data-open-modal="modalPrivacy" type="button">개인정보처리방침</button> · <button class="link-btn" data-open-modal="modalHelp" type="button">고객센터 · FAQ</button></p>
           <button class="btn btn-orange" id="btnInquiry" type="button">사전 신청 / 도입 문의</button>
         </div>
       </div>
@@ -675,36 +688,48 @@
           <h2>자주 묻는 질문</h2>
         </div>
         <details open>
-          <summary>환율·수수료 기본값은 최신 공식 요율인가요?</summary>
-          <p>쇼피코리아 셀러교육허브 공식 안내(2026-12-17 확인)와 공개 요율표를 바탕으로 정리한 <strong>참고용 기본값</strong>입니다. 실제 정산 시점의 요율·환율과 다를 수 있으므로, 설정(⚙)에서 직접 수정해 저장해 사용하세요.</p>
+          <summary>환율과 수수료는 어떻게 반영되나요?</summary>
+          <p><strong>환율</strong>은 <code>open.er-api.com</code> 실시간 환율(KRW 기준)을 6시간 캐시로 자동 반영하며, 마진 탭의 <strong>「🔄 환율 새로고침」</strong>으로 즉시 갱신할 수 있습니다. ⚙ 설정에서 8개국 환율을 직접 수정(수동 조정)할 수도 있고, 실시간 API가 실패하면 2026-12-23 기준 내장 기본 환율로 안전하게 동작합니다. <strong>수수료율·고정비·SLS 국제배송비</strong>는 쇼피코리아 공개 안내(2026-12-17·2026-11-08 확인)를 정리한 <strong>참고용 기본값</strong>이므로 실제 정산과 다를 수 있어 ⚙ 설정에서 수정해 저장하는 것을 권장합니다.</p>
+        </details>
+        <details>
+          <summary>엑셀(.xlsx) 파일은 어디서 다운로드하나요?</summary>
+          <p>마진 계산기 탭의 <strong>「⬇ 쇼피 참고용 엑셀(.xlsx) 내보내기」</strong>와 원클릭 대량 소싱 탭의 <strong>「📥 쇼피 대량등록 엑셀(.xlsx) 다운로드」</strong> 버튼으로 받을 수 있습니다. 마진 엑셀은 <b>마진계산·요약·읽기안내</b>, 대량 소싱 엑셀은 <b>대량등록·읽기안내</b> 시트로 구성되며 컬럼 너비와 숫자 서식이 적용됩니다. 버튼을 처음 누를 때 SheetJS 라이브러리를 CDN에서 불러오므로 인터넷 연결이 필요하고, 로드에 실패하면 안내 토스트와 함께 CSV로 자동 대체 저장됩니다.</p>
+        </details>
+        <details>
+          <summary>AI 현지화는 API 키 없이도 사용할 수 있나요?</summary>
+          <p>네. <strong>내장 AI(키리스)</strong>가 별도 API 키 없이 프록시를 거쳐 상품명·핵심 포인트 5줄·상세 설명·해시태그를 생성합니다(브라우저당 하루 30회). 한도를 다 쓰거나 요청이 몰리면 <strong>템플릿 엔진으로 자동 대체</strong>되어 빈 화면이나 멈춤이 없습니다. 내 Gemini API 키를 쓰고 싶으면 <b>⚙ 설정 → 고급 설정</b>에 입력하세요(브라우저 localStorage에만 저장, 있으면 본인 키를 먼저 사용).</p>
         </details>
         <details>
           <summary>쇼피 API 심사 없이도 쓸 수 있나요?</summary>
-          <p>네. 쇼피 공식 API 연동 없이 브라우저에서 계산·카피 생성·썸네일 렌더를 바로 체험하는 1단계 프로토타입입니다. 쇼피 공식 API 연동과 자동 상품 등록은 후속 단계입니다.</p>
+          <p>네. 쇼피 공식 API 연동 없이 브라우저에서 마진 계산·AI 현지화·썸네일 렌더·대량 소싱·운영 시뮬레이션을 바로 사용합니다. 쇼피 오픈플랫폼 API 연동(자동 상품 등록·자동 부스팅·플래시딜 실행·주문 수집)은 2단계 예정입니다.</p>
         </details>
         <details>
-          <summary>AI 현지화는 어떻게 동작하나요?</summary>
-          <p>기본은 API 키 없이 카테고리·키워드 사전 기반 <strong>샘플/템플릿 즉시 생성</strong>입니다. 설정에서 본인 Gemini API 키를 입력하면 브라우저에서 Gemini API를 직접 호출해 더 자연스러운 현지화 카피를 생성합니다. 키는 localStorage에만 저장됩니다.</p>
+          <summary>AI 현지화 한도를 다 쓰거나 오류가 나면 어떻게 되나요?</summary>
+          <p>내장 AI는 브라우저당 <strong>하루 30회</strong> 한도입니다(매일 00:00 KST 초기화). 한도 초과(429)·서버 혼잡(503)·시간 초과 시 짧게 재시도한 뒤 원인을 안내하고 <strong>템플릿 결과로 이어서 표시</strong>합니다. 더 많은 양이 필요하면 ⚙ 설정 → 고급 설정에서 내 Gemini API 키(BYO)를 연결하세요.</p>
         </details>
         <details>
           <summary>10초 영상도 지금 만들 수 있나요?</summary>
-          <p>네. 숏폼·썸네일 탭의 <strong>「🎬 10초 모션 영상 미리보기/저장 (.webm)」</strong> 버튼으로 현재 이미지·메인 카피·가격·배지를 Canvas 애니메이션(부드러운 줌인 + 배지/카피 등장 + 진행 바)으로 그려 브라우저에서 5초/10초 <strong>.webm</strong>으로 재생·저장할 수 있습니다(MediaRecorder 지원 브라우저, API 비용 0원). 서버 비용이 드는 실제 AI 실사 영상 생성과 Shopee Global SKU 상품 비디오 자동 등록은 2단계 부가 서비스(월간 비디오 생성권 ₩95,000~)로 예정입니다.</p>
+          <p>네. 숏폼·썸네일 탭의 <strong>「🎬 10초 모션 영상 미리보기/저장 (.webm)」</strong> 버튼으로 현재 이미지·메인 카피·가격·배지를 Canvas 애니메이션으로 그려 브라우저에서 5초/10초 <strong>.webm</strong>으로 재생·저장할 수 있습니다(MediaRecorder 지원 브라우저, API 비용 0원). 서버 비용이 드는 실제 AI 실사 영상 생성과 Shopee Global SKU 상품 비디오 자동 등록은 2단계 부가 서비스(월간 비디오 생성권 ₩95,000~)로 예정입니다.</p>
         </details>
         <details>
           <summary>원클릭 AI 대량 소싱은 실제로 쇼피에 상품을 등록하나요?</summary>
-          <p>v1.2.4에서는 여러 상품의 <strong>마진·판매가 계산, 현지어 SEO 상품명·상세 카피, 1:1 썸네일(1080×1080 PNG), 쇼피 대량등록용 CSV(UTF-8 BOM)</strong>까지 브라우저에서 즉시 생성합니다. 쇼피 오픈플랫폼 API를 통한 직접 등록, 서버 기반 AI 실사 이미지 생성, 월간 등록권 결제는 2단계 연동 예정입니다.</p>
+          <p>v1.3.0에서는 여러 상품의 <strong>마진·판매가 계산, 현지어 SEO 상품명·상세 카피(내장 AI 또는 템플릿), 1:1 썸네일(1080×1080 PNG), 쇼피 대량등록용 CSV(UTF-8 BOM)·엑셀(.xlsx)</strong>까지 브라우저에서 즉시 생성합니다. 쇼피 오픈플랫폼 API를 통한 직접 등록, 서버 기반 AI 실사 이미지 생성, 월간 등록권 결제는 2단계 연동 예정입니다.</p>
         </details>
         <details>
-          <summary>원클릭 AI 대량 소싱 부가 서비스 요금은 어떻게 되나요?</summary>
-          <p>유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스로 <strong>₩80,000~ / 월 (VAT 별도)</strong>이며, 월간 상품 등록권 100 / 200 / 300 / 500건 중 선택한 수량에 따라 예상 요금이 달라집니다. 현재는 예상 요금 미리보기만 제공하며 실제 결제(PG)는 연동되어 있지 않습니다. 도입 문의: uuyt77@naver.com</p>
-        </details>
-        <details>
-          <summary>AI 상품 비디오 생성 부가 서비스는 어떻게 동작하나요?</summary>
-          <p>유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스로 <strong>₩95,000~ / 월 (VAT 별도)</strong>입니다. 월간 비디오 생성권 10편(₩95,000) / 30편(₩240,000) / 50편(₩370,000) 중 선택하며, 상품 이미지 한 장으로 10초 AI 홍보 영상을 자동 생성하고 Shopee Global SKU 상품 비디오 영역에 자동 등록하는 기능입니다. 현재는 예상 요금 미리보기·사전 신청(이메일 복사)만 제공하며 실제 결제·영상 생성·자동 등록은 2단계 연동 예정입니다. 지금 바로 체험하려면 숏폼·썸네일 탭의 무료 .webm 모션 미리보기를 이용하세요.</p>
+          <summary>부가 서비스(대량 소싱 등록권 · AI 상품 비디오) 요금은 어떻게 되나요?</summary>
+          <p>유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스로 <strong>원클릭 AI 대량 소싱 ₩80,000~ / 월</strong>(월간 등록권 100 / 200 / 300 / 500건), <strong>AI 상품 비디오 생성 ₩95,000~ / 월</strong>(월간 영상 10 / 30 / 50편), VAT 별도입니다. 제공 범위는 카드에 표시된 <b>지금 제공 기능</b>과 <b>2단계 예정 기능</b>을 참고해 주세요. 현재는 예상 요금 미리보기·사전 신청만 가능하며 실제 결제(PG)는 연동되어 있지 않습니다. 도입 문의: uuyt77@naver.com</p>
         </details>
         <details>
           <summary>BUSINESS 플랜과 운영·트렌드 탭은 실제 쇼피와 연동되나요?</summary>
           <p>운영·트렌드 탭에서 <strong>통합 대시보드·상품 매입가 관리(추가/수정/삭제)·대량 할인 캠페인 시뮬레이터(적자/주의/안전 판정 + CSV)·자동 부스팅 스케줄러(4시간 주기 5슬롯)·플래시딜 자동화 설정·AI 트렌드 샘플 탐색</strong>을 브라우저(localStorage)에서 실제로 사용할 수 있습니다. 다만 자동 부스팅·플래시딜·캠페인의 실제 쇼피 판매자센터 자동 실행과 실시간 AI 트렌드 크롤링은 <strong>2단계 쇼피 API 연동 예정(현재 시뮬레이션·예약 큐 관리)</strong>입니다.</p>
+        </details>
+        <details>
+          <summary>작업 내역을 백업하거나 다른 PC로 옮길 수 있나요?</summary>
+          <p>네. <b>⚙ 설정 → 데이터 백업·복원</b>에서 <strong>JSON 백업</strong>(설정·매입가·캠페인·부스팅·플래시딜·입력값·데모 계정·환율 캐시·온보딩 상태)을 내려받고, 다른 PC·브라우저에서 <strong>JSON 복원</strong>으로 불러올 수 있습니다. 보안을 위해 <b>Gemini API 키는 백업에 포함되지 않습니다</b>. <strong>데이터 초기화</strong>는 확인을 거쳐 이 브라우저의 쇼피메이트 데이터만 삭제합니다.</p>
+        </details>
+        <details>
+          <summary>환불과 이용 조건은 어떻게 되나요?</summary>
+          <p>현재는 유료 결제(PG)가 연동되어 있지 않아 결제가 발생하지 않습니다. 유료 전환 이후 적용될 환불 기준은 <button class="link-btn" data-open-modal="modalRefund" type="button">환불규정</button>, 서비스 이용 조건은 <button class="link-btn" data-open-modal="modalTerms" type="button">이용약관</button>, 개인정보 처리 방식은 <button class="link-btn" data-open-modal="modalPrivacy" type="button">개인정보처리방침</button>에서 확인할 수 있습니다.</p>
         </details>
       </div>
     </section>
@@ -719,7 +744,7 @@
           </span>
           <span class="brand-text"><strong>Shopeemate <span class="brand-ai">AI</span></strong><small>쇼피메이트 · 원철프로그램연구소</small></span>
         </a>
-        <p>쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진 계산·AI 현지화·숏폼 크리에이터 프로토타입.</p>
+        <p>쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진 계산·AI 현지화·숏폼 크리에이터·원클릭 대량 소싱 도구.</p>
       </div>
       <div class="footer-links">
         <div>
@@ -735,6 +760,15 @@
           <a href="#pricing">요금제</a>
           <button class="link-btn" id="btnFooterSettings" type="button">환율·수수료 설정</button>
           <button class="link-btn" id="btnFooterPricing" type="button">요금제 모달 보기</button>
+          <button class="link-btn" id="btnFooterBackup" type="button">데이터 백업·복원</button>
+          <button class="link-btn" id="btnFooterGuide" type="button">3단계 빠른 시작 가이드</button>
+        </div>
+        <div>
+          <h4>약관·지원</h4>
+          <button class="link-btn" data-open-modal="modalTerms" type="button">이용약관</button>
+          <button class="link-btn" data-open-modal="modalPrivacy" type="button">개인정보처리방침</button>
+          <button class="link-btn" data-open-modal="modalRefund" type="button">환불규정</button>
+          <button class="link-btn" data-open-modal="modalHelp" type="button">고객센터 · FAQ</button>
         </div>
         <div>
           <h4>문의</h4>
@@ -744,12 +778,12 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 원철프로그램연구소 · Shopeemate AI v1.2.4</span>
-      <span>※ 쇼피메이트 AI는 Shopee 공식 서비스가 아닌 독립 프로토타입이며, 요율·환율은 참고용 기본값입니다.</span>
+      <span>© 2026 원철프로그램연구소 · Shopeemate AI v1.3.0</span>
+      <span>※ 쇼피메이트 AI는 Shopee 공식 서비스가 아닌 독립 서비스이며, 요율·환율은 참고용 기본값입니다.</span>
     </div>
   </footer>
 
-  <!-- ───────────── 로그인 / 회원가입 화면 (v1.2.4) ───────────── -->
+  <!-- ───────────── 로그인 / 회원가입 화면 (v1.3.0) ───────────── -->
   <section class="auth-view" id="loginView" role="dialog" aria-modal="true" aria-label="로그인 / 회원가입" tabindex="-1" hidden>
     <div class="auth-wrap">
       <div class="auth-brand">
@@ -847,7 +881,16 @@
           </div>
         </div>
 
-        <p class="auth-demo-note">※ 현재 프로토타입 데모 로그인(브라우저 저장) · 실제 인증은 추후 연동</p>
+        <p class="auth-demo-note">※ 현재 데모 로그인(브라우저 저장) · 실제 Google/카카오 OAuth는 2단계 예정</p>
+        <p class="auth-legal-links">
+          <button class="auth-link" data-open-modal="modalTerms" type="button">이용약관</button>
+          <span aria-hidden="true">·</span>
+          <button class="auth-link" data-open-modal="modalPrivacy" type="button">개인정보처리방침</button>
+          <span aria-hidden="true">·</span>
+          <button class="auth-link" data-open-modal="modalRefund" type="button">환불규정</button>
+          <span aria-hidden="true">·</span>
+          <button class="auth-link" data-open-modal="modalHelp" type="button">고객센터</button>
+        </p>
       </div>
 
       <a class="auth-home" id="btnAuthHome" href="#top">← 홈으로 돌아가기</a>
@@ -861,7 +904,7 @@
       <div class="modal-head">
         <div>
           <h3 id="modalPricingTitle">요금제 안내</h3>
-          <p>v1.2.4 프로토타입 · 실제 결제는 아직 연동되어 있지 않습니다. 월간 / 연간(15% 할인) 토글로 요금을 비교해 보세요.</p>
+          <p>v1.3.0 · 실제 결제는 아직 연동되어 있지 않습니다. 월간 / 연간(15% 할인) 토글로 요금을 비교해 보세요.</p>
         </div>
         <button class="icon-btn" type="button" data-close="modalPricing" aria-label="닫기">✕</button>
       </div>
@@ -877,6 +920,7 @@
         </div>
         <div class="pricing-note">
           <p><strong>안내</strong> — 표시된 가격은 출시 예정 요금제이며 현재 결제(PG) 연동은 미구현입니다. 도입 문의·사전 신청: <a href="mailto:uuyt77@naver.com">uuyt77@naver.com</a></p>
+          <p class="pricing-legal-links"><button class="link-btn" data-open-modal="modalRefund" type="button">환불규정</button> · <button class="link-btn" data-open-modal="modalTerms" type="button">이용약관</button> · <button class="link-btn" data-open-modal="modalPrivacy" type="button">개인정보처리방침</button> · <button class="link-btn" data-open-modal="modalHelp" type="button">고객센터 · FAQ</button></p>
           <button class="btn btn-orange" id="btnInquiryModal" type="button">사전 신청 / 도입 문의</button>
         </div>
       </div>
@@ -889,7 +933,7 @@
     <div class="modal-dialog">
       <div class="modal-head">
         <div>
-          <h3 id="modalSettingsTitle">⚙ 설정 · 환율/수수료 편집 · Gemini API 키</h3>
+          <h3 id="modalSettingsTitle">⚙ 설정 · 환율/수수료 · AI · 데이터 백업</h3>
           <p>값은 이 브라우저의 localStorage에만 저장됩니다.</p>
         </div>
         <button class="icon-btn" type="button" data-close="modalSettings" aria-label="닫기">✕</button>
@@ -897,6 +941,10 @@
       <div class="modal-body">
         <section class="settings-section">
           <h4>① 환율 · 수수료율 · 고정비 · 국제배송비 (8개국)</h4>
+          <div class="fx-settings-row">
+            <span class="fx-status"><span class="fx-dot" id="fxDot2" aria-hidden="true"></span><span id="fxStatusText2">환율 확인 중…</span></span>
+            <button class="btn btn-outline btn-sm" id="btnFxRefresh2" type="button">🔄 실시간 환율 새로고침</button>
+          </div>
           <div class="table-wrap">
             <table class="settings-table" id="settingsTable">
               <thead>
@@ -917,7 +965,7 @@
             <label class="field field-inline"><span>Payoneer 인출수수료 (%)</span>
               <input id="setWithdraw" type="number" step="0.1" min="0" value="1.2">
             </label>
-            <p class="hint">수수료율·고정비·환율은 모두 직접 수정할 수 있습니다. 국제배송비를 0으로 두면 무게별 SLS 참고 요율(구간 선형 보간)로 자동 계산합니다.</p>
+            <p class="hint">환율은 실시간 API로 자동 반영되며, 표에서 직접 고치면 그 국가는 <b>수동 조정</b>으로 표시되어 자동 갱신에서 건너뜁니다. 「🔄 실시간 환율 새로고침」을 누르면 8개국 모두 최신 환율로 다시 채워집니다. 수수료율·고정비도 직접 수정할 수 있고, 국제배송비를 0으로 두면 무게별 SLS 참고 요율(구간 선형 보간)로 자동 계산합니다.</p>
           </div>
           <details class="sources">
             <summary>기본값 출처 · 기준일 보기</summary>
@@ -926,9 +974,10 @@
         </section>
 
         <section class="settings-section">
-          <h4>② 내 Gemini API 키 (선택 · BYO 모드)</h4>
-          <p class="hint">입력한 키는 이 브라우저의 localStorage에만 저장되고 쇼피메이트 AI 서버로 전송되지 않습니다. AI 현지화 생성 시 브라우저가 Google Gemini API를 직접 호출합니다. 키를 비워두면 템플릿 즉시 생성 모드로 동작합니다.</p>
-          <div class="field-grid">
+          <details class="settings-advanced" id="advancedKeySection">
+            <summary>② 고급 설정 — 내 Gemini API 키 (선택 · BYO) <span class="soon-badge">기본은 내장 AI 키리스</span></summary>
+            <p class="hint">키를 비워두면 별도 키 없이 <b>내장 AI(하루 30회)</b>가 생성하고, 실패·한도 초과 시 템플릿으로 대체됩니다. 입력한 키는 이 브라우저의 localStorage에만 저장되고 쇼피메이트 AI로 전송되지 않으며, AI 현지화 생성 시 브라우저가 Google Gemini API를 직접 호출합니다.</p>
+            <div class="field-grid">
             <label class="field span-2"><span>Gemini API 키</span>
               <input id="setGeminiKey" type="password" autocomplete="off" placeholder="AIza… (비워두면 템플릿 즉시 생성 모드)">
             </label>
@@ -947,28 +996,41 @@
             <button class="btn btn-outline btn-sm" id="btnClearKey" type="button">키 삭제</button>
             <span class="hint" id="keyState">저장된 키 없음</span>
           </div>
+          </details>
+        </section>
+
+        <section class="settings-section" id="backupSection">
+          <h4>③ 데이터 백업 · 복원 · 초기화</h4>
+          <p class="hint">설정·매입가·캠페인·부스팅·플래시딜·입력값·데모 계정·환율 캐시·온보딩 상태를 JSON 파일 하나로 백업합니다. 다른 PC·브라우저에서 복원해 작업 내역을 그대로 이어갈 수 있습니다. 보안을 위해 <b>Gemini API 키는 백업에 포함되지 않습니다</b>.</p>
+          <div class="settings-actions">
+            <button class="btn btn-primary btn-sm" id="btnBackupJson" type="button">💾 데이터 백업(JSON)</button>
+            <label class="btn btn-outline btn-sm" for="restoreFile" role="button" tabindex="0">⬆ 데이터 복원(JSON)</label>
+            <input id="restoreFile" type="file" accept=".json,application/json" hidden>
+            <button class="btn btn-outline btn-sm btn-danger-soft" id="btnResetData" type="button">🗑 데이터 초기화</button>
+          </div>
+          <p class="hint" id="backupState">마지막 백업: 없음</p>
         </section>
       </div>
       <div class="modal-foot">
-        <button class="btn btn-outline" id="btnResetDefault" type="button">기본값으로 복원</button>
+        <button class="btn btn-outline" id="btnResetDefault" type="button">설정 기본값 불러오기</button>
         <button class="btn btn-primary" id="btnSaveSettings" type="button">설정 저장</button>
       </div>
     </div>
   </div>
 
-  <!-- ───────────── 소셜 로그인 데모 안내 모달 (v1.2.4) ───────────── -->
+  <!-- ───────────── 소셜 로그인 데모 안내 모달 (v1.3.0) ───────────── -->
   <div class="modal" id="modalAuthDemo" role="dialog" aria-modal="true" aria-labelledby="modalAuthDemoTitle" hidden>
     <div class="modal-backdrop" data-close="modalAuthDemo"></div>
     <div class="modal-dialog modal-sm">
       <div class="modal-head">
         <div>
-          <h3 id="modalAuthDemoTitle">🔐 <span id="authDemoVia">Google</span> 로그인 — 프로토타입 데모</h3>
+          <h3 id="modalAuthDemoTitle">🔐 <span id="authDemoVia">Google</span> 로그인 — 데모</h3>
           <p>실제 OAuth 인증은 아직 연동되어 있지 않습니다.</p>
         </div>
         <button class="icon-btn" type="button" data-close="modalAuthDemo" aria-label="닫기">✕</button>
       </div>
       <div class="modal-body">
-        <p class="auth-demo-msg" id="authDemoMsg">프로토타입 데모 화면입니다 — 실제 소셜 로그인은 서버 연동 후 활성화됩니다. 지금 데모 체험으로 바로 시작할까요?</p>
+        <p class="auth-demo-msg" id="authDemoMsg">데모 화면입니다 — 실제 Google/카카오 소셜 로그인(OAuth)은 2단계 예정입니다. 지금 데모 체험으로 바로 시작할까요?</p>
       </div>
       <div class="modal-foot">
         <button class="btn btn-outline" type="button" data-close="modalAuthDemo">취소</button>
@@ -977,17 +1039,299 @@
     </div>
   </div>
 
+  <!-- ───────────── 첫 방문 3단계 빠른 시작 가이드 (v1.3.0) ───────────── -->
+  <div class="modal" id="modalOnboarding" role="dialog" aria-modal="true" aria-labelledby="modalOnboardingTitle" hidden>
+    <div class="modal-backdrop" data-close="modalOnboarding"></div>
+    <div class="modal-dialog modal-md">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalOnboardingTitle">🚀 쇼피메이트 AI, 3단계면 바로 씁니다</h3>
+          <p>처음 오셨나요? 아래 순서대로 따라 하면 1분이면 충분합니다.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close="modalOnboarding" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <ol class="onboard-steps">
+          <li class="onboard-step">
+            <span class="onboard-num">1</span>
+            <div class="onboard-body">
+              <strong>마진·환율 확인</strong>
+              <p>실시간 환율(open.er-api.com)로 8개국 <b>권장 정가·예상 순수익·실마진율</b>을 확인하고 쇼피 참고용 <b>엑셀(.xlsx)</b>로 내보내세요.</p>
+              <button class="btn btn-outline btn-sm" type="button" data-onboard-go="margin">🧮 마진 계산기 열기</button>
+            </div>
+          </li>
+          <li class="onboard-step">
+            <span class="onboard-num">2</span>
+            <div class="onboard-body">
+              <strong>AI 현지화 카피 생성</strong>
+              <p>한국어 상품명과 특징만 넣고 <b>「✨ 현지화 카피 생성」</b>을 누르면 끝. 별도 API 키 없이 <b>내장 AI(하루 30회)</b>가 6개 언어 상품명·상세·해시태그를 만듭니다.</p>
+              <button class="btn btn-outline btn-sm" type="button" data-onboard-go="localize">✨ AI 현지화 열기</button>
+            </div>
+          </li>
+          <li class="onboard-step">
+            <span class="onboard-num">3</span>
+            <div class="onboard-body">
+              <strong>대량 소싱 · 엑셀(.xlsx) 다운로드</strong>
+              <p><b>「⚡ 예시 5상품 불러오기」 → 「원클릭 AI 대량 소싱 실행」</b> 후 현지화 카피·1:1 썸네일과 함께 <b>대량등록용 엑셀(.xlsx)</b>을 받으세요.</p>
+              <button class="btn btn-outline btn-sm" type="button" data-onboard-go="bulk">⚡ 원클릭 대량 소싱 열기</button>
+            </div>
+          </li>
+        </ol>
+        <p class="onboard-note">💡 작업 내역은 이 브라우저(localStorage)에만 저장됩니다. ⚙ 설정 → <b>데이터 백업(JSON)</b>으로 다른 PC로 옮길 수 있어요.</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="btnOnboardNever" type="button">다시 보지 않기</button>
+        <button class="btn btn-primary" id="btnOnboardStart" type="button">좋아요, 시작할게요</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── 법적 고지 · 고객센터 모달 4종 (v1.3.0) ───────────── -->
+  <div class="modal" id="modalTerms" role="dialog" aria-modal="true" aria-labelledby="modalTermsTitle" hidden>
+    <div class="modal-backdrop" data-close="modalTerms"></div>
+    <div class="modal-dialog modal-md">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTermsTitle">이용약관</h3>
+          <p>시행일 2026-12-25 · 운영사: 원철프로그램연구소</p>
+        </div>
+        <button class="icon-btn" type="button" data-close="modalTerms" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body legal-doc">
+        <h4>제1조 (목적)</h4>
+        <p>본 약관은 원철프로그램연구소(이하 "운영사")가 제공하는 <strong>쇼피메이트 AI</strong>(이하 "서비스")의 이용 조건과 절차, 운영사와 이용자의 권리·의무를 정합니다. 서비스를 이용하면 본 약관에 동의한 것으로 봅니다.</p>
+        <h4>제2조 (서비스의 내용)</h4>
+        <p>서비스는 쇼피(Shopee) 크로스보더 셀러를 위한 웹 기반 도구로 다음 기능을 제공합니다.</p>
+        <ul>
+          <li>8개국 마진·판매가 계산, 실시간 환율 반영, CSV·엑셀(.xlsx) 내보내기</li>
+          <li>AI 현지화 카피 생성(내장 AI · 내 Gemini API 키(BYO) · 템플릿 엔진)</li>
+          <li>1:1 · 9:16 썸네일 PNG, 5~10초 모션 미리보기(.webm)</li>
+          <li>원클릭 AI 대량 소싱(마진·현지화·썸네일·대량등록용 CSV/.xlsx)</li>
+          <li>운영·트렌드 도구(통합 대시보드·매입가 관리·캠페인·부스팅·플래시딜·트렌드 샘플)</li>
+          <li>데이터 JSON 백업·복원</li>
+        </ul>
+        <h4>제3조 (제공 범위와 2단계 예정 기능)</h4>
+        <p>① 서비스는 Shopee 공식 서비스가 아닌 독립 도구입니다. ② <strong>쇼피 오픈플랫폼 API 연동(자동 상품 등록·자동 부스팅·플래시딜 자동 실행·주문 수집), 서버 AI 실사 이미지·영상 생성, 유료 결제(PG)·구독 관리, 실제 Google/카카오 OAuth·클라우드 동기화</strong>는 아직 제공되지 않으며 <strong>2단계 예정</strong>입니다. ③ 화면에 "2단계 예정"·"준비 중"으로 표시된 기능은 현재 제공되지 않습니다.</p>
+        <h4>제4조 (요금과 결제)</h4>
+        <p>현재 유료 결제는 연동되어 있지 않아 모든 기능을 무료로 이용할 수 있습니다. 요금제 카드의 금액은 출시 예정 기준이며, 유료 결제 도입 시 요금·결제·환불 조건을 사전에 공지합니다.</p>
+        <h4>제5조 (이용자의 의무)</h4>
+        <ul>
+          <li>타인의 권리를 침해하거나 법령·쇼피 정책에 위반되는 상품 정보를 생성·게시하는 데 서비스를 사용해서는 안 됩니다.</li>
+          <li>서비스의 API·프록시를 자동화 스크립트 등으로 과도하게 호출하거나 한도를 우회하려 해서는 안 됩니다.</li>
+          <li>AI가 생성한 상품명·상세·가격·카피는 게시 전에 이용자가 사실관계를 확인하고 최종 검수할 책임이 있습니다.</li>
+        </ul>
+        <h4>제6조 (지식재산권)</h4>
+        <p>서비스의 명칭·로고·화면·소프트웨어에 대한 권리는 운영사에 있습니다. Shopee 및 기타 상표는 각 소유자의 자산입니다.</p>
+        <h4>제7조 (면책)</h4>
+        <ul>
+          <li>환율·수수료율·국제배송비·트렌드 정보는 참고용이며 실제 쇼피 정산·판매 결과를 보장하지 않습니다.</li>
+          <li>외부 API(환율 API, AI 프록시·Google Gemini, SheetJS CDN)의 중단·지연·한도 초과로 일부 기능이 일시 제한될 수 있으며, 서비스는 템플릿·기본값으로 대체 동작합니다.</li>
+          <li>운영사는 고의 또는 중대한 과실이 없는 한 이용자의 판매·정산 손실에 대해 책임지지 않습니다.</li>
+        </ul>
+        <h4>제8조 (약관의 변경)</h4>
+        <p>약관을 변경할 때에는 시행일과 변경 내용을 서비스 화면에 공지합니다. 문의: <strong>uuyt77@naver.com</strong></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" type="button" data-close="modalTerms">닫기</button>
+        <button class="btn btn-primary" type="button" data-open-modal="modalHelp">고객센터 · FAQ 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalPrivacy" role="dialog" aria-modal="true" aria-labelledby="modalPrivacyTitle" hidden>
+    <div class="modal-backdrop" data-close="modalPrivacy"></div>
+    <div class="modal-dialog modal-md">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalPrivacyTitle">개인정보처리방침</h3>
+          <p>시행일 2026-12-25 · 운영사: 원철프로그램연구소</p>
+        </div>
+        <button class="icon-btn" type="button" data-close="modalPrivacy" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body legal-doc">
+        <h4>1. 수집하는 정보</h4>
+        <p>쇼피메이트 AI는 회원가입 없이 이용할 수 있으며, 회원 데이터베이스 서버를 운영하지 않습니다. 이용자가 입력한 상품 정보·설정·매입가·캠페인·부스팅·플래시딜·입력값과 데모 계정(이름·이메일·데모 비밀번호 해시)은 <strong>이용자의 브라우저 localStorage에만 저장</strong>되고 운영사 서버로 전송되지 않습니다. 문의 이메일로 제공한 정보는 답변 목적으로만 사용합니다.</p>
+        <h4>2. 브라우저 저장 구조 (localStorage)</h4>
+        <div class="table-wrap">
+          <table class="data-table legal-table">
+            <thead><tr><th>키</th><th>내용</th></tr></thead>
+            <tbody>
+              <tr><td><code>shopeemate.settings.v1</code></td><td>환율(수동 조정 포함)·수수료율·고정비·국제배송비·인출수수료 설정</td></tr>
+              <tr><td><code>shopeemate.inputs.v1</code></td><td>마진 계산기 입력값(상품명·원가·무게 등)</td></tr>
+              <tr><td><code>shopeemate.ops.v1</code></td><td>매입가·캠페인·부스팅 슬롯·플래시딜 설정</td></tr>
+              <tr><td><code>shopeemate.auth.v1</code></td><td>데모 계정(이름·이메일·데모 해시)과 로그인 상태</td></tr>
+              <tr><td><code>shopeemate.fx.v1</code></td><td>실시간 환율 캐시(6시간 TTL)</td></tr>
+              <tr><td><code>shopeemate.clientId.v1</code></td><td>내장 AI 하루 사용 횟수 집계용 익명 브라우저 식별자</td></tr>
+              <tr><td><code>shopeemate.onboarding.v1</code> / <code>shopeemate.billing.v1</code> / <code>shopeemate.lastBackup.v1</code></td><td>온보딩 표시 여부·결제 주기 토글·마지막 백업 시각</td></tr>
+              <tr><td><code>shopeemate.gemini.v1</code> (선택)</td><td>이용자가 직접 입력한 Gemini API 키와 모델명 — 입력한 경우에만 저장</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>3. AI 요청 시 전송 범위</h4>
+        <ul>
+          <li><strong>내장 AI(키리스)</strong>: 상품명·카테고리·특징·선택 국가·생성 지시문이 Cloudflare Workers 중계 서버를 거쳐 Google Gemini API로 전송됩니다. 중계 서버에는 하루 사용 횟수 집계를 위한 익명 브라우저 식별자(X-Client-Id)와 호출 횟수만 저장되며, 상품 내용은 저장하지 않습니다.</li>
+          <li><strong>내 Gemini API 키(BYO)</strong>: 키는 이 브라우저 localStorage에만 저장되고, AI 생성 시 브라우저가 Google Gemini API를 직접 호출합니다.</li>
+          <li>AI 생성 내용의 처리에는 Google의 관련 정책이 함께 적용됩니다.</li>
+        </ul>
+        <h4>4. 외부 서비스</h4>
+        <ul>
+          <li>환율 조회: open.er-api.com (요청 시 IP 등 일반 접속 정보가 해당 서비스에 전달됨)</li>
+          <li>AI: Cloudflare Workers(중계) · Google Gemini API</li>
+          <li>엑셀(.xlsx) 생성: SheetJS CDN (라이브러리 파일만 내려받음)</li>
+        </ul>
+        <p>JSON 백업 파일에는 보안을 위해 <strong>Gemini API 키가 포함되지 않습니다</strong>.</p>
+        <h4>5. 보관 기간과 파기</h4>
+        <p>브라우저 저장 정보는 이용자가 <b>⚙ 설정 → 데이터 초기화</b> 또는 브라우저의 사이트 데이터 삭제로 언제든 지울 수 있습니다. 내장 AI 사용 횟수 집계는 일 단위로 초기화됩니다.</p>
+        <h4>6. 이용자의 권리와 문의</h4>
+        <p>이용자는 자신의 데이터를 <b>JSON 백업</b>으로 내려받거나 삭제할 수 있습니다. 개인정보 관련 문의: <strong>uuyt77@naver.com</strong></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" type="button" data-close="modalPrivacy">닫기</button>
+        <button class="btn btn-primary" type="button" data-open-modal="modalHelp">고객센터 · FAQ 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalRefund" role="dialog" aria-modal="true" aria-labelledby="modalRefundTitle" hidden>
+    <div class="modal-backdrop" data-close="modalRefund"></div>
+    <div class="modal-dialog modal-md">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalRefundTitle">환불규정</h3>
+          <p>시행일 2026-12-25 · 운영사: 원철프로그램연구소</p>
+        </div>
+        <button class="icon-btn" type="button" data-close="modalRefund" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body legal-doc">
+        <div class="legal-callout">
+          <strong>지금은 결제가 없습니다</strong>
+          <p>현재 v1.3.0은 <b>유료 결제(PG)가 연동되어 있지 않아 결제가 발생하지 않으며</b>, 모든 기능을 무료로 이용합니다. 아래 기준은 유료 결제가 시작된 이후 결제 건에 적용됩니다.</p>
+        </div>
+        <h4>1. 디지털 서비스·이용권의 특성</h4>
+        <p>쇼피메이트 AI의 유료 상품(월간 구독, 원클릭 대량 소싱 등록권, AI 상품 비디오 생성권 등)은 결제 즉시 제공되는 디지털 콘텐츠·이용권입니다. 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항 및 콘텐츠이용자보호지침에 따라, 제공이 시작된 경우 청약철회가 제한될 수 있습니다. 다만 아래 기준에 해당하면 환불합니다.</p>
+        <h4>2. 환불 기준 (유료 결제 도입 후)</h4>
+        <ul>
+          <li><strong>서비스를 전혀 사용하지 않은 경우</strong>: 결제일로부터 7일 이내 전액 환불</li>
+          <li><strong>일부 사용한 경우</strong>: 사용 일수·사용 횟수·제공된 등록권/비디오 생성권의 잔여분을 기준으로 이용 요금을 공제한 후 잔액 환불</li>
+          <li><strong>운영사 귀책</strong>(서비스가 제공되지 않거나 중대한 하자가 있는 경우): 전액 또는 미사용분 전액 환불</li>
+          <li><strong>단순 변심(이용 중)</strong>: 잔여 이용기간·잔여 수량 기준 환불, 이미 사용한 건은 환불 제외</li>
+          <li><strong>AI 생성 결과물 불만족</strong>: 같은 상품·국가로 재생성 기회를 제공하며, 재생성은 사용 횟수에 포함됩니다. 이 사유만으로 전액 환불되지 않습니다.</li>
+        </ul>
+        <h4>3. 환불 요청 방법</h4>
+        <p>문의 이메일(<strong>uuyt77@naver.com</strong>)로 결제일·결제 수단·주문 번호를 보내 주세요. 영업일 기준 3일 내 확인 후, 환불 사유가 인정되면 7일 이내 결제 수단으로 환불합니다. 카드사·결제대행사(PG)의 처리 기간은 별도로 소요될 수 있습니다.</p>
+        <h4>4. 부가 서비스(등록권·비디오 생성권)</h4>
+        <p>월간 등록권·비디오 생성권은 결제 주기 중 미사용분에 대해 위 기준을 적용합니다. 실제 결제가 시작되면 요금·제공 범위·환불 기준을 요금제 화면과 이 규정에 다시 공지합니다.</p>
+        <h4>5. 데모·체험 범위</h4>
+        <p>현재 모든 기능은 무료 체험 범위이며 결제가 없으므로 환불 대상 금액이 없습니다. 유료 전환 전에 충분히 기능을 확인해 주세요.</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" type="button" data-close="modalRefund">닫기</button>
+        <button class="btn btn-primary" type="button" data-open-modal="modalHelp">고객센터 · FAQ 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalHelp" role="dialog" aria-modal="true" aria-labelledby="modalHelpTitle" hidden>
+    <div class="modal-backdrop" data-close="modalHelp"></div>
+    <div class="modal-dialog modal-md">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalHelpTitle">고객센터 · 자주 묻는 질문</h3>
+          <p>운영사: 원철프로그램연구소 · 문의: uuyt77@naver.com (영업일 기준 1~2일 내 답변)</p>
+        </div>
+        <button class="icon-btn" type="button" data-close="modalHelp" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-contact">
+          <div>
+            <strong>문의 이메일</strong>
+            <span>uuyt77@naver.com</span>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btnHelpCopyEmail" type="button">📋 이메일 복사</button>
+        </div>
+        <div class="help-faq">
+          <details open>
+            <summary>엑셀(.xlsx) 업로드·다운로드는 어떻게 하나요?</summary>
+            <p>마진 계산기 탭의 <b>「⬇ 쇼피 참고용 엑셀(.xlsx) 내보내기」</b>, 대량 소싱 탭의 <b>「📥 쇼피 대량등록 엑셀(.xlsx) 다운로드」</b>로 받을 수 있습니다. 반대로 <b>CSV 업로드</b> 버튼에는 CSV(UTF-8)뿐 아니라 <b>.xlsx 파일도 올릴 수</b> 있으며, 첫 행이 헤더(상품명·원가·무게…)인 시트의 첫 번째 시트를 읽습니다. 엑셀 라이브러리(SheetJS CDN)를 불러오지 못하면 안내 토스트와 함께 CSV로 대체합니다.</p>
+          </details>
+          <details>
+            <summary>환율 기준은 무엇인가요?</summary>
+            <p><b>open.er-api.com</b> 실시간 환율(KRW 기준)을 6시간 캐시로 반영하며, 마진 탭의 <b>「🔄 환율 새로고침」</b>으로 즉시 갱신할 수 있습니다. ⚙ 설정에서 직접 수정(수동 조정)하면 그 국가는 자동 갱신에서 건너뜁니다. API 실패 시 마지막 저장 환율 → 없으면 2026-12-23 기준 기본 환율로 동작합니다.</p>
+          </details>
+          <details>
+            <summary>AI API 키 없이도 사용할 수 있나요?</summary>
+            <p>네. <b>내장 AI(키리스)</b>가 하루 30회(브라우저 기준) 카피를 생성하고, 한도 초과·오류 시 <b>템플릿 엔진</b>으로 자동 대체합니다. 내 Gemini API 키는 ⚙ 설정 → <b>고급 설정</b>에서 선택적으로 입력할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>데이터 백업·이동은 어떻게 하나요?</summary>
+            <p>⚙ 설정 → <b>데이터 백업 · 복원</b>에서 <b>JSON 백업</b>을 내려받고, 다른 PC·브라우저에서 <b>JSON 복원</b>으로 불러옵니다. 설정·매입가·캠페인·부스팅·플래시딜·입력값·데모 계정·환율 캐시 등이 포함되며, <b>Gemini API 키는 보안상 포함되지 않습니다</b>.</p>
+          </details>
+          <details>
+            <summary>쇼피 API 연동은 언제 되나요?</summary>
+            <p>쇼피 오픈플랫폼 API 연동(자동 상품 등록·자동 부스팅·플래시딜 자동 실행·주문 수집)은 <b>2단계 예정</b>이며, 현재는 확정된 일정을 안내하지 않습니다. 지금은 대량등록용 CSV·엑셀(.xlsx)을 쇼피 판매자센터 대량등록 템플릿에 매핑해 업로드하는 방식으로 사용하세요.</p>
+          </details>
+          <details>
+            <summary>요금·결제·환불은 어떻게 되나요?</summary>
+            <p>현재 <b>유료 결제(PG)가 연동되어 있지 않아 모든 기능이 무료</b>입니다. 요금제 카드의 금액은 출시 예정 기준이며, 결제가 시작되면 환불 기준은 <button class="link-btn" data-open-modal="modalRefund" type="button">환불규정</button>을 따릅니다.</p>
+          </details>
+          <details>
+            <summary>로그인한 계정이 다른 기기와 동기화되나요?</summary>
+            <p>현재 로그인은 <b>브라우저 데모 계정</b>(localStorage)이라 다른 기기와 자동 동기화되지 않습니다. 실제 Google/카카오 OAuth와 클라우드 동기화는 2단계 예정입니다. 기기를 옮길 때는 <b>JSON 백업·복원</b>을 사용하세요.</p>
+          </details>
+          <details>
+            <summary>AI가 만든 카피를 그대로 올려도 되나요?</summary>
+            <p>AI·템플릿 결과물은 초안입니다. 상품과 맞지 않는 표현, 인증·의학적 효능·배송 약속 등이 없는지 <b>게시 전에 꼭 검수</b>해 주세요. 실제 상품 정보와 다른 내용은 쇼피 정책 위반이 될 수 있습니다.</p>
+          </details>
+        </div>
+        <div class="help-links">
+          <button class="link-btn" data-open-modal="modalTerms" type="button">이용약관</button>
+          <button class="link-btn" data-open-modal="modalPrivacy" type="button">개인정보처리방침</button>
+          <button class="link-btn" data-open-modal="modalRefund" type="button">환불규정</button>
+          <button class="link-btn" id="btnHelpGuide" type="button">3단계 빠른 시작 가이드 보기</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" type="button" data-close="modalHelp">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── 공용 확인 모달 (백업 복원·초기화) ───────────── -->
+  <div class="modal" id="modalConfirm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+    <div class="modal-backdrop" data-close="modalConfirm"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-head">
+        <div>
+          <h3 id="confirmTitle">확인</h3>
+          <p id="confirmSub" hidden></p>
+        </div>
+        <button class="icon-btn" type="button" data-close="modalConfirm" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="auth-demo-msg" id="confirmBody"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" id="confirmCancel" type="button" data-close="modalConfirm">취소</button>
+        <button class="btn btn-primary" id="confirmOk" type="button">확인</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=1.2.4"></script>
-  <script src="js/l10n.js?v=1.2.4"></script>
-  <script src="js/calculator.js?v=1.2.4"></script>
-  <script src="js/localize.js?v=1.2.4"></script>
-  <script src="js/creative.js?v=1.2.4"></script>
-  <script src="js/bulk.js?v=1.2.4"></script>
-  <script src="js/ops.js?v=1.2.4"></script>
-  <script src="js/splash.js?v=1.2.4"></script>
-  <script src="js/auth.js?v=1.2.4"></script>
-  <script src="js/app.js?v=1.2.4"></script>
+  <script src="js/data.js?v=1.3.0"></script>
+  <script src="js/l10n.js?v=1.3.0"></script>
+  <script src="js/fx.js?v=1.3.0"></script>
+  <script src="js/calculator.js?v=1.3.0"></script>
+  <script src="js/localize.js?v=1.3.0"></script>
+  <script src="js/ai.js?v=1.3.0"></script>
+  <script src="js/xlsx.js?v=1.3.0"></script>
+  <script src="js/creative.js?v=1.3.0"></script>
+  <script src="js/bulk.js?v=1.3.0"></script>
+  <script src="js/ops.js?v=1.3.0"></script>
+  <script src="js/splash.js?v=1.3.0"></script>
+  <script src="js/auth.js?v=1.3.0"></script>
+  <script src="js/extras.js?v=1.3.0"></script>
+  <script src="js/app.js?v=1.3.0"></script>
 </body>
 </html>

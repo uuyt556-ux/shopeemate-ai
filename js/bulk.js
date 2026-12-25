@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.2.4 — 원클릭 AI 대량 소싱 파이프라인 + 반자동 소싱 AI 이미지 3종 변형 + 부가 서비스 카드
+/* 쇼피메이트 AI v1.3.0 — 원클릭 AI 대량 소싱 파이프라인 + 반자동 소싱 AI 이미지 3종 변형 + 부가 서비스 카드
  * - 입력: 줄바꿈 텍스트 / CSV 업로드 / 기존 마진 탭 상품 가져오기
  * - 실행: 1/4 상품 분석 → 2/4 8개국(선택 국가) 마진·판매가 → 3/4 현지화 카피 → 4/4 1:1 썸네일 Canvas
  * - 출력: 상품별 카드(마진 표·현지화 카피·썸네일 PNG) + 쇼피 대량등록용 CSV (UTF-8 BOM)
@@ -207,9 +207,12 @@
   }
 
   function locCopyHtml(res, i) {
-    const srcPill = res.bestLoc && res.bestLoc.source === 'gemini'
-      ? '<span class="pill pill-blue">Gemini 생성' + (res.bestLoc.model ? ' · ' + esc(res.bestLoc.model) : '') + '</span>'
-      : '<span class="pill pill-gray">템플릿 즉시 생성</span>';
+    const bl = res.bestLoc;
+    const srcPill = bl && bl.source === 'gemini'
+      ? '<span class="pill pill-blue">내 Gemini 키 생성' + (bl.model ? ' · ' + esc(bl.model) : '') + '</span>'
+      : (bl && bl.source === 'proxy'
+        ? '<span class="pill pill-blue">내장 AI 생성' + (bl.model ? ' · ' + esc(bl.model) : '') + '</span>'
+        : '<span class="pill pill-gray">템플릿 즉시 생성</span>');
     return '<h4>현지화 카피 <span class="bulk-faint">(' + res.codes.length + '개국 · SEO 상품명·핵심 포인트·상세)</span> ' + srcPill + '</h4>' +
       '<div class="bulk-loc-list">' +
       res.codes.map(code => {
@@ -280,6 +283,7 @@
     runBtn.disabled = true;
     runBtn.textContent = '⚡ 원클릭 대량 소싱 실행 중…';
     $('btnBulkExportCsv').disabled = true;
+    if ($('btnBulkExportXlsx')) $('btnBulkExportXlsx').disabled = true;
     $('btnBulkDlAllPng').disabled = true;
     $('bulkProgress').hidden = false;
     $('bulkBadge').className = 'pill pill-blue';
@@ -327,29 +331,39 @@
       }
       markDone(2);
 
-      /* 3/4 현지화 제목·상세 카피 작성 */
-      setStage(3, 55, '3/4 현지화 제목·상세 카피 작성 — ' + (gemini.key ? '내 Gemini API 키(BYO)로 ' + codes.length + '개국 카피 생성 중…' : '템플릿 엔진으로 ' + codes.length + '개국 카피 즉시 생성 중…'));
+      /* 3/4 현지화 제목·상세 카피 작성 — BYO 키 우선 → 내장 AI(키리스) → 템플릿 자동 대체 */
+      const aiModeMsg = gemini.key ? '내 Gemini API 키(BYO) 우선' : '내장 AI(키리스 · 하루 30회)';
+      setStage(3, 55, '3/4 현지화 제목·상세 카피 작성 — ' + aiModeMsg + '로 ' + codes.length + '개국 카피 생성 중…');
       state.trace.push('3/4 현지화 제목·상세 카피 작성');
+      state.aiUsed = false;
+      state.aiError = '';
+      state.geminiUsed = false;
+      state.geminiError = '';
       for (let i = 0; i < state.results.length; i++) {
         const res = state.results[i];
         const input = { name: res.product.name, category: res.product.category, features: normalizeFeatures(res.product.features) };
+        setStage(3, 55 + Math.round(((i) / state.results.length) * 24), '3/4 현지화 카피 작성 — ' + (i + 1) + '/' + state.results.length + ' ' + res.product.name + ' · ' + aiModeMsg);
         let list = null;
-        if (gemini.key) {
-          try {
-            list = await S.localize.generateWithGemini(input, codes, gemini.key, gemini.model);
-            state.geminiUsed = true;
-          } catch (err) {
-            state.geminiError = (err && err.message) ? err.message : String(err);
-            list = null;
-          }
+        try {
+          const out = await S.ai.generate(input, codes);
+          list = out.results;
+          if (out.engine === 'byo') { state.geminiUsed = true; state.aiUsed = true; }
+          else if (out.engine === 'proxy') { state.aiUsed = true; }
+          if (out.engine === 'template') state.aiError = out.note || '내장 AI 사용 불가';
+          else if (out.note) state.aiError = out.note;
+        } catch (err) {
+          state.aiError = (err && err.message) ? err.message : String(err);
+          list = null;
         }
-        if (!list) list = S.localize.generateTemplates(input, codes);
+        if (!list || !list.length) list = S.localize.generateTemplates(input, codes);
         list.forEach(r => { res.localized[r.code] = r; });
         res.bestLoc = res.localized[res.best ? res.best.code : codes[0]] || list[0] || null;
         const slot = cards[i].querySelector('[data-slot="copy"]');
         if (slot) slot.innerHTML = locCopyHtml(res, i);
-        await sleep(opts.fast ? 40 : (gemini.key ? 60 : 130));
+        if (S.app && S.app.updateModeUI) S.app.updateModeUI();
+        await sleep(opts.fast ? 30 : 80);
       }
+      state.geminiError = state.aiError;
       markDone(3);
 
       /* 4/4 1:1 썸네일 이미지 생성 */
@@ -370,10 +384,11 @@
       $('bulkBadge').className = 'pill pill-orange';
       $('bulkBadge').textContent = '✅ 완료 · ' + state.results.length + '상품 × ' + codes.length + '개국';
       $('bulkSub').textContent = state.results.length + '개 상품 × ' + codes.length + '개국(' + codes.join('·') + ') · ' +
-        (state.geminiUsed ? 'Gemini(BYO) 현지화' : '템플릿 현지화') +
-        (state.geminiError ? ' · Gemini 오류 → 템플릿 대체(' + state.geminiError.slice(0, 70) + ')' : '') +
-        ' · 1:1 썸네일 ' + thumbN + '장 · CSV ' + (state.results.length * codes.length) + '행';
+        (state.geminiUsed ? '내 Gemini 키(BYO) 현지화' : (state.aiUsed ? '내장 AI 현지화' : '템플릿 현지화')) +
+        (state.aiError ? ' · 일부/전체 템플릿 대체(' + state.aiError.slice(0, 70) + ')' : '') +
+        ' · 1:1 썸네일 ' + thumbN + '장 · CSV·XLSX ' + (state.results.length * codes.length) + '행';
       $('btnBulkExportCsv').disabled = false;
+      if ($('btnBulkExportXlsx')) $('btnBulkExportXlsx').disabled = false;
       $('btnBulkDlAllPng').disabled = !thumbN;
       toast('원클릭 대량 소싱 완료 — ' + state.results.length + '개 상품 × ' + codes.length + '개국 (썸네일 ' + thumbN + '장)');
       return state.results;
@@ -413,7 +428,7 @@
           mr.feasible ? Math.round(mr.profitKrw) : '',
           mr.feasible ? mr.marginPct.toFixed(1) : '',
           res.thumbName,
-          lr.source === 'gemini' ? 'Gemini(' + (lr.model || '') + ')' : '템플릿 즉시 생성'
+          lr.source === 'gemini' ? '내 Gemini 키(' + (lr.model || '') + ')' : (lr.source === 'proxy' ? '내장 AI(' + (lr.model || '') + ')' : '템플릿 즉시 생성')
         ]);
       });
     });
@@ -424,8 +439,27 @@
     if (!state.results.length) { toast('먼저 「⚡ 원클릭 AI 대량 소싱 실행」을 눌러 주세요'); return; }
     const codes = state.results[0].codes;
     const rows = bulkExportRows(state.results, codes);
-    C.downloadText('shopeemate-bulk-registration-v1.2.4.csv', C.toCsv(rows), 'text/csv');
+    C.downloadText('shopeemate-bulk-registration-v1.3.0.csv', C.toCsv(rows), 'text/csv');
     toast('쇼피 대량등록 CSV를 내보냈습니다 (' + state.results.length + '상품 × ' + codes.length + '개국 = ' + (rows.length - 1) + '행 · UTF-8 BOM)');
+  }
+
+  /* 쇼피 대량등록 엑셀(.xlsx) — SheetJS 로드 실패 시 CSV로 자동 대체 */
+  async function exportBulkXlsx() {
+    if (!state.results.length) { toast('먼저 「⚡ 원클릭 AI 대량 소싱 실행」을 눌러 주세요'); return; }
+    const btn = $('btnBulkExportXlsx');
+    const old = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '엑셀 생성 중…'; }
+    const codes = state.results[0].codes;
+    try {
+      const res = await S.xlsx.exportBulk(state.results, codes);
+      toast('쇼피 대량등록 엑셀(.xlsx)을 내보냈습니다 (' + res.products + '상품 × ' + codes.length + '개국 = ' + res.rows + '행 · 시트: ' + res.sheets.join(', ') + ')', 3800);
+    } catch (err) {
+      const rows = bulkExportRows(state.results, codes);
+      C.downloadText('shopeemate-bulk-registration-v1.3.0.csv', C.toCsv(rows), 'text/csv');
+      toast('엑셀 파일 생성에 실패해 CSV로 대신 저장했습니다 — ' + (err && err.message ? err.message : err), 4400);
+    } finally {
+      if (btn) { btn.disabled = !state.results.length; btn.textContent = old; }
+    }
   }
 
   /* ═════════════ 1:1 썸네일 Canvas (원클릭 대량 소싱) ═════════════ */
@@ -901,7 +935,8 @@
         '<p class="bulk-addon-tag">' + A.tagline + '</p>' +
         '<p class="bulk-addon-desc">' + A.desc + '</p>' +
       '</div>' +
-      '<ul class="bulk-addon-feats">' + A.features.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
+      '<ul class="bulk-addon-feats">' + A.features.map(f => '<li>' + f + '</li>').join('') +
+        (A.soon && A.soon.length ? A.soon.map(f => '<li class="is-soon">' + f + ' <span class="soon-badge">2단계 예정</span></li>').join('') : '') + '</ul>' +
       '<div class="bulk-addon-quota">' +
         '<span class="bulk-addon-quota-label">' + '월간 상품 등록권' + '</span>' +
         '<div class="bulk-quota-chips" role="group" aria-label="월간 상품 등록권 수량 선택">' +
@@ -966,7 +1001,7 @@
     $('btnBulkClear').addEventListener('click', () => {
       $('bulkInput').value = '';
       $('bulkResults').innerHTML = '<div class="empty"><div class="empty-ico">⚡</div><strong>대량 소싱 결과가 여기에 표시됩니다</strong><p>왼쪽에 상품을 입력하거나 「⚡ 예시 5상품 불러오기」 후 <b>원클릭 AI 대량 소싱 실행</b>을 누르세요.</p></div>';
-      $('btnBulkExportCsv').disabled = true; $('btnBulkDlAllPng').disabled = true;
+      $('btnBulkExportCsv').disabled = true; if ($('btnBulkExportXlsx')) $('btnBulkExportXlsx').disabled = true; $('btnBulkDlAllPng').disabled = true;
       $('bulkBadge').className = 'pill pill-blue'; $('bulkBadge').textContent = '대기';
       $('bulkSub').textContent = '아직 실행 전입니다. 예시 5상품을 불러오고 실행해 보세요.';
       $('bulkProgress').hidden = true;
@@ -990,14 +1025,14 @@
     $('bulkCsvFile').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const fr = new FileReader();
-      fr.onload = () => {
-        const parsed = productsFromBulkCsv(String(fr.result || ''));
-        if (!parsed.products.length) { toast('CSV에서 상품을 찾지 못했습니다: ' + (parsed.errors[0] || ''), 3200); return; }
+      S.xlsx.readFileAsCsv(file).then((text) => {
+        const parsed = productsFromBulkCsv(text);
+        if (!parsed.products.length) { toast('파일에서 상품을 찾지 못했습니다: ' + (parsed.errors[0] || ''), 3200); return; }
         $('bulkInput').value = parsed.products.map(productToLine).join('\n');
-        toast('CSV에서 상품 ' + parsed.products.length + '개를 불러왔습니다' + (parsed.errors.length ? ' · 건너뜀 ' + parsed.errors.length + '행' : ''));
-      };
-      fr.readAsText(file, 'utf-8');
+        toast(file.name + ' — 상품 ' + parsed.products.length + '개를 불러왔습니다' + (parsed.errors.length ? ' · 건너뜀 ' + parsed.errors.length + '행' : ''));
+      }).catch((err) => {
+        toast('파일을 읽지 못했습니다: ' + (err && err.message ? err.message : err) + ' — CSV(UTF-8)로 다시 시도해 주세요', 4000);
+      });
       e.target.value = '';
     });
 
@@ -1006,6 +1041,7 @@
 
     $('btnBulkRun').addEventListener('click', () => runPipeline());
     $('btnBulkExportCsv').addEventListener('click', exportBulkCsv);
+    if ($('btnBulkExportXlsx')) $('btnBulkExportXlsx').addEventListener('click', exportBulkXlsx);
 
     $('btnBulkDlAllPng').addEventListener('click', async () => {
       if (!state.results.length) { toast('먼저 대량 소싱을 실행하세요'); return; }
@@ -1107,7 +1143,7 @@
   }
 
   S.bulk = {
-    init, onShow, runPipeline, exportBulkCsv, renderSemi, renderAddon,
+    init, onShow, runPipeline, exportBulkCsv, exportBulkXlsx, renderSemi, renderAddon,
     parseBulkText, parseBulkCsv: productsFromBulkCsv, catKey, catKo,
     bulkExportRows, renderBulkThumb,
     getState: () => state,

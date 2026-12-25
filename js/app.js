@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.2.4 — 앱 로직 (탭, 마진 계산기, CSV, 현지화, 크리에이터, 설정, 모달, 대량 소싱, 운영·트렌드 연동) */
+/* 쇼피메이트 AI v1.3.0 — 앱 로직 (탭, 마진 계산기, CSV·XLSX, 실시간 환율, 현지화, 크리에이터, 설정, 모달, 대량 소싱, 운영·트렌드 연동) */
 (function () {
   const S = window.SM;
   const C = S.calc;
@@ -15,6 +15,7 @@
   let locResults = {};         // code → result
   let toastTimer = null;
   let billing = 'yearly';      // 'monthly' | 'yearly' (기본: 연간 15% 할인)
+  let fxInfo = null;           // S.fx.info() — 실시간 환율 상태
 
   function loadBilling() {
     try { const v = localStorage.getItem(S.BILLING_KEY); if (v === 'monthly' || v === 'yearly') return v; } catch (e) { /* ignore */ }
@@ -30,7 +31,7 @@
     S.COUNTRIES.forEach(c => {
       countries[c.code] = { rate: c.rate, commission: c.commission, transaction: c.transaction, service: c.service, fixedLocal: c.fixedLocal, shipOverride: 0 };
     });
-    return { withdraw: S.DEFAULT_WITHDRAW, countries };
+    return { withdraw: S.DEFAULT_WITHDRAW, countries, fxManual: {} };
   }
   function loadSettings() {
     const def = defaultSettings();
@@ -44,11 +45,92 @@
         const s = saved.countries && saved.countries[c.code];
         if (s) Object.keys(out.countries[c.code]).forEach(k => { if (isFinite(Number(s[k]))) out.countries[c.code][k] = Number(s[k]); });
       });
+      if (saved.fxManual && typeof saved.fxManual === 'object') {
+        S.COUNTRIES.forEach(c => { if (saved.fxManual[c.code]) out.fxManual[c.code] = true; });
+      }
       return out;
     } catch (e) { return def; }
   }
   function saveSettings() {
     try { localStorage.setItem(S.SETTINGS_KEY, JSON.stringify(settings)); } catch (e) { /* ignore */ }
+  }
+
+  /* ───────── 실시간 환율 (v1.3.0) ───────── */
+  function manualCount() {
+    return S.COUNTRIES.reduce((n, c) => n + ((settings.fxManual && settings.fxManual[c.code]) ? 1 : 0), 0);
+  }
+  /* 실시간 환율을 설정에 반영. opts.clearManual=true 면 수동 조정 표시를 지우고 전부 환율로 덮어쓴다 */
+  function applyFxRates(rates, opts) {
+    if (!rates) return 0;
+    const clear = !!(opts && opts.clearManual);
+    let n = 0;
+    S.COUNTRIES.forEach(c => {
+      const v = Number(rates[c.code]);
+      if (!(v > 0)) return;
+      if (!clear && settings.fxManual && settings.fxManual[c.code]) return;
+      if (clear && settings.fxManual) delete settings.fxManual[c.code];
+      if (settings.countries[c.code].rate !== v) { settings.countries[c.code].rate = v; n++; }
+    });
+    if (n || clear) saveSettings();
+    if (n) renderMargin();
+    return n;
+  }
+  function renderFxUI() {
+    const info = fxInfo || (S.fx ? S.fx.info() : null);
+    const status = info ? info.status : 'idle';
+    const mc = settings ? manualCount() : 0;
+    const text = (info ? info.text : '환율 확인 중…') + (mc ? ' · 수동 조정 ' + mc + '개국' : '');
+    const t1 = $('fxStatusText'), t2 = $('fxStatusText2');
+    if (t1) t1.textContent = text;
+    if (t2) t2.textContent = text;
+    [$('fxDot'), $('fxDot2')].forEach(d => {
+      if (!d) return;
+      d.classList.toggle('is-live', status === 'live' || status === 'cached');
+      d.classList.toggle('is-warn', status === 'stale' || status === 'fallback');
+      d.classList.toggle('is-loading', status === 'loading');
+    });
+    const rnt = $('rateNoteText');
+    if (rnt && S.fx) rnt.textContent = S.fx.baseText() + (mc ? ' · 수동 조정 ' + mc + '개국' : '');
+  }
+  function setFxBusy(busy) {
+    ['btnFxRefresh', 'btnFxRefresh2'].forEach(id => {
+      const b = $(id); if (!b) return;
+      if (busy) { b.dataset.label = b.textContent; b.disabled = true; b.textContent = '갱신 중…'; }
+      else { b.disabled = false; if (b.dataset.label) b.textContent = b.dataset.label; }
+    });
+  }
+  async function refreshFx() {
+    if (!S.fx) { toast('환율 모듈을 불러오지 못했습니다'); return; }
+    setFxBusy(true);
+    try {
+      const res = await S.fx.refresh(true);
+      fxInfo = res;
+      if (res.status === 'live' && res.cache) {
+        applyFxRates(res.cache.rates, { clearManual: true });
+        $$('#settingsTbody tr').forEach(tr => {
+          const code = tr.getAttribute('data-code');
+          const inp = tr.querySelector('input[data-field="rate"]');
+          if (inp && res.cache.rates[code]) inp.value = res.cache.rates[code];
+        });
+        renderFxUI();
+        toast('실시간 환율로 8개국 환율을 갱신했습니다 (' + S.fx.fmtKst(res.cache.fetchedAt) + ' · open.er-api.com)', 3200);
+      } else {
+        renderFxUI();
+        toast('환율 갱신 실패 — 기존 환율을 유지합니다 (' + (res.error || '네트워크 오류') + ')', 3800);
+      }
+    } catch (e) {
+      renderFxUI();
+      toast('환율 갱신 중 오류가 발생했습니다 — 기존 환율을 유지합니다', 3400);
+    } finally {
+      setFxBusy(false);
+    }
+  }
+  function onFxChange(e) {
+    fxInfo = e.detail || (S.fx ? S.fx.info() : null);
+    if (fxInfo && fxInfo.cache && (fxInfo.status === 'live' || fxInfo.status === 'cached' || fxInfo.status === 'stale')) {
+      applyFxRates(fxInfo.cache.rates, { clearManual: false });
+    }
+    renderFxUI();
   }
   function loadGemini() {
     try {
@@ -209,9 +291,41 @@
       '</div></div>';
   }
 
+  /* 입력값 검증 (음수·빈 값·범위 초과) — 계산은 보정값으로 계속하고 입력란에 경고를 보여준다 */
+  function validateMargin(p) {
+    const warn = $('marginWarn');
+    const issues = [];
+    const checks = [
+      ['inCost', !(p.costKrw >= 0), '원가는 0원 이상이어야 합니다'],
+      ['inWeight', !(p.weightG > 0), '무게는 1g 이상이어야 합니다'],
+      ['inDomestic', !(p.domesticKrw >= 0), '국내택배비는 0원 이상이어야 합니다'],
+      ['inPacking', !(p.packingKrw >= 0), '포장/기타비는 0원 이상이어야 합니다'],
+      ['inMargin', !(p.targetMarginPct >= 0 && p.targetMarginPct <= 90), '목표 마진율은 0~90% 범위여야 합니다'],
+      ['inDiscount', !(p.discountPct >= 0 && p.discountPct <= 90), '할인율은 0~90% 범위여야 합니다']
+    ];
+    checks.forEach(([id, bad, msg]) => {
+      const el = $(id); if (!el) return;
+      el.classList.toggle('is-invalid', bad);
+      if (bad) { el.setAttribute('aria-invalid', 'true'); if (!issues.includes(msg)) issues.push(msg); }
+      else el.removeAttribute('aria-invalid');
+    });
+    const nameEl = $('inName');
+    if (nameEl) {
+      const bad = !p.name;
+      nameEl.classList.toggle('is-invalid', bad);
+      if (bad) issues.push('상품명을 입력하세요'); else nameEl.removeAttribute('aria-invalid');
+    }
+    if (warn) {
+      warn.hidden = !issues.length;
+      warn.textContent = issues.length ? '⚠ ' + issues.join(' · ') : '';
+    }
+    return issues;
+  }
+
   function renderMargin() {
     const p = readProduct();
     if (current && current.product && p.weightG <= 0) p.weightG = 1;
+    validateMargin(p);
     const { rows, best } = C.calcAll(settings, p);
     current = { product: p, rows, best };
     $('marginTbody').innerHTML = rows.map(r => marginRowHtml(r, best)).join('');
@@ -274,27 +388,46 @@
     $('csvFile').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const fr = new FileReader();
-      fr.onload = () => {
-        const parsed = C.productsFromCsv(String(fr.result || ''));
+      S.xlsx.readFileAsCsv(file).then((text) => {
+        const parsed = C.productsFromCsv(text);
         if (!parsed.products.length) {
           batch = null; renderBatch();
-          toast('CSV에서 유효한 상품을 찾지 못했습니다: ' + (parsed.errors[0] || ''));
+          toast('파일에서 유효한 상품을 찾지 못했습니다: ' + (parsed.errors[0] || ''), 3400);
           return;
         }
         batch = { fileName: file.name, products: parsed.products, errors: parsed.errors };
         renderBatch();
-        toast(parsed.products.length + '개 상품을 일괄 계산했습니다');
-      };
-      fr.readAsText(file, 'utf-8');
+        toast(file.name + ' — ' + parsed.products.length + '개 상품을 일괄 계산했습니다' + (parsed.errors.length ? ' (건너뜀 ' + parsed.errors.length + '행)' : ''));
+      }).catch((err) => {
+        toast('파일을 읽지 못했습니다: ' + (err && err.message ? err.message : err) + ' — CSV(UTF-8)로 다시 시도해 주세요', 4000);
+      });
       e.target.value = '';
     });
+    const productsForExport = () => ((batch && batch.products.length) ? batch.products : [readProduct()]);
     $('btnExportCsv').addEventListener('click', () => {
-      const products = (batch && batch.products.length) ? batch.products : [readProduct()];
+      const products = productsForExport();
       const rows = C.exportRows(products, settings);
-      C.downloadText('shopeemate-shopee-reference-v1.2.4.csv', C.toCsv(rows), 'text/csv');
+      C.downloadText('shopeemate-shopee-reference-v1.3.0.csv', C.toCsv(rows), 'text/csv');
       toast('쇼피 참고용 CSV를 내보냈습니다 (' + products.length + '개 상품 × 8개국)');
     });
+    const xlsxBtn = $('btnExportXlsx');
+    if (xlsxBtn) {
+      xlsxBtn.addEventListener('click', async () => {
+        const products = productsForExport();
+        const old = xlsxBtn.textContent;
+        xlsxBtn.disabled = true; xlsxBtn.textContent = '엑셀 생성 중…';
+        try {
+          const res = await S.xlsx.exportMargin(products, settings);
+          toast('쇼피 참고용 엑셀(.xlsx)을 내보냈습니다 — ' + res.products + '개 상품 × 8개국 = ' + res.rows + '행 · 시트: ' + res.sheets.join(', '), 3600);
+        } catch (err) {
+          const rows = C.exportRows(products, settings);
+          C.downloadText('shopeemate-shopee-reference-v1.3.0.csv', C.toCsv(rows), 'text/csv');
+          toast('엑셀 파일 생성에 실패해 CSV로 대신 저장했습니다 — ' + (err && err.message ? err.message : err), 4400);
+        } finally {
+          xlsxBtn.disabled = false; xlsxBtn.textContent = old;
+        }
+      });
+    }
     updateCsvStatus();
   }
 
@@ -317,25 +450,25 @@
   }
   function updateModeUI() {
     const dot = $('modeDot'), txt = $('modeText'), badge = $('locModeBadge');
-    if (gemini.key) {
-      dot.classList.add('is-gemini');
-      txt.textContent = '생성 모드: 내 Gemini API 키 (BYO) · 모델 ' + gemini.model;
-      if (badge) badge.textContent = 'Gemini 키 모드 (BYO)';
+    const qTxt = (S.ai && S.ai.quotaText) ? S.ai.quotaText() : '';
+    const hasKey = !!gemini.key;
+    if (dot) dot.classList.toggle('is-gemini', true);
+    if (hasKey) {
+      txt.textContent = 'AI 생성 모드: 내 Gemini API 키(BYO) 우선 · 모델 ' + gemini.model + ' · 실패 시 내장 AI → 템플릿 자동 대체';
+      if (badge) badge.textContent = '내 Gemini 키 모드 (BYO)';
     } else {
-      dot.classList.remove('is-gemini');
-      txt.textContent = '생성 모드: 샘플/템플릿 즉시 생성 (API 키 없이 체험)';
-      if (badge) badge.textContent = '샘플/템플릿 즉시 생성';
+      txt.textContent = 'AI 생성 모드: 내장 AI (키리스 · 별도 API 키 불필요)' + (qTxt ? ' · ' + qTxt : ' · 하루 30회');
+      if (badge) badge.textContent = '내장 AI (키리스)';
     }
     const ks = $('keyState');
-    if (ks) ks.textContent = gemini.key ? ('저장된 키 있음 · ' + gemini.key.slice(0, 4) + '••••' + gemini.key.slice(-4)) : '저장된 키 없음';
+    if (ks) ks.textContent = hasKey ? ('저장된 키 있음 · ' + gemini.key.slice(0, 4) + '••••' + gemini.key.slice(-4)) : '저장된 키 없음 (내장 AI 사용) · 선택 입력';
     const bdot = $('bulkModeDot'), btxt = $('bulkModeText');
     if (bdot && btxt) {
-      if (gemini.key) {
-        bdot.classList.add('is-gemini');
-        btxt.textContent = '생성 모드: 내 Gemini API 키 (BYO) · 모델 ' + gemini.model + ' (실패 시 템플릿으로 자동 대체)';
+      bdot.classList.toggle('is-gemini', true);
+      if (hasKey) {
+        btxt.textContent = 'AI 생성 모드: 내 Gemini API 키(BYO) 우선 · 모델 ' + gemini.model + ' · 실패 시 내장 AI → 템플릿 자동 대체';
       } else {
-        bdot.classList.remove('is-gemini');
-        btxt.textContent = '생성 모드: 템플릿 즉시 생성 (BYO Gemini 키 설정 시 실제 API 호출)';
+        btxt.textContent = 'AI 생성 모드: 내장 AI (키리스 · 별도 API 키 불필요)' + (qTxt ? ' · ' + qTxt : ' · 하루 30회') + ' · 실패 시 템플릿 자동 대체';
       }
     }
   }
@@ -347,12 +480,16 @@
     wrap.innerHTML = results.map(r => {
       locResults[r.code] = r;
       const srcPill = r.source === 'gemini'
-        ? '<span class="pill pill-blue">Gemini 생성' + (r.model ? ' · ' + esc(r.model) : '') + '</span>'
-        : '<span class="pill pill-gray">샘플/템플릿 즉시 생성</span>';
+        ? '<span class="pill pill-blue">내 Gemini 키 생성' + (r.model ? ' · ' + esc(r.model) : '') + '</span>'
+        : (r.source === 'proxy'
+          ? '<span class="pill pill-blue">내장 AI 생성' + (r.model ? ' · ' + esc(r.model) : '') + '</span>'
+          : '<span class="pill pill-gray">템플릿 즉시 생성</span>');
       const stat = r.source === 'template' && r.stats
         ? '<p class="loc-note">템플릿 매칭: 소구점 ' + r.stats.matchedLines + '/' + r.stats.totalLines + '줄' + (r.stats.matchedNoun ? ' · 상품명 사전 매칭' : ' · 상품명은 카테고리 기본 명칭 사용') +
-          (r.stats.matchedLines < r.stats.totalLines ? ' — 사전에 없는 문장은 Gemini 키 모드에서 정확히 번역됩니다.' : ' (키워드 사전 기준)') + '</p>'
-        : (r.source === 'gemini' ? '<p class="loc-note">내 Gemini API 키로 생성 · 브라우저에서 Google API 직접 호출</p>' : '');
+          (r.stats.matchedLines < r.stats.totalLines ? ' — 사전에 없는 문장은 내장 AI·Gemini 모드에서 정확히 번역됩니다.' : ' (키워드 사전 기준)') + '</p>'
+        : (r.source === 'gemini'
+          ? '<p class="loc-note">내 Gemini API 키(BYO)로 생성 · 브라우저에서 Google Gemini API 직접 호출</p>'
+          : (r.source === 'proxy' ? '<p class="loc-note">내장 AI(키리스)로 생성 · Cloudflare Workers 중계를 거쳐 Google Gemini API 호출 · 별도 API 키 불필요</p>' : ''));
       return '<article class="loc-card" data-code="' + r.code + '">' +
         '<header class="loc-head"><div class="loc-title"><span class="flag">' + r.flag + '</span><strong>' + r.name + '</strong><span class="loc-lang">' + esc(r.langLabel) + '</span></div>' +
         '<div class="loc-tools">' + srcPill + '<button class="btn btn-outline btn-xs" data-copy-all="' + r.code + '" type="button">📋 전체 복사</button></div></header>' +
@@ -377,38 +514,48 @@
   async function runLocalize() {
     const codes = selectedCountries();
     const errBox = $('locError');
-    errBox.hidden = true; errBox.textContent = '';
+    errBox.hidden = true; errBox.textContent = ''; errBox.className = 'error-box';
     if (!codes.length) { toast('타깃 국가를 1개 이상 선택하세요'); return; }
     const input = { name: $('locName').value.trim(), category: $('locCategory').value, features: $('locFeatures').value };
     if (!input.name) { toast('한국어 상품명을 입력하세요'); $('locName').focus(); return; }
     const btn = $('btnLocalize');
-    const oldLabel = btn.textContent;
-    btn.disabled = true; btn.textContent = '생성 중…';
+    const oldLabel = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> AI가 카피를 생성 중…';
+    $('locSub').textContent = codes.length + '개국 현지화 카피를 생성하고 있어요…';
     try {
-      if (gemini.key) {
-        try {
-          const results = await S.localize.generateWithGemini(input, codes, gemini.key, gemini.model);
-          renderLocResults(results, 'gemini');
-          $('locSub').textContent = results.length + '개국 · Gemini(' + gemini.model + ') 생성 완료';
-          $('locModeBadge').textContent = 'Gemini 키 모드 (BYO)';
-          toast(results.length + '개국 현지화 카피를 생성했습니다 (Gemini)');
-        } catch (err) {
-          errBox.hidden = false;
-          errBox.innerHTML = '<strong>Gemini API 오류</strong><pre>' + esc(err && err.message ? err.message : String(err)) + '</pre><span>오류 원문을 그대로 표시했습니다. 아래에는 템플릿 즉시 생성 결과를 대신 표시합니다.</span>';
-          const results = S.localize.generateTemplates(input, codes);
-          renderLocResults(results, 'template');
-          $('locSub').textContent = results.length + '개국 · Gemini 호출 실패 → 템플릿 결과로 대체';
-          $('locModeBadge').textContent = '템플릿 즉시 생성 (대체)';
-        }
+      const out = await S.ai.generate(input, codes);
+      renderLocResults(out.results);
+      updateModeUI();
+      const labels = { byo: '내 Gemini 키(BYO) 생성', proxy: '내장 AI 생성', template: '템플릿 생성' };
+      const model = out.model ? ' · ' + out.model : '';
+      const tplN = out.results.filter(r => r.source === 'template').length;
+      const msg = ((out.byoError ? '내 Gemini 키 오류: ' + out.byoError + '\n' : '') + (out.note || '')).trim();
+      if (out.engine === 'template') {
+        errBox.hidden = false;
+        errBox.innerHTML = '<strong>내장 AI를 잠시 사용할 수 없어 템플릿으로 대체했습니다</strong><pre>' + esc(out.note || '') + '</pre><span>템플릿 결과도 복사해 바로 사용할 수 있습니다. 잠시 후 다시 시도하거나 ⚙ 설정 → 고급 설정에서 내 Gemini API 키를 연결해 주세요.</span>';
+        $('locSub').textContent = codes.length + '개국 · 내장 AI 실패 → 템플릿 결과로 대체';
+        $('locModeBadge').textContent = '템플릿 즉시 생성 (대체)';
+        toast(codes.length + '개국 현지화 카피를 템플릿으로 생성했습니다', 3200);
       } else {
-        const results = S.localize.generateTemplates(input, codes);
-        renderLocResults(results, 'template');
-        $('locSub').textContent = results.length + '개국 · 샘플/템플릿 즉시 생성 (API 키 없음)';
-        $('locModeBadge').textContent = '샘플/템플릿 즉시 생성';
-        toast(results.length + '개국 현지화 카피를 생성했습니다 (템플릿)');
+        if (msg) {
+          errBox.hidden = false;
+          errBox.className = 'error-box is-soft';
+          errBox.innerHTML = '<strong>일부 알림 — 결과는 정상 생성했습니다</strong><pre>' + esc(msg) + '</pre><span>카피는 ' + esc(S.ai.engineLabel(out.engine)) + ' 결과를 표시합니다.</span>';
+        }
+        $('locSub').textContent = codes.length + '개국 · ' + labels[out.engine] + model + ' 완료' + (tplN ? ' · 템플릿 ' + tplN + '개국' : '');
+        $('locModeBadge').textContent = out.engine === 'byo' ? '내 Gemini 키 모드 (BYO)' : '내장 AI (키리스)';
+        toast(codes.length + '개국 현지화 카피를 생성했습니다 (' + S.ai.engineLabel(out.engine) + ')');
       }
+    } catch (err) {
+      const results = S.localize.generateTemplates(input, codes);
+      renderLocResults(results);
+      errBox.hidden = false;
+      errBox.innerHTML = '<strong>현지화 생성 중 오류</strong><pre>' + esc(err && err.message ? err.message : String(err)) + '</pre><span>템플릿 결과로 대체했습니다.</span>';
+      $('locSub').textContent = codes.length + '개국 · 오류 → 템플릿 결과로 대체';
+      $('locModeBadge').textContent = '템플릿 즉시 생성 (대체)';
     } finally {
-      btn.disabled = false; btn.textContent = oldLabel;
+      btn.disabled = false; btn.innerHTML = oldLabel;
     }
   }
 
@@ -418,7 +565,7 @@
     $$('[data-loc-sample]').forEach(b => b.addEventListener('click', () => { applyLocSample(Number(b.getAttribute('data-loc-sample'))); toast('예시 입력을 채웠습니다'); }));
     $('btnSelectAllCountries').addEventListener('click', () => { $$('#locCountries input').forEach(i => { i.checked = true; }); });
     $('btnSelectMainCountries').addEventListener('click', () => { $$('#locCountries input').forEach(i => { i.checked = ['SG', 'VN', 'TH', 'TW'].includes(i.value); }); });
-    $('btnGeminiSettings').addEventListener('click', openSettingsModal);
+    $('btnGeminiSettings').addEventListener('click', () => openSettingsModal({ advanced: true }));
 
     $('locResults').addEventListener('click', async (e) => {
       const allBtn = e.target.closest('[data-copy-all]');
@@ -485,8 +632,8 @@
       e.target.value = '';
     });
     $('btnRenderCreative').addEventListener('click', () => { renderCreative(); toast('미리보기를 다시 그렸습니다'); });
-    $('btnDlSquare').addEventListener('click', async () => { await S.creative.downloadPng($('cvSquare'), 'shopeemate-thumbnail-1x1-v1.2.4.png'); toast('1:1 썸네일 PNG를 저장했습니다'); });
-    $('btnDlTall').addEventListener('click', async () => { await S.creative.downloadPng($('cvTall'), 'shopeemate-shortcard-9x16-v1.2.4.png'); toast('9:16 숏폼 카드 PNG를 저장했습니다'); });
+    $('btnDlSquare').addEventListener('click', async () => { await S.creative.downloadPng($('cvSquare'), 'shopeemate-thumbnail-1x1-v1.3.0.png'); toast('1:1 썸네일 PNG를 저장했습니다'); });
+    $('btnDlTall').addEventListener('click', async () => { await S.creative.downloadPng($('cvTall'), 'shopeemate-shortcard-9x16-v1.3.0.png'); toast('9:16 숏폼 카드 PNG를 저장했습니다'); });
 
     /* 10초 모션 영상 미리보기/저장 (.webm · Canvas + MediaRecorder) */
     let motionBlob = null, motionUrl = null;
@@ -536,7 +683,7 @@
         const url = motionUrl || URL.createObjectURL(motionBlob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'shopeemate-promo-' + dur + 's-v1.2.4.webm';
+        a.download = 'shopeemate-promo-' + dur + 's-v1.3.0.webm';
         document.body.appendChild(a); a.click();
         setTimeout(() => a.remove(), 1500);
         toast('.webm 모션 영상을 저장했습니다 (' + dur + '초)');
@@ -594,8 +741,26 @@
       specs +
       featTitle +
       '<ul>' + p.features.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
+      ((p.soon && p.soon.length)
+        ? '<p class="plan-soon-title">2단계 예정</p><ul class="plan-soon-list">' + p.soon.map(f => '<li>' + f + '</li>').join('') + '</ul>'
+        : '') +
       '<button class="btn ' + btnCls + ' btn-block" type="button" data-plan="' + p.id + '">' + p.cta + '</button>' +
       '</article>';
+  }
+  function renderFeatureMatrix() {
+    const el = $('featureMatrix');
+    if (!el || !S.FEATURE_MATRIX) return;
+    const tag = (t) => {
+      if (/^지금/.test(t)) return '<span class="mtag mtag-now">' + esc(t) + '</span>';
+      if (/2단계/.test(t)) return '<span class="mtag mtag-soon">' + esc(t) + '</span>';
+      if (/준비/.test(t)) return '<span class="mtag mtag-prep">' + esc(t) + '</span>';
+      return esc(t);
+    };
+    el.innerHTML = '<div class="matrix-head"><h3>기능 제공 범위 <span>v' + esc(S.VERSION) + ' 기준</span></h3>' +
+      '<p>지금 바로 쓸 수 있는 기능과 2단계 예정 기능을 정직하게 구분해 표시합니다.</p></div>' +
+      '<div class="table-wrap"><table class="feature-table"><thead><tr><th>기능</th><th>지금 제공</th><th>2단계 예정 · 비고</th></tr></thead><tbody>' +
+      S.FEATURE_MATRIX.map(r => '<tr><td><strong>' + esc(r[0]) + '</strong></td><td>' + tag(r[1]) + '</td><td>' + (r[2] ? tag(r[2]) : '<span class="muted">—</span>') + '</td></tr>').join('') +
+      '</tbody></table></div>';
   }
   function renderPlans() {
     /* v1.2.1 — 섹션과 모달은 서로 다른 DOM이므로 각각 새 HTML을 생성해 SVG gradient id가 겹치지 않게 함 */
@@ -635,7 +800,7 @@
           const el = $('workspace'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' });
           toast('FREE 플랜 — 지금 바로 무료로 체험할 수 있습니다');
         } else {
-          toast(planBtn.textContent.trim() + ' — 프로토타입에서는 결제 없이 모든 기능을 무료로 체험할 수 있습니다 (도입 문의: uuyt77@naver.com)', 3200);
+          toast(planBtn.textContent.trim() + ' — 현재는 결제 없이 모든 기능을 무료로 사용할 수 있습니다 (결제 연동 준비 중 · 도입 문의: uuyt77@naver.com)', 3200);
         }
       }
     });
@@ -659,8 +824,9 @@
   function buildSettingsTable() {
     $('settingsTbody').innerHTML = S.COUNTRIES.map(c => {
       const st = settings.countries[c.code];
+      const manual = settings.fxManual && settings.fxManual[c.code];
       return '<tr data-code="' + c.code + '">' +
-        '<td class="set-country"><span class="flag">' + c.flag + '</span> <strong>' + c.name + '</strong><small>' + c.currency + '</small></td>' +
+        '<td class="set-country"><span class="flag">' + c.flag + '</span> <strong>' + c.name + '</strong><small>' + c.currency + (manual ? ' · <span class="manual-tag">수동 조정</span>' : '') + '</small></td>' +
         '<td><input type="number" data-field="rate" step="any" min="0" value="' + st.rate + '" aria-label="' + c.name + ' 환율"></td>' +
         '<td><input type="number" data-field="commission" step="0.01" min="0" value="' + st.commission + '" aria-label="' + c.name + ' 판매수수료"></td>' +
         '<td><input type="number" data-field="transaction" step="0.01" min="0" value="' + st.transaction + '" aria-label="' + c.name + ' 거래수수료"></td>' +
@@ -674,9 +840,18 @@
     $('setGeminiModel').value = gemini.model;
     updateModeUI();
   }
-  function openSettingsModal() {
+  function openSettingsModal(opts) {
     buildSettingsTable();
+    renderFxUI();
+    const adv = $('advancedKeySection');
+    if (adv && opts && opts.advanced) adv.open = true;
     openModal('modalSettings');
+    if (opts && opts.backup) {
+      setTimeout(() => {
+        const sec = $('backupSection');
+        if (sec && sec.scrollIntoView) sec.scrollIntoView({ block: 'center' });
+      }, 220);
+    }
   }
   function fillSettingsDefaults() {
     const def = defaultSettings();
@@ -689,6 +864,7 @@
   function readSettingsForm() {
     const next = defaultSettings();
     next.withdraw = Math.max(0, num($('setWithdraw').value, S.DEFAULT_WITHDRAW));
+    const auto = (S.fx && S.fx.cachedRates) ? (S.fx.cachedRates() || {}) : {};
     $$('#settingsTbody tr').forEach(tr => {
       const code = tr.getAttribute('data-code');
       $$('input', tr).forEach(inp => {
@@ -697,12 +873,24 @@
         next.countries[code][f] = isFinite(v) && v >= 0 ? v : next.countries[code][f];
       });
       if (!(next.countries[code].rate > 0)) next.countries[code].rate = defaultSettings().countries[code].rate;
+      /* 실시간 환율과 다른 값으로 직접 고쳤으면 그 국가는 수동 조정으로 표시 → 자동 갱신에서 건너뜀 */
+      if (auto[code] && Math.abs(next.countries[code].rate - auto[code]) > 1e-9) next.fxManual[code] = true;
     });
     return next;
   }
   function bindSettings() {
     ['btnSettingsNav', 'btnOpenSettings1', 'btnOpenSettings2', 'btnFooterSettings'].forEach(id => {
-      const el = $(id); if (el) el.addEventListener('click', openSettingsModal);
+      const el = $(id); if (el) el.addEventListener('click', () => openSettingsModal());
+    });
+    const btnFxManual = $('btnFxManual');
+    if (btnFxManual) btnFxManual.addEventListener('click', () => {
+      openSettingsModal();
+      setTimeout(() => { const inp = document.querySelector('#settingsTbody input[data-field="rate"]'); if (inp) inp.focus(); }, 220);
+    });
+    const btnFooterBackup = $('btnFooterBackup');
+    if (btnFooterBackup) btnFooterBackup.addEventListener('click', () => openSettingsModal({ backup: true }));
+    ['btnFxRefresh', 'btnFxRefresh2'].forEach(id => {
+      const el = $(id); if (el) el.addEventListener('click', refreshFx);
     });
     $('btnSaveSettings').addEventListener('click', () => {
       settings = readSettingsForm();
@@ -713,8 +901,10 @@
       saveGemini();
       updateModeUI();
       renderMargin();
+      renderFxUI();
       closeModal('modalSettings');
-      toast('설정이 저장되었습니다 (이 브라우저에만 보관)');
+      const mc = manualCount();
+      toast('설정이 저장되었습니다 (이 브라우저에만 보관)' + (mc ? ' · 수동 조정 ' + mc + '개국' : ''));
     });
     $('btnResetDefault').addEventListener('click', () => { fillSettingsDefaults(); toast('기본값을 입력칸에 불러왔습니다. 저장을 누르면 적용됩니다'); });
     $('btnClearKey').addEventListener('click', () => {
@@ -775,17 +965,27 @@
     bindTabs(); bindModal(); bindMargin(); bindCsv(); bindLocalize(); bindCreative(); bindPricing(); bindSettings(); bindBrandTop(); bindMobileNav();
     if (S.bulk) S.bulk.init();
     renderPlans();
+    renderFeatureMatrix();
     renderMargin();
     updateModeUI();
     if (S.ops) S.ops.init();
-    const navLinks = $$('.nav-links a');
-    navLinks.forEach(a => a.addEventListener('click', () => {}));
+    /* 실시간 환율 (v1.3.0): 캐시 즉시 반영 → 오래됐으면 백그라운드 갱신 → 실패 시 기존/기본 환율 유지 */
+    if (S.fx) {
+      window.addEventListener('sm:fxchange', onFxChange);
+      const cached = S.fx.cachedRates();
+      if (cached) applyFxRates(cached, { clearManual: false });
+      fxInfo = S.fx.info();
+      renderFxUI();
+      S.fx.init().then(info => { if (info) { fxInfo = info; renderFxUI(); } }).catch(() => {});
+    }
   }
 
   S.app = {
     switchTab, renderMargin, openModal, closeModal, toast, copyText, sendToMargin,
     getState: () => ({ settings, gemini, current, batch, billing }),
-    openSettings: openSettingsModal
+    openSettings: openSettingsModal,
+    updateModeUI, renderFxUI, refreshFx, applyFxRates,
+    getFxInfo: () => fxInfo
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

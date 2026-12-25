@@ -1,15 +1,42 @@
-/* 쇼피메이트 AI v1.2.4 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 운영·트렌드) */
+/* 쇼피메이트 AI v1.3.0 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 운영·트렌드) */
 window.SM = window.SM || {};
 
-SM.VERSION = '1.2.4';
+SM.VERSION = '1.3.0';
 SM.SETTINGS_KEY = 'shopeemate.settings.v1';
 SM.GEMINI_KEY = 'shopeemate.gemini.v1';
 SM.INPUTS_KEY = 'shopeemate.inputs.v1';
 SM.OPS_KEY = 'shopeemate.ops.v1';
 SM.BILLING_KEY = 'shopeemate.billing.v1';
 SM.AUTH_KEY = 'shopeemate.auth.v1';
+SM.FX_KEY = 'shopeemate.fx.v1';
+SM.CLIENT_KEY = 'shopeemate.clientId.v1';
+SM.ONBOARD_KEY = 'shopeemate.onboarding.v1';
+SM.LAST_BACKUP_KEY = 'shopeemate.lastBackup.v1';
 
-/* 기준일: 2026-12-23
+/* ───── 실시간 환율 (v1.3.0) — open.er-api.com / KRW 기준, 6시간 캐시 ───── */
+SM.FX_CONFIG = {
+  url: 'https://open.er-api.com/v6/latest/KRW',
+  source: 'open.er-api.com',
+  sourceLabel: 'ExchangeRate-API (open.er-api.com)',
+  ttlMs: 6 * 60 * 60 * 1000,
+  timeoutMs: 12000,
+  fallbackAsOf: '2026-12-23'
+};
+
+/* ───── 내장 AI (키리스) 프록시 (v1.3.0) ─────
+ * 하루담·아이키가 함께 쓰는 운영 중인 Cloudflare Workers AI 프록시입니다.
+ * appToken 은 앱 식별용 공개 값이며 Google API 키가 아닙니다(키는 서버에만 보관).
+ * 하루 30회(브라우저 clientId 기준) 한도, 초과·실패 시 템플릿 엔진으로 자동 대체합니다. */
+SM.AI_PROXY = {
+  url: 'https://harudam-aikey-proxy.uuyt556.workers.dev',
+  app: 'shopeemate',
+  version: '1.3.0',
+  appToken: 'hd-ak-app-2026-1',
+  timeoutMs: 26000,
+  chunkSize: 4
+};
+
+/* 기본 환율 기준일: 2026-12-23 (실시간 API 실패 시 폴백)
  * 환율: open.er-api.com (2026-12-23 00:02 UTC) — 1 현지통화 = X KRW
  * 판매수수료(SLS, VAT 포함)·거래(해외 PG) 수수료: 쇼피코리아 셀러교육허브 '쇼피 마켓별 수수료 안내'
  *   (shopee.kr/edu/article/10624, Last checked 2026/12/17)
@@ -63,7 +90,7 @@ SM.SHIP_TABLE = {
 SM.DEFAULT_WITHDRAW = 1.2;
 
 SM.SOURCES = [
-  '환율: open.er-api.com 기준 2026-12-23 00:02 UTC (KRW 기준)',
+  '환율: 실시간 open.er-api.com (KRW 기준 · 6시간 캐시 · 「환율 새로고침」으로 즉시 갱신) · API 실패 시 2026-12-23 기준 기본값 사용',
   '판매·거래 수수료: 쇼피코리아 셀러교육허브 「쇼피 마켓별 수수료 안내」(shopee.kr/edu/article/10624, 2026-12-17 확인 기준, SLS·VAT 포함)',
   '서비스 수수료: 싱가포르 0.80% (SLS Plus+ 기준, 2026년 요율표 참고)',
   '고정비(플랫폼 인프라 서비스 수수료): MY 0.54 MYR · PH 5 PHP · VN 3,000 VND · TH 1.07 THB (주문당, 참고)',
@@ -98,9 +125,10 @@ SM.BULK_DEFAULTS = { domesticKrw: 3000, packingKrw: 500, targetMarginPct: 20, di
 SM.BULK_ADDON = {
   name: '원클릭 AI 대량 소싱',
   badges: ['★ 추천', '부가 서비스', '월간 구독'],
-  tagline: 'AI 이미지 생성부터 상품 등록 준비까지 원클릭으로 완성!',
-  desc: '월간 상품 등록권으로 매달 필요한 만큼 사용하세요. 유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스입니다.',
-  features: ['AI 이미지 자동 생성', '상품 정보 자동 작성', '원클릭 AI 대량 등록', '반자동 소싱 AI 이미지 생성'],
+  tagline: '대량 마진·현지화 카피·썸네일·엑셀까지 원클릭으로 완성!',
+  desc: '월간 상품 등록권으로 매달 필요한 만큼 사용하세요. 유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스입니다. 서버 AI 이미지 생성·쇼피 자동 등록은 2단계 예정입니다.',
+  features: ['대량 마진·현지화·1:1 썸네일 생성', '대량등록용 CSV · XLSX(.xlsx) 내보내기', '반자동 소싱 이미지 3종 변형'],
+  soon: ['서버 AI 실사 이미지 자동 생성', '쇼피 오픈플랫폼 원클릭 자동 등록'],
   basePrice: '₩80,000~',
   period: '/ 월 (VAT 별도)',
   quotas: [
@@ -117,8 +145,9 @@ SM.VIDEO_ADDON = {
   name: 'AI 상품 비디오 생성',
   badges: ['🎬 NEW', '부가 서비스', '월간 구독'],
   tagline: '상품 이미지 한 장으로 10초 AI 홍보 영상을 자동 생성!',
-  desc: '월간 비디오 생성권으로 매달 필요한 만큼 사용하세요. 유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스입니다.',
-  features: ['AI 홍보 영상 자동 생성', 'Shopee Global SKU 상품 비디오 영역에 자동 등록'],
+  desc: '월간 비디오 생성권으로 매달 필요한 만큼 사용하세요. 유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스입니다. 서버 AI 실사 영상 생성·쇼피 자동 등록은 2단계 예정입니다.',
+  features: ['10초 모션 미리보기(.webm) — 지금 무료 제공', '1:1 · 9:16 썸네일 카드 — 지금 무료 제공'],
+  soon: ['AI 실사 홍보 영상 자동 생성', 'Shopee Global SKU 상품 비디오 자동 등록'],
   basePrice: '₩95,000~',
   period: '/ 월 (VAT 별도)',
   quotas: [
@@ -129,38 +158,57 @@ SM.VIDEO_ADDON = {
   cta: '사전 신청 / 도입 문의'
 };
 
-/* 요금제 (프로토타입 — 결제 미연동). 연간 = 월간 정가의 15% 할인된 월 환산 금액 */
+/* 요금제 (결제 미연동 — 유료 결제는 준비 중). 연간 = 월간 정가의 15% 할인된 월 환산 금액
+ * features = 지금 v1.3.0에서 제공되는 기능 / soon = 2단계 예정 기능(정직 표기) */
 SM.PLANS = [
   {
     id: 'free', name: 'FREE', icon: '★', badge: null,
-    desc: '마진 계산 무제한 · AI 월 5회 체험',
+    desc: '무료로 핵심 도구부터 시작',
     monthly: 0, yearly: 0, period: '평생 무료',
-    features: ['8개국 마진 계산 무제한', 'CSV 샘플·참고용 내보내기', 'AI 현지화 카피 월 5회 체험', '썸네일 1:1 · 9:16 무료 렌더', '무료 모션 미리보기(.webm) 5초/10초'],
+    features: ['8개국 마진 계산 무제한', 'CSV · XLSX(.xlsx) 내보내기', '내장 AI 현지화 체험 (하루 30회)', '썸네일 1:1 · 9:16 무료 렌더', '5초/10초 모션 미리보기(.webm)'],
+    soon: [],
     cta: '무료로 시작하기'
   },
   {
     id: 'starter', name: 'STARTER', icon: '⚡', badge: '추천',
     desc: '가볍게 시작하는 셀러',
     monthly: 29000, yearly: 24650,
-    features: ['8개국 마진 계산 · CSV 일괄 변환', 'AI 현지화 100건/월', '내 Gemini API 키(BYO) 연결', '썸네일·숏폼 카드 무제한', '요율 설정 저장(브라우저)'],
+    features: ['8개국 마진 계산 · CSV/.xlsx 일괄 변환', '실시간 환율 자동 반영 (6시간 캐시)', '내장 AI 현지화(키리스) + 내 Gemini 키(BYO)', '썸네일·숏폼 카드 무제한', '데이터 JSON 백업·복원'],
+    soon: ['AI 현지화 월 100건 전용 한도', '유료 결제·구독 관리'],
     cta: 'STARTER 선택하기'
   },
   {
     id: 'pro', name: 'PRO', icon: '♛', badge: null,
     desc: '본격적인 마스터 셀러',
     monthly: 59000, yearly: 50150,
-    features: ['AI 현지화 500건/월', '대량 일괄 처리 (CSV 100건+)', '우선 기능 업데이트', '부가 서비스 10% 할인'],
+    features: ['STARTER의 모든 현재 기능', '원클릭 대량 소싱 (마진·카피·썸네일·CSV/.xlsx)', '운영·트렌드 7기능 (브라우저 저장)', '우선 기능 업데이트'],
+    soon: ['AI 현지화 월 500건 전용 한도', '대량 일괄 처리 (CSV 100건+)', '부가 서비스 10% 할인'],
     cta: 'PRO 선택하기'
   },
   {
     id: 'business', name: 'BUSINESS', icon: 'rocket', badge: null,
     desc: '대규모 운영을 위한 엔터프라이즈',
     monthly: 196800, yearly: 166400,
-    specs: [['지원 지역', '8개국 전체 지역'], ['주문 수집', '무제한'], ['반자동 소싱', '750건/월']],
-    featTitle: '모든 기능 포함',
-    features: ['통합 대시보드', '상품 매입가 관리', '스마트 마진 계산', '대량 할인 및 캠페인 기능', '자동 부스팅 기능', '플래시딜 자동화 기능', 'AI 트렌드 상품 탐색 기능'],
+    specs: [['지원 지역', '8개국 전체'], ['주문 수집', '무제한 (API 연동 후)'], ['반자동 소싱', '750건/월 (출시 기준)']],
+    featTitle: '지금 쓸 수 있는 기능',
+    features: ['통합 대시보드', '상품 매입가 관리', '스마트 마진 계산', '대량 할인 캠페인 시뮬레이터', '자동 부스팅 스케줄러 (시뮬레이션)', '플래시딜 자동화 설정', 'AI 트렌드 샘플 탐색'],
+    soon: ['쇼피 오픈플랫폼 API 실연동 (자동 부스팅·플래시딜 자동 실행)', '주문 수집 · 실시간 트렌드 크롤링'],
     cta: 'BUSINESS 선택하기'
   }
+];
+
+/* 정직한 기능 제공 범위 표 (요금제 섹션) */
+SM.FEATURE_MATRIX = [
+  ['8개국 마진·판매가 계산 + CSV/.xlsx', '지금 제공', ''],
+  ['실시간 환율 (open.er-api.com · 6시간 캐시)', '지금 제공', ''],
+  ['내장 AI 현지화 (키리스 · 하루 30회)', '지금 제공', '유료 플랜 월 건수 확대'],
+  ['내 Gemini API 키(BYO) 연결', '지금 제공', ''],
+  ['1:1 · 9:16 썸네일 · 5~10초 모션 .webm', '지금 제공', '서버 AI 실사 영상'],
+  ['원클릭 대량 소싱 (마진·카피·썸네일·CSV/.xlsx)', '지금 제공', '쇼피 자동 등록'],
+  ['운영·트렌드 7기능 (브라우저 저장)', '지금 제공 (시뮬레이션)', '쇼피 API 실연동'],
+  ['데이터 JSON 백업 · 복원', '지금 제공', ''],
+  ['유료 결제(PG) · 구독 관리', '준비 중', ''],
+  ['Google/카카오 소셜 로그인 · 클라우드 동기화', '2단계 예정', '']
 ];
 
 /* ───── 운영·트렌드 (v1.2.2) — BUSINESS 7개 기능 실사용 프로토타입 (브라우저 localStorage) ───── */
