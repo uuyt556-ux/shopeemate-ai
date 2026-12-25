@@ -26,7 +26,9 @@ SM.FX_CONFIG = {
 /* ───── 내장 AI (키리스) 프록시 (v1.3.0) ─────
  * 하루담·아이키가 함께 쓰는 운영 중인 Cloudflare Workers AI 프록시입니다.
  * appToken 은 앱 식별용 공개 값이며 Google API 키가 아닙니다(키는 서버에만 보관).
- * 하루 30회(브라우저 clientId 기준) 한도, 초과·실패 시 템플릿 엔진으로 자동 대체합니다. */
+ * 하루 30회(브라우저 clientId 기준) 한도, 초과·실패 시 템플릿 엔진으로 자동 대체합니다.
+ * 2026-12-25 부터 프록시가 X-App: shopeemate 를 정식 앱으로 인식해 전용 버킷으로 셉니다
+ * (브라우저 30회 · IP 300회 · 쇼피메이트 전체 1,500회 / 모든 앱 공용 3,000회 안전선). */
 SM.AI_PROXY = {
   url: 'https://harudam-aikey-proxy.uuyt556.workers.dev',
   app: 'shopeemate',
