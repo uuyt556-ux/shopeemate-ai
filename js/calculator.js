@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.3.0 — 8개국 마진·판매가 계산기 + CSV */
+/* 쇼피메이트 AI v1.5.0 — 8개국 마진·판매가 계산기 + CSV + 정밀화(반품·손실률 · 광고비 · 목표 순이익률 역산) */
 (function () {
   const S = window.SM;
   const num = (v, d) => { const n = Number(v); return isFinite(n) ? n : (d || 0); };
@@ -39,7 +39,11 @@
     return Number(v.toFixed(dec));
   }
 
-  /* 상품 1개 × 국가 1개 계산 */
+  /* 상품 1개 × 국가 1개 계산
+   * v1.5.0 정밀화: 예상 반품·손실률(p.returnRatePct) · 주문당 광고비(p.adCostKrw) 반영.
+   *  - 반품·손실률 r: 매출이 잡히지 않고 상품 원가(원가+국내택배+포장) · 국제배송비 · 광고비가 회수되지 않는 비율
+   *    예상 순수익 = (1−r) × 정상 순수익 − r × (상품 원가 + 국제배송비 + 광고비)
+   *  - r = 0, 광고비 = 0 이면 v1.4.2 계산과 완전히 동일합니다. */
   function calcCountry(c, settings, p) {
     const st = settings.countries[c.code] || {};
     const rate = num(st.rate, c.rate) || c.rate;
@@ -48,23 +52,27 @@
     const cost = Math.max(0, num(p.costKrw));
     const domestic = Math.max(0, num(p.domesticKrw));
     const packing = Math.max(0, num(p.packingKrw));
+    const adCost = Math.max(0, num(p.adCostKrw));
     const weightG = Math.max(1, num(p.weightG, 1));
     const m = Math.max(0, num(p.targetMarginPct)) / 100;
     const d = Math.min(Math.max(num(p.discountPct), 0), 95) / 100;
+    const returnRate = Math.min(Math.max(num(p.returnRatePct), 0), 80) / 100;
 
     const shipLocal = shipLocalFor(c.code, weightG, settings);
     const shipKrw = shipLocal * rate;
     const fixedLocal = Math.max(0, num(st.fixedLocal, c.fixedLocal));
     const fixedKrw = fixedLocal * rate;
-    const base = cost + domestic + packing + shipKrw + fixedKrw; // 총투입원가
+    const goodsCost = cost + domestic + packing;
+    const base = goodsCost + shipKrw + fixedKrw + adCost; // 총투입원가 (v1.5.0: 주문당 광고비 포함)
     const netFactor = (1 - feeRate) * (1 - withdraw);             // 매출 1원당 실제 입금 비율
 
     const res = {
       code: c.code, country: c, rate, feeRate, withdraw, shipLocal, shipKrw, fixedLocal, fixedKrw,
+      adKrw: adCost, returnRate, returnLossKrw: 0, profitNormalKrw: 0,
       base, feasible: true, reason: '',
       listLocal: 0, discLocal: 0, listKrw: 0, discKrw: 0,
       platformFee: 0, withdrawFee: 0, feeTotal: 0, feeShipTotal: 0,
-      goodsCostKrw: cost + domestic + packing,
+      goodsCostKrw: goodsCost,
       profitKrw: 0, marginPct: 0, targetProfitKrw: base * m
     };
 
@@ -88,18 +96,93 @@
     const withdrawFee = (discKrw - platformFee) * withdraw;
     const feeTotal = platformFee + withdrawFee;
     const feeShipTotal = feeTotal + shipKrw + fixedKrw;
-    const profitKrw = discKrw - feeShipTotal - (cost + domestic + packing);
+    const profitNormal = discKrw - feeShipTotal - goodsCost - adCost;
+    const returnLossKrw = returnRate * (goodsCost + shipKrw + adCost);
+    const profitKrw = (1 - returnRate) * profitNormal - returnLossKrw;
     const marginPct = discKrw > 0 ? (profitKrw / discKrw) * 100 : 0;
 
     Object.assign(res, {
       listLocal, discLocal, listKrw: listLocal * rate, discKrw,
-      platformFee, withdrawFee, feeTotal, feeShipTotal, profitKrw, marginPct
+      platformFee, withdrawFee, feeTotal, feeShipTotal,
+      profitNormalKrw: profitNormal, returnLossKrw, profitKrw, marginPct
     });
     return res;
   }
 
   function calcAll(settings, product) {
     const rows = S.COUNTRIES.map(c => calcCountry(c, settings, product));
+    let best = null;
+    rows.forEach(r => {
+      if (r.feasible && (!best || r.marginPct > best.marginPct + 1e-9 ||
+        (Math.abs(r.marginPct - best.marginPct) < 1e-9 && r.profitKrw > best.profitKrw))) best = r;
+    });
+    return { rows, best };
+  }
+
+  /* v1.5.0 — 목표 순이익률(%) → 적정 쇼피 판매가 자동 역산 (상품 1개 × 국가 1개)
+   * 순이익률(m) = 예상 순수익 ÷ 할인 판매가(S)
+   *   예상 순수익 = (1−r)·(S·netFactor − 해외배송비 − 고정비 − 광고비 − 상품원가) − r·(상품원가 + 해외배송비 + 광고비)
+   *   ⇒ S = [(1−r)·(상품원가 + 해외배송비 + 고정비 + 광고비) + r·(상품원가 + 해외배송비 + 광고비)] ÷ [(1−r)·netFactor − m]
+   * 정가 = S ÷ (1 − 할인율) 을 쇼피 가격 단위(step)로 올림한 뒤, 할인가에서 실제 달성 순이익률을 다시 계산해 돌려줍니다. */
+  function calcReverseCountry(c, settings, p, netTargetPct) {
+    const st = settings.countries[c.code] || {};
+    const rate = num(st.rate, c.rate) || c.rate;
+    const feeRate = (num(st.commission, c.commission) + num(st.transaction, c.transaction) + num(st.service, c.service)) / 100;
+    const withdraw = Math.max(0, num(settings.withdraw, S.DEFAULT_WITHDRAW)) / 100;
+    const cost = Math.max(0, num(p.costKrw));
+    const domestic = Math.max(0, num(p.domesticKrw));
+    const packing = Math.max(0, num(p.packingKrw));
+    const adCost = Math.max(0, num(p.adCostKrw));
+    const weightG = Math.max(1, num(p.weightG, 1));
+    const d = Math.min(Math.max(num(p.discountPct), 0), 95) / 100;
+    const returnRate = Math.min(Math.max(num(p.returnRatePct), 0), 80) / 100;
+    const m = Math.min(Math.max(num(netTargetPct), 0), 95) / 100;
+
+    const shipLocal = shipLocalFor(c.code, weightG, settings);
+    const shipKrw = shipLocal * rate;
+    const fixedLocal = Math.max(0, num(st.fixedLocal, c.fixedLocal));
+    const fixedKrw = fixedLocal * rate;
+    const goodsCost = cost + domestic + packing;
+    const base = goodsCost + shipKrw + fixedKrw + adCost;
+    const netFactor = (1 - feeRate) * (1 - withdraw);
+
+    const res = {
+      code: c.code, country: c, rate, feeRate, withdraw, shipLocal, shipKrw, fixedLocal, fixedKrw,
+      adKrw: adCost, returnRate, targetMarginPct: m * 100, maxMarginPct: 0,
+      feasible: true, reason: '', listLocal: 0, discLocal: 0, listKrw: 0, discKrw: 0,
+      profitKrw: 0, marginPct: 0, gapPct: 0, returnLossKrw: 0
+    };
+    if (!(netFactor > 0.05)) { res.feasible = false; res.reason = '수수료율이 너무 높습니다'; return res; }
+    if (!isFinite(base) || base <= 0) { res.feasible = false; res.reason = '원가·무게를 입력하세요'; return res; }
+    const maxMargin = (1 - returnRate) * netFactor;
+    res.maxMarginPct = maxMargin * 100;
+    const denom = maxMargin - m;
+    if (!(denom > 1e-9)) {
+      res.feasible = false;
+      res.reason = '목표 순이익률이 최대 달성 가능치(' + (maxMargin * 100).toFixed(1) + '%)를 넘습니다';
+      return res;
+    }
+    const discTargetKrw = ((1 - returnRate) * base + returnRate * (goodsCost + shipKrw + adCost)) / denom;
+    const listTargetLocal = discTargetKrw / rate / (1 - d);
+    if (!isFinite(listTargetLocal) || listTargetLocal <= 0) { res.feasible = false; res.reason = '계산 불가'; return res; }
+    const listLocal = roundUpToStep(listTargetLocal, c.step);
+    const discLocal = d > 0 ? roundUpToStep(listLocal * (1 - d), c.step) : listLocal;
+    const discKrw = discLocal * rate;
+    const platformFee = discKrw * feeRate;
+    const withdrawFee = (discKrw - platformFee) * withdraw;
+    const profitNormal = discKrw - platformFee - withdrawFee - shipKrw - fixedKrw - goodsCost - adCost;
+    const returnLossKrw = returnRate * (goodsCost + shipKrw + adCost);
+    const profitKrw = (1 - returnRate) * profitNormal - returnLossKrw;
+    const marginPct = discKrw > 0 ? (profitKrw / discKrw) * 100 : 0;
+    Object.assign(res, {
+      listLocal, discLocal, listKrw: listLocal * rate, discKrw,
+      profitKrw, marginPct, returnLossKrw, gapPct: marginPct - m * 100
+    });
+    return res;
+  }
+
+  function calcAllReverse(settings, p, netTargetPct) {
+    const rows = S.COUNTRIES.map(c => calcReverseCountry(c, settings, p, netTargetPct));
     let best = null;
     rows.forEach(r => {
       if (r.feasible && (!best || r.marginPct > best.marginPct + 1e-9 ||
@@ -235,7 +318,7 @@
   }
 
   S.calc = {
-    shipLocalFor, calcCountry, calcAll,
+    shipLocalFor, calcCountry, calcAll, calcReverseCountry, calcAllReverse,
     fmtNum, fmtKRW, fmtLocal, fmtPct,
     toCsv, downloadText, parseCsv, productsFromCsv, sampleCsv, exportRows, roundToStep, roundUpToStep
   };

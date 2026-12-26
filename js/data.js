@@ -1,7 +1,7 @@
-/* 쇼피메이트 AI v1.4.2 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 가상 모델 컷, 운영·트렌드) */
+/* 쇼피메이트 AI v1.5.0 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 가상 모델 컷, 운영·트렌드) */
 window.SM = window.SM || {};
 
-SM.VERSION = '1.4.2';
+SM.VERSION = '1.5.0';
 SM.SETTINGS_KEY = 'shopeemate.settings.v1';
 SM.GEMINI_KEY = 'shopeemate.gemini.v1';
 SM.INPUTS_KEY = 'shopeemate.inputs.v1';
@@ -12,6 +12,7 @@ SM.FX_KEY = 'shopeemate.fx.v1';
 SM.CLIENT_KEY = 'shopeemate.clientId.v1';
 SM.ONBOARD_KEY = 'shopeemate.onboarding.v1';
 SM.LAST_BACKUP_KEY = 'shopeemate.lastBackup.v1';
+SM.TEMPLATE_KEY = 'shopeemate.templates.v1'; /* v1.5.0 — AI 현지화 설명 템플릿 (최대 10개, localStorage) */
 
 /* ───── 실시간 환율 (v1.3.0) — open.er-api.com / KRW 기준, 6시간 캐시 ───── */
 SM.FX_CONFIG = {
@@ -32,7 +33,7 @@ SM.FX_CONFIG = {
 SM.AI_PROXY = {
   url: 'https://harudam-aikey-proxy.uuyt556.workers.dev',
   app: 'shopeemate',
-  version: '1.4.2',
+  version: '1.5.0',
   appToken: 'hd-ak-app-2026-1',
   timeoutMs: 26000,
   chunkSize: 4
@@ -176,7 +177,7 @@ SM.PLANS = [
     id: 'free', name: 'FREE', icon: '★', badge: null,
     desc: '무료로 핵심 도구부터 시작',
     monthly: 0, yearly: 0, period: '평생 무료',
-    features: ['8개국 마진 계산 무제한', 'CSV · XLSX(.xlsx) 내보내기', '내장 AI 현지화 체험 (하루 30회)', '썸네일 1:1 · 9:16 무료 렌더', '가상 모델 컷 합성 4종 (초상권 0원)', '5초/10초 모션 미리보기(.webm)'],
+    features: ['8개국 마진 계산 무제한 (반품·손실률 · 광고비 · 목표 순이익률 역산)', 'CSV · XLSX(.xlsx) 내보내기', '내장 AI 현지화 체험 (하루 30회) · 과장 표현 검출', '썸네일 1:1 · 9:16 무료 렌더', '가상 모델 컷 합성 4종 (초상권 0원)', '5초/10초 모션 미리보기(.webm)', '옵션 자동 변환기 · 등록 전 자동 검수 · 가격·품절 변동 비교'],
     soon: [],
     cta: '무료로 시작하기'
   },
@@ -211,6 +212,15 @@ SM.PLANS = [
 /* 정직한 기능 제공 범위 표 (요금제 섹션) */
 SM.FEATURE_MATRIX = [
   ['8개국 마진·판매가 계산 + CSV/.xlsx', '지금 제공', ''],
+  ['정밀 마진 — 반품·손실률 · 주문당 광고비 반영', '지금 제공', ''],
+  ['목표 순이익률 → 적정 쇼피 판매가 자동 역산 (8개국)', '지금 제공', ''],
+  ['URL 목록 정리 · 쿠팡/네이버/1688/알리익스프레스 빠른 검색 링크', '지금 제공', '실시간 자동 크롤링은 공식 API 승인·백엔드 서버 연동 후 2단계 예정'],
+  ['수집·업로드 상품 수익성 필터 (최소 마진율 · 최대 매입가 · 저수익 숨김)', '지금 제공', ''],
+  ['상품 옵션 자동 변환기 (한→영 표준화 · 조합 생성 · 오류 감지 · CSV)', '지금 제공', ''],
+  ['과장·허위 효능 표현 검출 · 원본 vs AI 비교 · 설명 템플릿 저장', '지금 제공', ''],
+  ['쇼피 등록 전 자동 검수 (상품명·이미지·가격·무게·옵션·위험 키워드)', '지금 제공', ''],
+  ['가격·품절 변동 비교 (이전 기준표 vs 최신 CSV Diff)', '지금 제공', ''],
+  ['쿠팡·네이버 실시간 자동 크롤링 · 쇼피 Open API 주문·재고 자동 동기화', '2단계 예정', '공식 API 승인·백엔드 서버 연동 후 지원'],
   ['실시간 환율 (open.er-api.com · 6시간 캐시)', '지금 제공', ''],
   ['내장 AI 현지화 (키리스 · 하루 30회)', '지금 제공', '유료 플랜 월 건수 확대'],
   ['내 Gemini API 키(BYO) 연결', '지금 제공', ''],

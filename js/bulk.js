@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.4.2 — 원클릭 AI 대량 소싱 파이프라인 + 반자동 소싱 AI 이미지 3종 변형 + 가상 모델 컷 공유 + 부가 서비스 카드
+/* 쇼피메이트 AI v1.5.0 — 원클릭 AI 대량 소싱 파이프라인 + 반자동 소싱 AI 이미지 3종 변형 + 가상 모델 컷 공유 + 부가 서비스 카드
  * - 입력: 줄바꿈 텍스트 / CSV 업로드 / 기존 마진 탭 상품 가져오기
  * - 실행: 1/4 상품 분석 → 2/4 8개국(선택 국가) 마진·판매가 → 3/4 현지화 카피 → 4/4 1:1 썸네일 Canvas
  * - 출력: 상품별 카드(마진 표·현지화 카피·썸네일 PNG) + 쇼피 대량등록용 CSV (UTF-8 BOM)
@@ -61,8 +61,23 @@
     const w = parseNum(parts[2]);
     const weight = isFinite(w) && w > 0 ? w : S.BULK_DEFAULTS.weightG;
     const category = catKey(parts[3] || '');
-    const features = parts.slice(4).join(',').trim();
-    return { name, costKrw: cost, weightG: weight, category, features };
+    let features = parts.slice(4).join(',').trim();
+    /* v1.5.0 — 특징 칸 안의 「마진:12%」「할인:10%」 토큰을 상품별 목표 마진율·할인율로 분리 (수익성 필터·정밀 마진용) */
+    let margin, discount;
+    const mM = features.match(/(?:목표\s*)?마진\s*[:=]?\s*(\d+(?:\.\d+)?)\s*%?/);
+    if (mM) {
+      margin = Number(mM[1]);
+      features = features.replace(mM[0], '').replace(/\s*\/\s*(?=(\/|,|$))/g, '').replace(/^[\s,]+|[\s,]+$/g, '').replace(/\s*\,\s*/g, ' / ');
+    }
+    const dM = features.match(/할인(?:율)?\s*[:=]?\s*(\d+(?:\.\d+)?)\s*%?/);
+    if (dM) {
+      discount = Number(dM[1]);
+      features = features.replace(dM[0], '').replace(/\s*\/\s*(?=(\/|,|$))/g, '').replace(/^[\s,]+|[\s,]+$/g, '').replace(/\s*\,\s*/g, ' / ');
+    }
+    const out = { name, costKrw: cost, weightG: weight, category, features };
+    if (margin !== undefined && isFinite(margin)) out.targetMarginPct = Math.min(Math.max(margin, 0), 90);
+    if (discount !== undefined && isFinite(discount)) out.discountPct = Math.min(Math.max(discount, 0), 90);
+    return out;
   }
 
   function toProduct(it) {
@@ -139,7 +154,13 @@
   }
 
   function productToLine(p) {
-    return [p.name, Math.round(p.costKrw), Math.round(p.weightG), catKo(p.category || 'other'), String(p.features || '').replace(/\n/g, ' / ')].join(', ');
+    let features = String(p.features || '').replace(/\n/g, ' / ').trim();
+    const d = S.BULK_DEFAULTS;
+    const extra = [];
+    if (p.targetMarginPct !== undefined && p.targetMarginPct !== null && Number(p.targetMarginPct) !== d.targetMarginPct) extra.push('마진:' + Number(p.targetMarginPct) + '%');
+    if (p.discountPct !== undefined && p.discountPct !== null && Number(p.discountPct) !== d.discountPct) extra.push('할인:' + Number(p.discountPct) + '%');
+    if (extra.length) features = (features ? features + ' / ' : '') + extra.join(' / ');
+    return [p.name, Math.round(p.costKrw), Math.round(p.weightG), catKo(p.category || 'other'), features].join(', ');
   }
 
   /* ───────── 상태 ───────── */
@@ -1349,6 +1370,8 @@
     adoptPhotoFromCreative, adoptSampleFromCreative, validateSemiFile,
     parseBulkText, parseBulkCsv: productsFromBulkCsv, catKey, catKo,
     bulkExportRows, renderBulkThumb,
+    /* v1.5.0 — 소싱 수집(URL 목록)·수익성 필터 모듈(js/sourcing.js)에서 공유 */
+    productToLine, selectedBulkCountries,
     getState: () => state,
     getAddonQuota: () => state.addonQuota
   };

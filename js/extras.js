@@ -10,7 +10,8 @@
   /* 백업 대상: localStorage 의 shopeemate.* 키 (Gemini 키는 보안상 제외) */
   const BACKUP_KEYS = [
     ['settings', S.SETTINGS_KEY], ['inputs', S.INPUTS_KEY], ['ops', S.OPS_KEY], ['billing', S.BILLING_KEY],
-    ['auth', S.AUTH_KEY], ['fx', S.FX_KEY], ['onboarding', S.ONBOARD_KEY], ['clientId', S.CLIENT_KEY]
+    ['auth', S.AUTH_KEY], ['fx', S.FX_KEY], ['onboarding', S.ONBOARD_KEY], ['clientId', S.CLIENT_KEY],
+    ['templates', S.TEMPLATE_KEY] /* v1.5.0 — AI 현지화 설명 템플릿 */
   ];
   let confirmCb = null;
 

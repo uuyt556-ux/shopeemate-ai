@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.3.0 — 쇼피 대량등록용 실제 .xlsx 내보내기 (SheetJS)
+/* 쇼피메이트 AI v1.5.0 — 쇼피 대량등록용 실제 .xlsx 내보내기 (SheetJS)
  * - SheetJS(xlsx.full.min.js)를 버튼을 누를 때 지연 로드 (CDN 2곳 폴백)
  * - 로드 실패 시 호출한 쪽(app.js / bulk.js)이 CSV로 자동 대체하고 안내 토스트를 띄운다
  * - 시트: 마진계산(+요약·읽기안내) / 대량등록(+읽기안내), 컬럼 너비(!cols)·숫자 서식(z)·한글 파일명 지원 */
@@ -85,8 +85,9 @@
     return toSheet(XLSX, rows, widths || [22, 100]);
   }
 
-  /* ───────── 마진 계산 엑셀 (상품 × 8개국 + 요약) ───────── */
-  async function exportMargin(products, settings) {
+  /* ───────── 마진 계산 엑셀 (상품 × 8개국 + 요약) ─────────
+   * v1.5.0: opts.filename 으로 저장 파일명 지정 가능(필터 내보내기 등), 요약 시트에 반품·손실률·광고비 열 추가 */
+  async function exportMargin(products, settings, opts) {
     const XLSX = await load();
     const list = (products && products.length) ? products : [];
     if (!list.length) throw new Error('내보낼 상품이 없습니다');
@@ -94,7 +95,7 @@
     const header = ['상품명', '원가(KRW)', '무게(g)', '국가코드', '국가', '통화', '권장정가(현지)', '할인가(현지)',
       '정가환산(KRW)', '수수료·배송비합계(KRW)', '예상순수익(KRW)', '실마진율(%)', '적용환율(1현지통화=KRW)', '요율기준'];
     const rows = [header];
-    const summary = [['상품명', '원가(KRW)', '무게(g)', '목표 마진율(%)', '할인율(%)', '최고 마진 국가', '최고 실마진율(%)', '예상 순수익(KRW)', '권장 정가(현지)']];
+    const summary = [['상품명', '원가(KRW)', '무게(g)', '목표 마진율(%)', '할인율(%)', '반품·손실률(%)', '주문당 광고비(KRW)', '최고 마진 국가', '최고 실마진율(%)', '예상 순수익(KRW)', '권장 정가(현지)']];
 
     list.forEach(function (p) {
       const cal = S.calc.calcAll(settings, p);
@@ -115,6 +116,7 @@
       const b = cal.best;
       summary.push([
         p.name, num(Math.round(p.costKrw), '#,##0'), num(Math.round(p.weightG), '#,##0'), num(p.targetMarginPct, '0.0"%"'), num(p.discountPct, '0.0"%"'),
+        num(Number(p.returnRatePct || 0), '0.0"%"'), num(Math.round(p.adCostKrw || 0), '#,##0'),
         b ? b.country.name : '—', b ? num(Number(b.marginPct.toFixed(1)), '0.0"%"') : '', b ? num(Math.round(b.profitKrw), '#,##0;[Red]-#,##0') : '',
         b ? num(Number(b.listLocal.toFixed(b.country.decimals || 0)), b.country.decimals ? '#,##0.00' : '#,##0') : ''
       ]);
@@ -122,13 +124,14 @@
 
     const wb = XLSX.utils.book_new();
     const wsMain = toSheet(XLSX, rows, [30, 11, 9, 9, 12, 8, 14, 14, 13, 18, 14, 11, 16, 20]);
-    const wsSum = toSheet(XLSX, summary, [30, 11, 9, 12, 10, 14, 14, 14, 16]);
+    const wsSum = toSheet(XLSX, summary, [30, 11, 9, 12, 10, 13, 16, 14, 14, 14, 16]);
     const wsGuide = guideSheet(XLSX, '쇼피메이트 AI v' + S.VERSION + ' — 8개국 마진 계산 엑셀', [
       ['시트 구성', '마진계산 = 상품 × 8개국 결과 / 요약 = 상품별 최고 마진 국가 / 읽기안내 = 이 시트'],
       ['환율', fxNote()],
       ['요율', '판매·거래·서비스 수수료와 SLS 국제배송비는 쇼피 공개 안내를 정리한 참고용 기본값입니다. 실제 정산 시점의 요율과 다를 수 있습니다.'],
       ['수정 방법', '앱의 ⚙ 설정에서 8개국 환율·수수료율·고정비·국제배송비를 직접 수정할 수 있습니다.'],
-      ['계산식', '총투입원가 = 원가 + 국내택배비 + 포장/기타비 + 국제배송비 + 고정비 · 할인 판매가 = 총투입원가 × (1 + 목표 마진율) ÷ [(1 − 수수료율 합계) × (1 − 인출수수료율)]'],
+      ['계산식', '총투입원가 = 원가 + 국내택배비 + 포장/기타비 + 국제배송비 + 고정비 + 주문당 광고비 · 할인 판매가 = 총투입원가 × (1 + 목표 마진율) ÷ [(1 − 수수료율 합계) × (1 − 인출수수료율)]'],
+      ['반품·손실률 · 광고비 (v1.5.0)', '예상 순수익 = (1 − 반품·손실률) × 정상 순수익 − 반품·손실률 × (상품 원가 + 국제배송비 + 광고비). 반품·손실률 0% · 광고비 0원이면 기존 계산과 같습니다.'],
       ['주의', '이 파일은 쇼피 참고용 계산 자료이며, 실제 판매가·정산 금액을 보장하지 않습니다.']
     ]);
     XLSX.utils.book_append_sheet(wb, wsMain, '마진계산');
@@ -136,7 +139,7 @@
     XLSX.utils.book_append_sheet(wb, wsGuide, '읽기안내');
 
     const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-    const filename = 'shopeemate-shopee-reference-v' + S.VERSION + '.xlsx';
+    const filename = (opts && opts.filename) ? opts.filename : ('shopeemate-shopee-reference-v' + S.VERSION + '.xlsx');
     downloadBlob(new Blob([out], { type: MIME }), filename);
     return { file: filename, rows: rows.length - 1, products: list.length, sheets: wb.SheetNames.slice() };
   }

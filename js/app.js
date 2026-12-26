@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.3.0 — 앱 로직 (탭, 마진 계산기, CSV·XLSX, 실시간 환율, 현지화, 크리에이터, 설정, 모달, 대량 소싱, 운영·트렌드 연동) */
+/* 쇼피메이트 AI v1.5.0 — 앱 로직 (탭, 마진 계산기, CSV·XLSX, 실시간 환율, 현지화, 크리에이터, 설정, 모달, 대량 소싱, 운영·트렌드 연동) */
 (function () {
   const S = window.SM;
   const C = S.calc;
@@ -16,6 +16,8 @@
   let toastTimer = null;
   let billing = 'yearly';      // 'monthly' | 'yearly' (기본: 연간 15% 할인)
   let fxInfo = null;           // S.fx.info() — 실시간 환율 상태
+  let currentReverse = null;   // v1.5.0 — 목표 순이익률 역산 결과 { product, target, rows, best }
+  let lastLocInput = null;     // v1.5.0 — 원본 vs AI 비교 · 과장 표현 검출용 마지막 현지화 입력
 
   function loadBilling() {
     try { const v = localStorage.getItem(S.BILLING_KEY); if (v === 'monthly' || v === 'yearly') return v; } catch (e) { /* ignore */ }
@@ -220,18 +222,37 @@
     $$('[data-tab-link]').forEach(a => a.addEventListener('click', () => switchTab(a.getAttribute('data-tab-link'))));
   }
 
+  /* ───────── 자동화 도구 서브탭 (v1.5.0 · 옵션 변환기 / 등록 전 검수 / 가격·품절 변동 비교) ───────── */
+  function switchSubtab(name) {
+    const btns = $$('.subtab-btn');
+    if (!btns.some(b => b.dataset.subtab === name)) return;
+    btns.forEach(b => {
+      const on = b.dataset.subtab === name;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      const panel = $('subpanel-' + b.dataset.subtab);
+      if (panel) { panel.hidden = !on; panel.classList.toggle('is-active', on); }
+    });
+  }
+  function bindSubtabs() {
+    $$('.subtab-btn').forEach(b => b.addEventListener('click', () => switchSubtab(b.dataset.subtab)));
+  }
+
   /* ───────── 마진 계산기 ───────── */
   const PRODUCT_FIELDS = [
     ['inName', 'name', 'text'], ['inCost', 'costKrw', 'num'], ['inWeight', 'weightG', 'num'],
     ['inDomestic', 'domesticKrw', 'num'], ['inPacking', 'packingKrw', 'num'],
-    ['inMargin', 'targetMarginPct', 'num'], ['inDiscount', 'discountPct', 'num']
+    ['inMargin', 'targetMarginPct', 'num'], ['inDiscount', 'discountPct', 'num'],
+    ['inReturnRate', 'returnRatePct', 'num'], ['inAdCost', 'adCostKrw', 'num'] /* v1.5.0 — 반품·손실률 · 주문당 광고비 */
   ];
   function readProduct() {
     const p = {
       name: $('inName').value.trim(),
       costKrw: num($('inCost').value), weightG: num($('inWeight').value),
       domesticKrw: num($('inDomestic').value), packingKrw: num($('inPacking').value),
-      targetMarginPct: num($('inMargin').value), discountPct: num($('inDiscount').value)
+      targetMarginPct: num($('inMargin').value), discountPct: num($('inDiscount').value),
+      returnRatePct: Math.min(Math.max(num($('inReturnRate') ? $('inReturnRate').value : 0), 0), 80),
+      adCostKrw: Math.max(0, num($('inAdCost') ? $('inAdCost').value : 0))
     };
     return p;
   }
@@ -239,9 +260,12 @@
     $('inName').value = p.name; $('inCost').value = p.costKrw; $('inWeight').value = p.weightG;
     $('inDomestic').value = p.domesticKrw; $('inPacking').value = p.packingKrw;
     $('inMargin').value = p.targetMarginPct; $('inDiscount').value = p.discountPct;
+    /* v1.5.0 — 반품·손실률·광고비는 값이 전달된 경우에만 바꾼다 (다른 탭에서 보낸 상품에는 없음 → 현재 값 유지) */
+    if ($('inReturnRate') && p.returnRatePct !== undefined && p.returnRatePct !== null) $('inReturnRate').value = p.returnRatePct;
+    if ($('inAdCost') && p.adCostKrw !== undefined && p.adCostKrw !== null) $('inAdCost').value = p.adCostKrw;
   }
   function saveInputs() {
-    try { localStorage.setItem(S.INPUTS_KEY, JSON.stringify(readProduct())); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(S.INPUTS_KEY, JSON.stringify(Object.assign(readProduct(), { netTargetPct: num($('inNetTarget') ? $('inNetTarget').value : 0) }))); } catch (e) { /* ignore */ }
   }
   function restoreInputs() {
     try {
@@ -251,8 +275,10 @@
       if (p && typeof p.name === 'string' && isFinite(Number(p.costKrw))) setProduct({
         name: p.name, costKrw: Number(p.costKrw) || 0, weightG: Number(p.weightG) || 1,
         domesticKrw: Number(p.domesticKrw) || 0, packingKrw: Number(p.packingKrw) || 0,
-        targetMarginPct: Number(p.targetMarginPct) || 0, discountPct: Number(p.discountPct) || 0
+        targetMarginPct: Number(p.targetMarginPct) || 0, discountPct: Number(p.discountPct) || 0,
+        returnRatePct: Number(p.returnRatePct) || 0, adCostKrw: Number(p.adCostKrw) || 0
       });
+      if ($('inNetTarget') && p.netTargetPct !== undefined && p.netTargetPct !== null && isFinite(Number(p.netTargetPct))) $('inNetTarget').value = Number(p.netTargetPct);
     } catch (e) { /* ignore */ }
   }
 
@@ -260,7 +286,9 @@
     const c = r.country;
     const isBest = best && best.code === r.code;
     const neg = r.profitKrw < 0;
-    const tip = 'SLS 배송비 ' + C.fmtKRW(r.shipKrw) + ' · 고정비 ' + C.fmtKRW(r.fixedKrw) + ' · 수수료율 ' + (r.feeRate * 100).toFixed(2) + '% (인출 ' + (r.withdraw * 100).toFixed(1) + '% 별도) · 적용 환율 ' + C.fmtNum(r.rate, r.rate < 1 ? 5 : 2) + '원';
+    const retTxt = r.returnRate > 0 ? ' · 반품·손실률 ' + (r.returnRate * 100).toFixed(1) + '% (예상 손실 -' + C.fmtKRW(r.returnLossKrw) + ')' : '';
+    const adTxt = r.adKrw > 0 ? ' · 광고비 ' + C.fmtKRW(r.adKrw) : '';
+    const tip = 'SLS 배송비 ' + C.fmtKRW(r.shipKrw) + ' · 고정비 ' + C.fmtKRW(r.fixedKrw) + ' · 수수료율 ' + (r.feeRate * 100).toFixed(2) + '% (인출 ' + (r.withdraw * 100).toFixed(1) + '% 별도) · 적용 환율 ' + C.fmtNum(r.rate, r.rate < 1 ? 5 : 2) + '원' + adTxt + retTxt;
     return '<tr class="' + (isBest ? 'best' : '') + (r.feasible ? '' : ' infeasible') + '" data-code="' + r.code + '" title="' + esc(tip) + '">' +
       '<td><span class="flag">' + c.flag + '</span> <strong>' + c.name + '</strong> <span class="ccy">' + c.currency + '</span>' +
       (isBest ? ' <span class="row-badge">🏆 최고 마진</span>' : '') + '</td>' +
@@ -301,7 +329,9 @@
       ['inDomestic', !(p.domesticKrw >= 0), '국내택배비는 0원 이상이어야 합니다'],
       ['inPacking', !(p.packingKrw >= 0), '포장/기타비는 0원 이상이어야 합니다'],
       ['inMargin', !(p.targetMarginPct >= 0 && p.targetMarginPct <= 90), '목표 마진율은 0~90% 범위여야 합니다'],
-      ['inDiscount', !(p.discountPct >= 0 && p.discountPct <= 90), '할인율은 0~90% 범위여야 합니다']
+      ['inDiscount', !(p.discountPct >= 0 && p.discountPct <= 90), '할인율은 0~90% 범위여야 합니다'],
+      ['inReturnRate', !(p.returnRatePct >= 0 && p.returnRatePct <= 80), '예상 반품·손실률은 0~80% 범위여야 합니다'],
+      ['inAdCost', !(p.adCostKrw >= 0), '주문당 광고비는 0원 이상이어야 합니다']
     ];
     checks.forEach(([id, bad, msg]) => {
       const el = $(id); if (!el) return;
@@ -335,9 +365,55 @@
     } else {
       $('bestBadge').textContent = '목표 마진 달성 불가';
     }
-    $('resultSub').textContent = (p.name || '상품') + ' · 원가 ' + C.fmtKRW(p.costKrw) + ' · 무게 ' + C.fmtNum(p.weightG) + 'g · 목표 마진 ' + C.fmtNum(p.targetMarginPct, 1) + '% · 할인 ' + C.fmtNum(p.discountPct, 1) + '%';
+    $('resultSub').textContent = (p.name || '상품') + ' · 원가 ' + C.fmtKRW(p.costKrw) + ' · 무게 ' + C.fmtNum(p.weightG) + 'g · 목표 마진 ' + C.fmtNum(p.targetMarginPct, 1) + '% · 할인 ' + C.fmtNum(p.discountPct, 1) + '%' +
+      (p.returnRatePct ? ' · 반품·손실 ' + C.fmtNum(p.returnRatePct, 1) + '%' : '') + (p.adCostKrw ? ' · 광고비 ' + C.fmtKRW(p.adCostKrw) : '');
     saveInputs();
     if (batch) renderBatch();
+    renderReverse();
+  }
+
+  /* v1.5.0 — 목표 순이익률(%) → 적정 쇼피 판매가 자동 역산 (실시간 + 버튼) */
+  function reverseRowHtml(r, best) {
+    const c = r.country;
+    const isBest = best && best.code === r.code;
+    if (!r.feasible) {
+      return '<tr class="infeasible" data-code="' + r.code + '"><td><span class="flag">' + c.flag + '</span> <strong>' + c.name + '</strong> <span class="ccy">' + c.currency + '</span></td>' +
+        '<td colspan="5" class="muted">역산 불가 — ' + esc(r.reason) + '</td></tr>';
+    }
+    return '<tr class="' + (isBest ? 'best' : '') + '" data-code="' + r.code + '">' +
+      '<td><span class="flag">' + c.flag + '</span> <strong>' + c.name + '</strong> <span class="ccy">' + c.currency + '</span>' +
+      (isBest ? ' <span class="row-badge">🎯 최고 달성</span>' : '') + '</td>' +
+      '<td class="num strong">' + C.fmtLocal(r.listLocal, c) + '</td>' +
+      '<td class="num">' + C.fmtLocal(r.discLocal, c) + '</td>' +
+      '<td class="num">' + C.fmtKRW(r.listKrw) + '</td>' +
+      '<td class="num strong' + (r.profitKrw < 0 ? ' neg' : '') + '">' + C.fmtKRW(r.profitKrw) + '</td>' +
+      '<td class="num"><span class="margin-chip' + (isBest ? ' is-best' : '') + '">' + C.fmtPct(r.marginPct) + '</span> <small class="rev-gap">목표 ' + C.fmtPct(r.targetMarginPct, 1) + ' 대비 ' + (r.gapPct >= 0 ? '+' : '') + r.gapPct.toFixed(1) + '%p</small></td>' +
+      '</tr>';
+  }
+  function renderReverse() {
+    if (!$('reverseTbody')) return;
+    const p = readProduct();
+    const targetEl = $('inNetTarget');
+    const raw = targetEl ? num(targetEl.value, 0) : 0;
+    if (targetEl) {
+      const bad = raw < 0 || raw > 90;
+      targetEl.classList.toggle('is-invalid', bad);
+      if (bad) targetEl.setAttribute('aria-invalid', 'true'); else targetEl.removeAttribute('aria-invalid');
+    }
+    const tgt = Math.min(Math.max(raw, 0), 90);
+    const { rows, best } = C.calcAllReverse(settings, p, tgt);
+    currentReverse = { product: p, target: tgt, rows, best };
+    $('reverseTbody').innerHTML = rows.map(r => reverseRowHtml(r, best)).join('');
+    const okN = rows.filter(r => r.feasible).length;
+    const sub = $('reverseSub');
+    if (sub) {
+      if (!(tgt > 0)) {
+        sub.textContent = (p.name || '상품') + ' · 목표 순이익률을 입력하면 8개국 적정 판매가를 실시간으로 역산합니다 (0% = 손익분기 판매가).';
+      } else {
+        sub.textContent = (p.name || '상품') + ' · 목표 순이익률 ' + C.fmtNum(tgt, 1) + '% · 반품·손실률 ' + C.fmtNum(p.returnRatePct || 0, 1) + '% · 광고비 ' + C.fmtKRW(p.adCostKrw || 0) + ' 반영 · ' +
+          rows.length + '개국 중 ' + okN + '개국 역산 가능' + (best ? ' · 최고 ' + best.country.name + ' ' + C.fmtPct(best.marginPct) + ' (예상 순수익 ' + C.fmtKRW(best.profitKrw) + ')' : ' · 목표 순이익률이 너무 높습니다');
+      }
+    }
   }
 
   function bindMargin() {
@@ -347,6 +423,21 @@
       el.addEventListener('change', renderMargin);
     });
     $('btnLoadDefault').addEventListener('click', () => { setProduct(S.DEFAULT_PRODUCT); renderMargin(); toast('예시 상품을 불러왔습니다'); });
+    /* v1.5.0 — 목표 순이익률 실시간 역산 + 「적정 판매가 역산」 버튼 */
+    if ($('inNetTarget')) {
+      $('inNetTarget').addEventListener('input', renderReverse);
+      $('inNetTarget').addEventListener('change', renderReverse);
+    }
+    if ($('btnReverseCalc')) $('btnReverseCalc').addEventListener('click', () => {
+      renderReverse();
+      const rr = currentReverse;
+      if (!rr) return;
+      const okN = rr.rows.filter(r => r.feasible).length;
+      if (!okN) { toast('목표 순이익률로 역산할 수 있는 국가가 없습니다 — 수수료·반품률 대비 목표가 너무 높습니다', 3600); return; }
+      toast('목표 순이익률 ' + C.fmtNum(rr.target, 1) + '% 기준 8개국 중 ' + okN + '개국 적정 판매가를 역산했습니다' + (rr.best ? ' · 최고 ' + rr.best.country.name + ' ' + C.fmtPct(rr.best.marginPct) : ''), 3600);
+      const card = $('reverseCard');
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   }
 
   /* ───────── CSV ───────── */
@@ -473,17 +564,36 @@
     }
   }
 
-  function renderLocResults(results, mode) {
+  function renderLocResults(results, mode, input) {
     const wrap = $('locResults');
     locResults = {};
-    if (!results.length) { wrap.innerHTML = '<div class="empty"><strong>선택한 국가가 없습니다.</strong><p>타깃 국가를 1개 이상 선택하세요.</p></div>'; return; }
+    if (input) lastLocInput = input;
+    if (!results.length) {
+      wrap.innerHTML = '<div class="empty"><strong>선택한 국가가 없습니다.</strong><p>타깃 국가를 1개 이상 선택하세요.</p></div>';
+      if (S.copyguard && S.copyguard.clearCompare) S.copyguard.clearCompare();
+      return;
+    }
+    const guard = (S.copyguard && S.copyguard.scan) ? S.copyguard : null;
+    let totalWarn = 0;
     wrap.innerHTML = results.map(r => {
       locResults[r.code] = r;
+      /* v1.5.0 — 과장·허위 효능 표현 자동 검출 (원본에 없던 표현만 경고) */
+      const warn = guard ? guard.scan(lastLocInput || {}, r) : [];
+      r.warnings = warn;
+      totalWarn += warn.length;
       const srcPill = r.source === 'gemini'
         ? '<span class="pill pill-blue">내 Gemini 키 생성' + (r.model ? ' · ' + esc(r.model) : '') + '</span>'
         : (r.source === 'proxy'
           ? '<span class="pill pill-blue">내장 AI 생성' + (r.model ? ' · ' + esc(r.model) : '') + '</span>'
           : '<span class="pill pill-gray">템플릿 즉시 생성</span>');
+      const warnPill = warn.length
+        ? '<span class="pill pill-warn" title="원본(한국어 입력)에 없던 과장·허위 효능 표현이 감지되었습니다">⚠ 주의 표현 ' + warn.length + '</span>'
+        : '';
+      const warnBlock = warn.length
+        ? '<div class="hype-box"><strong>⚠ 과장·허위 효능 주의 표현 (' + warn.length + ')</strong><div class="hype-list">' +
+            warn.map(w => '<span class="hype-chip" title="' + esc(w.reason) + '">' + esc(w.label) + ' · ' + esc(w.reason) + ' <em>' + esc(w.matched) + '</em></span>').join('') +
+          '</div><p class="hype-note">원본(한국어 입력)에는 없는데 AI 생성문에 새로 들어간 표현입니다 — ' + esc(warn.map(w => w.where.join('/')).join(', ')) + '. 게시 전에 사실과 맞는지 확인하고 필요하면 빼 주세요.</p></div>'
+        : '';
       const stat = r.source === 'template' && r.stats
         ? '<p class="loc-note">템플릿 매칭: 소구점 ' + r.stats.matchedLines + '/' + r.stats.totalLines + '줄' + (r.stats.matchedNoun ? ' · 상품명 사전 매칭' : ' · 상품명은 카테고리 기본 명칭 사용') +
           (r.stats.matchedLines < r.stats.totalLines ? ' — 사전에 없는 문장은 내장 AI·Gemini 모드에서 정확히 번역됩니다.' : ' (키워드 사전 기준)') + '</p>'
@@ -492,13 +602,16 @@
           : (r.source === 'proxy' ? '<p class="loc-note">내장 AI(키리스)로 생성 · Cloudflare Workers 중계를 거쳐 Google Gemini API 호출 · 별도 API 키 불필요</p>' : ''));
       return '<article class="loc-card" data-code="' + r.code + '">' +
         '<header class="loc-head"><div class="loc-title"><span class="flag">' + r.flag + '</span><strong>' + r.name + '</strong><span class="loc-lang">' + esc(r.langLabel) + '</span></div>' +
-        '<div class="loc-tools">' + srcPill + '<button class="btn btn-outline btn-xs" data-copy-all="' + r.code + '" type="button">📋 전체 복사</button></div></header>' +
+        '<div class="loc-tools">' + srcPill + warnPill + '<button class="btn btn-outline btn-xs" data-copy-all="' + r.code + '" type="button">📋 전체 복사</button></div></header>' +
+        warnBlock +
         '<div class="loc-block"><div class="loc-label"><span>SEO 상품명</span><button class="copy-btn" data-copy="' + r.code + '|seo" type="button">📋 복사</button></div><p class="loc-seo">' + esc(r.seoTitle) + '</p></div>' +
         '<div class="loc-block"><div class="loc-label"><span>핵심 포인트 5줄</span><button class="copy-btn" data-copy="' + r.code + '|points" type="button">📋 복사</button></div><ul class="loc-points">' + r.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul></div>' +
         '<div class="loc-block"><div class="loc-label"><span>상세 설명</span><button class="copy-btn" data-copy="' + r.code + '|desc" type="button">📋 복사</button></div><p class="loc-desc">' + esc(r.description) + '</p></div>' +
         '<div class="loc-block"><div class="loc-label"><span>해시태그</span><button class="copy-btn" data-copy="' + r.code + '|tags" type="button">📋 복사</button></div><div class="loc-tags">' + r.hashtags.map(t => '<span>' + esc(t) + '</span>').join('') + '</div></div>' +
         stat + '</article>';
     }).join('');
+    /* v1.5.0 — 원본 vs AI 생성 비교 패널 + 주의 표현 요약 */
+    if (guard && guard.renderCompare) guard.renderCompare(lastLocInput || {}, results, totalWarn);
   }
 
   function locTextFor(code, field) {
@@ -525,7 +638,7 @@
     $('locSub').textContent = codes.length + '개국 현지화 카피를 생성하고 있어요…';
     try {
       const out = await S.ai.generate(input, codes);
-      renderLocResults(out.results);
+      renderLocResults(out.results, out.engine, input);
       updateModeUI();
       const labels = { byo: '내 Gemini 키(BYO) 생성', proxy: '내장 AI 생성', template: '템플릿 생성' };
       const model = out.model ? ' · ' + out.model : '';
@@ -549,7 +662,7 @@
       }
     } catch (err) {
       const results = S.localize.generateTemplates(input, codes);
-      renderLocResults(results);
+      renderLocResults(results, 'template', input);
       errBox.hidden = false;
       errBox.innerHTML = '<strong>현지화 생성 중 오류</strong><pre>' + esc(err && err.message ? err.message : String(err)) + '</pre><span>템플릿 결과로 대체했습니다.</span>';
       $('locSub').textContent = codes.length + '개국 · 오류 → 템플릿 결과로 대체';
@@ -976,8 +1089,13 @@
     gemini = loadGemini();
     billing = loadBilling();
     restoreInputs();
-    bindTabs(); bindModal(); bindMargin(); bindCsv(); bindLocalize(); bindCreative(); bindPricing(); bindSettings(); bindBrandTop(); bindMobileNav();
+    bindTabs(); bindSubtabs(); bindModal(); bindMargin(); bindCsv(); bindLocalize(); bindCreative(); bindPricing(); bindSettings(); bindBrandTop(); bindMobileNav();
     if (S.bulk) S.bulk.init();
+    if (S.sourcing) S.sourcing.init();   /* v1.5.0 — URL 목록 · 통합 빠른 검색 · 수익성 필터 */
+    if (S.copyguard) S.copyguard.init();  /* v1.5.0 — 원본 vs AI 비교 · 과장 표현 검출 · 설명 템플릿 */
+    if (S.options) S.options.init();      /* v1.5.0 — 상품 옵션 자동 변환기 */
+    if (S.preflight) S.preflight.init();  /* v1.5.0 — 등록 전 자동 검수 */
+    if (S.diffcheck) S.diffcheck.init();  /* v1.5.0 — 가격·품절 변동 비교 */
     renderPlans();
     renderFeatureMatrix();
     renderMargin();
@@ -996,8 +1114,9 @@
   }
 
   S.app = {
-    switchTab, renderMargin, renderCreative, openModal, closeModal, toast, copyText, sendToMargin,
-    getState: () => ({ settings, gemini, current, batch, billing }),
+    switchTab, switchSubtab, renderMargin, renderCreative, openModal, closeModal, toast, copyText, sendToMargin,
+    renderLocResults, renderReverse,
+    getState: () => ({ settings, gemini, current, batch, billing, reverse: currentReverse, lastLocInput }),
     openSettings: openSettingsModal,
     updateModeUI, renderFxUI, refreshFx, applyFxRates,
     getFxInfo: () => fxInfo

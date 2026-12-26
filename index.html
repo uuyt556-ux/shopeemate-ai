@@ -6,9 +6,9 @@
   <meta name="color-scheme" content="light only">
   <meta name="theme-color" content="#ffffff">
   <title>쇼피메이트 AI — 8개국 마진 계산 · AI 현지화 · 숏폼 썸네일 · 원클릭 대량 소싱 · 운영·트렌드</title>
-  <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기(실시간 환율·CSV·엑셀 .xlsx), 내장 AI 현지화 상품명·상세 카피(키리스), 10초 숏폼·썸네일·모션 영상(.webm), 가상 모델 컷(초상권 0원) 4종 합성, 원클릭 AI 대량 소싱, BUSINESS 운영·트렌드. 포트원(PortOne V2) + KG이니시스 정기결제·구독 관리 연동(v1.4.2).">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.4.2">
-  <link rel="stylesheet" href="css/styles.css?v=1.4.2">
+  <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기(실시간 환율·CSV·엑셀 .xlsx), 내장 AI 현지화 상품명·상세 카피(키리스), 10초 숏폼·썸네일·모션 영상(.webm), 가상 모델 컷(초상권 0원) 4종 합성, 원클릭 AI 대량 소싱, BUSINESS 운영·트렌드. 포트원(PortOne V2) + KG이니시스 정기결제·구독 관리 연동(v1.5.0).">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.5.0">
+  <link rel="stylesheet" href="css/styles.css?v=1.5.0">
   <script>
     /* v1.4.1 — #login 해시로 진입하면 스플래시 인트로를 건너뛰고 로그인 화면을 바로 표시 */
     if (location.hash === '#login') document.documentElement.className += ' auth-hash';
@@ -72,6 +72,7 @@
       <a href="#workspace" data-tab-link="localize">✨ AI 현지화</a>
       <a href="#workspace" data-tab-link="creative">🎬 숏폼·썸네일</a>
       <a href="#workspace" data-tab-link="bulk">⚡ 원클릭 대량 소싱</a>
+      <a href="#workspace" data-tab-link="tools">🛠 자동화 도구</a>
       <a href="#workspace" data-tab-link="ops">📊 운영·트렌드</a>
       <a href="#pricing">💳 요금제</a>
       <a href="#faq">❓ FAQ</a>
@@ -100,6 +101,7 @@
           <span role="listitem">✅ 1:1 썸네일 · 9:16 숏폼 카드 무료 렌더</span>
           <span role="listitem">⚡ <strong>원클릭 AI 대량 소싱</strong> — 5상품 한 번에 마진·현지화·썸네일·CSV/.xlsx</span>
           <span role="listitem">📊 <strong>운영·트렌드</strong> — 통합 대시보드·매입가·캠페인·부스팅·플래시딜·AI 트렌드</span>
+          <span role="listitem">🛠 <strong>자동화 도구</strong> — 반품·손실률 정밀 마진 + 판매가 역산 · 옵션 자동 변환 · 등록 전 자동 검수 · 가격·품절 변동 비교</span>
           <span role="listitem">🎬 10초 모션 영상 미리보기(.webm) 무료 · AI 상품 비디오 부가 서비스</span>
           <span role="listitem">✅ 내 Gemini API 키(BYO) 고급 설정 지원 · 내 PC·휴대폰에서 바로 실행</span>
         </div>
@@ -108,7 +110,7 @@
           <button class="btn btn-outline btn-lg" id="btnHeroPricing" type="button">요금제 보기</button>
           <button class="btn btn-ghost btn-lg hero-guide-btn" id="btnGuideAgain" type="button">🚀 3단계 빠른 시작 가이드</button>
         </div>
-        <p class="hero-meta">v1.4.2 · 실시간 환율 반영 · 요율은 <strong>참고용 기본값</strong>(직접 수정 가능) · 결제 <strong>포트원 + KG이니시스</strong> (PG 심사·키 등록 대기)</p>
+        <p class="hero-meta">v1.5.0 · 실시간 환율 반영 · 요율은 <strong>참고용 기본값</strong>(직접 수정 가능) · 결제 <strong>포트원 + KG이니시스</strong> (PG 심사·키 등록 대기)</p>
       </div>
     </section>
 
@@ -117,8 +119,8 @@
       <div class="container">
         <div class="section-head center">
           <span class="eyebrow">WORKSPACE</span>
-          <h2>셀러가 매일 쓰는 도구 5가지</h2>
-          <p>마진 계산 → AI 현지화 → 썸네일·숏폼·모션 영상 → 원클릭 대량 소싱 → 운영·트렌드까지, 탭 하나로 이어서 처리하세요.</p>
+          <h2>셀러가 매일 쓰는 도구 6가지</h2>
+          <p>마진 계산 → AI 현지화 → 썸네일·숏폼·모션 영상 → 원클릭 대량 소싱 → 자동화 도구(옵션·검수·변동 비교) → 운영·트렌드까지, 탭 하나로 이어서 처리하세요.</p>
         </div>
 
         <div class="tabbar" role="tablist" aria-label="쇼피메이트 AI 도구">
@@ -137,6 +139,10 @@
           <button class="tab-btn" role="tab" id="tab-bulk" aria-controls="panel-bulk" aria-selected="false" data-tab="bulk" type="button">
             <span class="tab-ico">⚡</span>
             <span class="tab-txt"><strong>원클릭 대량 소싱</strong><small>AI 이미지·현지화·CSV</small></span>
+          </button>
+          <button class="tab-btn" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false" data-tab="tools" type="button">
+            <span class="tab-ico">🛠</span>
+            <span class="tab-txt"><strong>자동화 도구</strong><small>옵션·검수·변동 비교</small></span>
           </button>
           <button class="tab-btn" role="tab" id="tab-ops" aria-controls="panel-ops" aria-selected="false" data-tab="ops" type="button">
             <span class="tab-ico">📊</span>
@@ -174,9 +180,15 @@
                 <label class="field"><span>할인율 (%)</span>
                   <input id="inDiscount" type="number" inputmode="decimal" min="0" max="90" step="1" value="15">
                 </label>
+                <label class="field"><span>예상 반품·손실률 (%) <em class="field-em">v1.5.0</em></span>
+                  <input id="inReturnRate" type="number" inputmode="decimal" min="0" max="80" step="0.5" value="0">
+                </label>
+                <label class="field"><span>주문당 광고비 (KRW) <em class="field-em">v1.5.0</em></span>
+                  <input id="inAdCost" type="number" inputmode="numeric" min="0" step="100" value="0">
+                </label>
               </div>
               <p class="form-warn" id="marginWarn" role="alert" hidden></p>
-              <p class="hint">목표 마진율은 <strong>총원가(원가 + 국내택배 + 포장 + 해외배송비 + 고정비) 대비 목표 이익률</strong>입니다. 수수료를 뺀 실제 매출 대비 마진(실마진율)은 국가별 수수료율에 따라 달라집니다.</p>
+              <p class="hint">목표 마진율은 <strong>총원가(원가 + 국내택배 + 포장 + 해외배송비 + 고정비 + 광고비) 대비 목표 이익률</strong>입니다. 수수료를 뺀 실제 매출 대비 마진(실마진율)은 국가별 수수료율에 따라 달라집니다. <b>예상 반품·손실률</b>은 “매출이 잡히지 않고 상품 원가·국제배송비·광고비가 회수되지 않는 비율”로 가정해 예상 순수익에 반영합니다(기본 0% = v1.4 이전과 동일).</p>
               <div class="form-actions">
                 <button class="btn btn-outline btn-sm" id="btnLoadDefault" type="button">↺ 예시 상품 불러오기</button>
                 <button class="btn btn-ghost btn-sm" id="btnOpenSettings1" type="button">⚙ 환율·수수료 설정</button>
@@ -217,6 +229,39 @@
               </div>
               <p class="rate-note" id="rateNote">참고용 기본값 (최신 쇼피 공식 요율과 다를 수 있음 · 직접 수정 가능) · <span id="rateNoteText">기본 환율 기준 2026-12-23</span> · <button class="link-btn" id="btnOpenSettings2" type="button">요율 직접 수정</button></p>
             </div>
+          </div>
+
+          <!-- v1.5.0 — 목표 순이익률 → 적정 쇼피 판매가 자동 역산 -->
+          <div class="card reverse-card" id="reverseCard">
+            <div class="card-head row">
+              <div>
+                <h3>🎯 목표 순이익률 → 적정 쇼피 판매가 자동 역산 <span class="vm-ai-badge" style="vertical-align:middle;margin-left:6px">v1.5.0 정밀화</span></h3>
+                <p>예상 반품·손실률, 수수료(판매·거래·서비스·인출), 국제배송비, 고정비, 할인율, 주문당 광고비를 <b>모두 반영</b>해 목표 <b>순이익률(할인 판매가 대비)</b>을 만드는 8개국 적정 판매가를 거꾸로 계산합니다. 값을 바꾸면 실시간으로 다시 계산됩니다.</p>
+              </div>
+              <div class="reverse-ctrl">
+                <label class="field field-inline"><span>목표 순이익률 (%)</span>
+                  <input id="inNetTarget" type="number" inputmode="decimal" min="0" max="90" step="0.5" value="15">
+                </label>
+                <button class="btn btn-primary btn-sm" id="btnReverseCalc" type="button">🎯 적정 판매가 역산</button>
+              </div>
+            </div>
+            <p class="result-sub" id="reverseSub">—</p>
+            <div class="table-wrap">
+              <table class="data-table reverse-table" id="reverseTable">
+                <thead>
+                  <tr>
+                    <th>국가</th>
+                    <th class="num">적정 정가<small>현지 통화</small></th>
+                    <th class="num">할인가<small>현지 통화</small></th>
+                    <th class="num">정가 환산<small>KRW</small></th>
+                    <th class="num">예상 순수익<small>KRW</small></th>
+                    <th class="num">달성 순이익률<small>할인가 대비</small></th>
+                  </tr>
+                </thead>
+                <tbody id="reverseTbody"></tbody>
+              </table>
+            </div>
+            <p class="hint">※ <b>할인 판매가</b>에서 목표 순이익률을 맞추도록 정가를 역산하고 쇼피 가격 단위(step)에 맞춰 <b>올림</b>합니다(반올림 후 달성 순이익률은 목표 이상). 반품·손실률 0% · 광고비 0원이면 예상 순수익 = 할인가 − 수수료(판매·거래·서비스·인출) − 국제배송비 − 고정비 − 상품 원가입니다.</p>
           </div>
 
           <div class="card csv-card">
@@ -279,6 +324,24 @@
                 <button class="chip-btn" data-loc-sample="1" type="button">🧖‍♀️ 마스크팩</button>
                 <button class="chip-btn" data-loc-sample="2" type="button">🏕️ 캠핑 랜턴</button>
               </div>
+              <!-- v1.5.0 — 설명 템플릿 저장/불러오기 (localStorage · 최대 10개) -->
+              <div class="tpl-box" id="tplBox">
+                <div class="tpl-head"><strong>📝 설명 템플릿</strong><span class="tpl-count" id="tplCount">저장 0 / 10</span></div>
+                <p class="tpl-desc">자주 쓰는 <b>핵심 특징/소구점 + 카테고리</b>를 이 브라우저에 최대 10개까지 저장해 새 상품에 그대로 불러옵니다.</p>
+                <div class="tpl-row">
+                  <label class="field"><span>템플릿 이름 (선택)</span>
+                    <input id="tplName" type="text" maxlength="40" placeholder="예: 무농약 과일 기본 문구" autocomplete="off">
+                  </label>
+                  <label class="field"><span>저장된 템플릿</span>
+                    <select id="tplSelect" aria-label="저장된 설명 템플릿"></select>
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-outline btn-sm" id="btnTplSave" type="button">💾 현재 소구점 저장</button>
+                  <button class="btn btn-outline btn-sm" id="btnTplLoad" type="button">📂 불러오기</button>
+                  <button class="btn btn-ghost btn-sm" id="btnTplDelete" type="button">🗑 삭제</button>
+                </div>
+              </div>
               <div class="mode-bar">
                 <span class="mode-dot" id="modeDot"></span>
                 <span id="modeText">AI 생성 모드: 내장 AI (키리스 · 별도 API 키 불필요 · 하루 30회)</span>
@@ -293,6 +356,12 @@
                 <span class="pill pill-blue" id="locModeBadge">내장 AI (키리스)</span>
               </div>
               <div id="locError" class="error-box" hidden></div>
+              <!-- v1.5.0 — 원본(한국어 입력) vs AI 생성 문구 비교 + 과장·허위 효능 표현 자동 검출 -->
+              <div class="loc-compare-bar" id="locCompareBar" hidden>
+                <button class="btn btn-outline btn-sm" id="btnLocCompare" type="button" aria-expanded="false" aria-controls="locCompare">🔍 원본 vs AI 비교 보기</button>
+                <span class="loc-hype-summary" id="locHypeSummary" role="status"></span>
+              </div>
+              <div class="loc-compare" id="locCompare" hidden></div>
               <div id="locResults" class="loc-results">
                 <div class="empty">
                   <div class="empty-ico">✨</div>
@@ -394,8 +463,8 @@
           <div class="bulk-notice" role="note">
             <span class="bulk-notice-ico" aria-hidden="true">⚡</span>
             <div>
-              <strong>원클릭 AI 대량 소싱 <span class="bulk-ver">v1.4.2</span> — 상품 등록 준비를 원클릭으로 완성!</strong>
-              <p>쇼피 오픈플랫폼 API 직접 등록·서버 기반 AI 실사 이미지 생성은 2단계 예정입니다. 월간 등록권 결제는 포트원 + KG이니시스 PG 심사·키 등록 후 열립니다. 현재 v1.4.2은 내장 AI 현지화 + 대량 마진·썸네일 생성 + 대량등록용 CSV·엑셀(.xlsx) 파일 출력을 제공합니다.</p>
+              <strong>원클릭 AI 대량 소싱 <span class="bulk-ver">v1.5.0</span> — 상품 등록 준비를 원클릭으로 완성!</strong>
+              <p>쇼피 오픈플랫폼 API 직접 등록·서버 기반 AI 실사 이미지 생성은 2단계 예정입니다. 월간 등록권 결제는 포트원 + KG이니시스 PG 심사·키 등록 후 열립니다. 현재 v1.5.0은 내장 AI 현지화 + 대량 마진·썸네일 생성 + 대량등록용 CSV·엑셀(.xlsx) 파일 출력 + URL 목록·빠른 검색·수익성 필터·등록 전 자동 검수를 제공합니다.</p>
             </div>
           </div>
 
@@ -465,10 +534,90 @@
             </div>
           </div>
 
+          <!-- v1.5.0 — URL 목록 수집 · 통합 빠른 검색 링크 -->
+          <div class="card sourcing-card" id="sourcingCard">
+            <div class="card-head">
+              <h3>🔗 URL 목록 수집 · 통합 빠른 검색 <span class="vm-ai-badge" style="vertical-align:middle;margin-left:6px">v1.5.0</span></h3>
+              <p>검색어 하나로 <b>쿠팡 · 네이버쇼핑 · 1688 · 알리익스프레스</b> 검색 결과를 새 탭에 바로 열고, 상품 URL을 줄바꿈으로 붙여넣어 <b>대량 소싱 상품 목록</b>으로 정리합니다. (CORS 크롤링 없이 합법적 · 즉시 사용)</p>
+            </div>
+            <div class="quick-search">
+              <label class="field quick-search-field"><span>검색어</span>
+                <input id="quickSearchInput" type="text" placeholder="예: 제주 감귤, 접이식 랜턴, 미니 선풍기" autocomplete="off">
+              </label>
+              <div class="quick-btns" role="group" aria-label="통합 빠른 검색 링크 — 새 탭으로 열기">
+                <button class="btn btn-outline btn-sm quick-btn" id="btnQuickCoupang" data-quick="coupang" type="button">🛒 쿠팡 검색 ↗</button>
+                <button class="btn btn-outline btn-sm quick-btn" id="btnQuickNaver" data-quick="naver" type="button">🟢 네이버쇼핑 ↗</button>
+                <button class="btn btn-outline btn-sm quick-btn" id="btnQuick1688" data-quick="1688" type="button">🏭 1688 ↗</button>
+                <button class="btn btn-outline btn-sm quick-btn" id="btnQuickAli" data-quick="aliexpress" type="button">🧡 알리익스프레스 ↗</button>
+              </div>
+            </div>
+            <p class="quick-preview" id="quickSearchPreview" role="status">검색어를 입력하고 버튼을 누르면 새 탭에서 검색 결과가 열립니다.</p>
+            <div class="sourcing-grid">
+              <div class="sourcing-url">
+                <label class="field"><span>URL 목록 직접 붙여넣기 (한 줄에 1개)</span>
+                  <textarea id="bulkUrlInput" rows="5" placeholder="https://www.coupang.com/vp/products/...
+
+https://smartstore.naver.com/.../products/...
+
+https://detail.1688.com/offer/...
+
+https://ko.aliexpress.com/item/....html"></textarea>
+                </label>
+                <div class="form-actions">
+                  <button class="btn btn-outline btn-sm" id="btnBulkUrlParse" type="button">🔍 URL 분석</button>
+                  <button class="btn btn-primary btn-sm" id="btnBulkUrlAdd" type="button" disabled>➕ 상품 목록에 추가</button>
+                  <button class="btn btn-ghost btn-sm" id="btnBulkUrlClear" type="button">지우기</button>
+                </div>
+              </div>
+              <div class="sourcing-parsed" id="bulkUrlParsed" aria-live="polite">
+                <p class="muted sourcing-empty">붙여넣은 URL을 분석하면 출처(쿠팡·네이버·1688·알리익스프레스)별로 정리됩니다.</p>
+              </div>
+            </div>
+            <div class="stage2-note" role="note">
+              <strong>ℹ️ 2단계(API·서버 필요) 안내</strong>
+              <span>쿠팡·네이버 실시간 자동 크롤링은 각 사이트 이용약관·CORS 제한 때문에 지금은 제공하지 않습니다. <b>쇼피 Open API 주문·재고 자동 동기화</b>와 <b>실시간 자동 크롤링</b>은 <b>공식 API 승인·백엔드 서버 연동 후 2단계 지원 예정</b>입니다. 지금은 검색 링크 · URL 목록 정리 · CSV/엑셀 일괄 분석을 서버 비용 0원으로 사용합니다.</span>
+            </div>
+          </div>
+
+          <!-- v1.5.0 — 수집/업로드 상품 자동 분석 · 수익성 필터 -->
+          <div class="card filter-card" id="bulkFilterCard">
+            <div class="card-head row">
+              <div>
+                <h3>🎚️ 상품 목록 자동 분석 · 수익성 필터 <span class="vm-ai-badge" style="vertical-align:middle;margin-left:6px">v1.5.0</span></h3>
+                <p>위 「① 상품 목록」에 입력·업로드된 상품의 선택 국가 마진을 자동 계산해 <b>최소 마진율 · 최대 매입가 · 수익성 낮은 상품 숨기기</b> 필터를 적용합니다. 필터를 통과한 상품만 엑셀/CSV로 내보낼 수 있습니다.</p>
+              </div>
+              <span class="pill pill-blue" id="bulkFilterBadge">상품 0개</span>
+            </div>
+            <div class="filter-bar">
+              <label class="field field-inline"><span>최소 마진율 (%)</span>
+                <input id="fltMinMargin" type="number" inputmode="decimal" min="0" max="90" step="1" placeholder="예: 20">
+              </label>
+              <label class="field field-inline"><span>최대 매입가 (원)</span>
+                <input id="fltMaxCost" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 10000">
+              </label>
+              <label class="check-inline"><input id="fltHideLow" type="checkbox"><span>수익성 낮은 상품 숨기기 <small>(최고 실마진율 10% 미만 · 건당 순수익 ₩1,500 미만)</small></span></label>
+              <button class="btn btn-ghost btn-sm" id="btnFltReset" type="button">↺ 필터 초기화</button>
+            </div>
+            <div class="filter-status">
+              <span id="filterSummary">상품 목록을 입력하거나 CSV·엑셀을 업로드하면 자동으로 분석됩니다.</span>
+              <span class="filter-export">
+                <button class="btn btn-outline btn-sm" id="btnFltExportCsv" type="button" disabled>⬇ 필터 결과 CSV</button>
+                <button class="btn btn-primary btn-sm" id="btnFltExportXlsx" type="button" disabled>⬇ 필터 결과 엑셀(.xlsx)</button>
+              </span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table filter-table" id="filterTable">
+                <thead><tr><th>#</th><th>상품명</th><th class="num">매입가(원)</th><th class="num">무게(g)</th><th>최고 마진 국가</th><th class="num">최고 실마진율</th><th class="num">예상 순수익</th><th>필터 판정</th></tr></thead>
+                <tbody id="filterTbody"><tr><td colspan="8" class="muted">아직 상품이 없습니다.</td></tr></tbody>
+              </table>
+            </div>
+            <p class="hint">※ 필터 결과 내보내기 파일명: <code>shopeemate-filtered-products-v1.5.0.csv/.xlsx</code> · 「수익성 낮은 상품 숨기기」는 최고 실마진율 10% 미만 또는 건당 예상 순수익 1,500원 미만(적자 포함)인 상품을 숨깁니다. 상품 줄 끝에 <code>마진:12% 할인:10%</code> 를 붙이면 상품별 목표 마진율·할인율이 적용됩니다(기본 목표 마진 20% · 할인 15%). 실시간 자동 크롤링과 쇼피 Open API 주문·재고 자동 동기화는 공식 API 승인·백엔드 서버 연동 후 2단계 지원 예정입니다.</p>
+          </div>
+
           <!-- 반자동 소싱 AI 이미지 생성 -->
           <div class="card bulk-semi-card" id="bulkSemiCard">
             <div class="card-head">
-              <h3>🎨 반자동 소싱 AI 이미지 생성 <span class="vm-ai-badge" style="vertical-align:middle;margin-left:6px">✦ 가상 모델 컷 v1.4.2</span></h3>
+              <h3>🎨 반자동 소싱 AI 이미지 생성 <span class="vm-ai-badge" style="vertical-align:middle;margin-left:6px">✦ 가상 모델 컷 v1.5.0</span></h3>
               <p>내 상품 사진 1장(또는 내장 샘플)과 상품명·가격·배지를 넣으면 <b>3가지 디자인 변형(미니멀 화이트 / 오렌지 세일 / 네이비 프리미엄)</b> 1:1 썸네일(1080×1080)을 자동 합성해 비교·저장합니다. 아래 <b>가상 모델 컷 (초상권 0원)</b>에서는 같은 상품 사진을 AI 생성 가상 모델 4종의 상품 자리에 자동 합성합니다. 사진 업로드·합성은 브라우저에서만 처리되어 <b>API 비용 0원</b>입니다.</p>
             </div>
             <div class="bulk-semi-grid">
@@ -577,12 +726,166 @@
           </div>
         </section>
 
+        <!-- 탭 6: 자동화 도구 (v1.5.0 — 옵션 자동 변환기 · 등록 전 자동 검수 · 가격·품절 변동 비교) -->
+        <section class="panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+          <div class="bulk-notice tools-notice" role="note">
+            <span class="bulk-notice-ico" aria-hidden="true">🛠</span>
+            <div>
+              <strong>자동화 도구 <span class="bulk-ver">v1.5.0</span> — 옵션 자동 변환 · 등록 전 자동 검수 · 가격·품절 변동 비교</strong>
+              <p>세 도구 모두 브라우저(내 기기)에서만 처리되며 서버로 전송되지 않습니다. <b>쿠팡·네이버 실시간 자동 크롤링</b>과 <b>쇼피 Open API 주문·재고 자동 동기화</b>는 공식 API 승인·백엔드 서버 연동 후 <b>2단계 지원 예정</b>입니다.</p>
+            </div>
+          </div>
+
+          <div class="subtabs" role="tablist" aria-label="자동화 도구 선택">
+            <button class="subtab-btn is-active" role="tab" id="subtab-options-btn" aria-controls="subpanel-options" aria-selected="true" data-subtab="options" type="button">
+              <span class="subtab-ico">🔧</span>
+              <span class="subtab-txt"><strong>옵션 자동 변환기</strong><small>한→영 표준화 · 조합 · 오류 감지</small></span>
+            </button>
+            <button class="subtab-btn" role="tab" id="subtab-preflight-btn" aria-controls="subpanel-preflight" aria-selected="false" data-subtab="preflight" type="button">
+              <span class="subtab-ico">✅</span>
+              <span class="subtab-txt"><strong>등록 전 자동 검수</strong><small>위험 키워드 · 누락 · 오류 체크</small></span>
+            </button>
+            <button class="subtab-btn" role="tab" id="subtab-diff-btn" aria-controls="subpanel-diff" aria-selected="false" data-subtab="diff" type="button">
+              <span class="subtab-ico">🔄</span>
+              <span class="subtab-txt"><strong>가격·품절 변동 비교</strong><small>이전 vs 최신 CSV Diff</small></span>
+            </button>
+          </div>
+
+          <!-- ① 옵션 자동 변환기 -->
+          <div class="subpanel is-active" id="subpanel-options" role="tabpanel" aria-labelledby="subtab-options-btn">
+            <div class="workspace-grid">
+              <div class="card form-card">
+                <div class="card-head">
+                  <h3>🔧 상품 옵션 자동 변환기</h3>
+                  <p>국내 옵션명을 붙여넣으면 색상·사이즈·용량을 영문 표준어로 바꾸고, 옵션별 가격·재고 연결과 오류(중복 옵션·가격 누락·재고 0·오타·불일치)를 자동으로 잡아냅니다.</p>
+                </div>
+                <div class="field" style="margin-top:14px">
+                  <span>국내 옵션 목록 (한 줄에 1개 · 형식: 색상 / 사이즈 / 가격 / 재고)</span>
+                  <textarea id="optInput" rows="9" placeholder="예)
+블랙 / M / 12900 / 50
+화이트, L, 13900, 0
+아이보리 / S / 12900 / 20"></textarea>
+                </div>
+                <div class="sample-row">
+                  <span>예시:</span>
+                  <button class="chip-btn" id="btnOptSample1" type="button">옵션 줄 나열</button>
+                  <button class="chip-btn" id="btnOptSample2" type="button">조합 자동 생성 (색상×사이즈)</button>
+                  <button class="chip-btn" id="btnOptSample3" type="button">오류 포함 예시</button>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary btn-sm" id="btnOptConvert" type="button">🔄 옵션 변환 · 검증</button>
+                  <button class="btn btn-outline btn-sm" id="btnOptCsv" type="button" disabled>⬇ 쇼피 업로드용 옵션 CSV</button>
+                  <button class="btn btn-ghost btn-sm" id="btnOptClear" type="button">지우기</button>
+                </div>
+                <p class="hint">
+                  · <b>줄 형식</b>: <code>색상 / 사이즈 / 가격 / 재고</code> — 예: <code>블랙 / M / 12900 / 50</code> (쉼표 · 파이프(|) · 탭도 구분자)<br>
+                  · <b>조합 형식</b>: <code>색상: 블랙, 화이트</code> / <code>사이즈: S, M, L</code> / <code>용량: 250ml, 500ml</code> + <code>가격: 12900</code> / <code>재고: 50</code> → 색상×사이즈×용량 조합을 자동 생성<br>
+                  · 색상·사이즈·용량 한국어 사전 <b>100+개 내장</b> (블랙→Black, 화이트→White, 아이보리→Ivory, 네이비→Navy, 소/중/대→S/M/L/XL/2XL …)
+                </p>
+              </div>
+              <div class="card result-card">
+                <div class="result-head">
+                  <div><h3>변환 결과</h3><p class="result-sub" id="optSummary">아직 변환 전입니다. 예시를 불러오고 「🔄 옵션 변환 · 검증」을 눌러 보세요.</p></div>
+                  <span class="pill pill-blue" id="optBadge">대기</span>
+                </div>
+                <div class="opt-counts sum-chips" id="optCounts" hidden></div>
+                <div class="table-wrap">
+                  <table class="data-table opt-table" id="optTable">
+                    <thead><tr><th>#</th><th>원본 옵션</th><th>영문 옵션명 (표준화)</th><th>색상</th><th>사이즈</th><th>용량</th><th class="num">판매가(KRW)</th><th class="num">재고</th><th>검증</th></tr></thead>
+                    <tbody id="optTbody"><tr><td colspan="9" class="muted">아직 변환 결과가 없습니다.</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="hint">표준화된 옵션명·색상·사이즈·용량과 가격·재고·오류 상태를 쇼피 업로드용 CSV(<code>shopeemate-options-v1.5.0.csv</code> · UTF-8 BOM)로 받을 수 있습니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ② 등록 전 자동 검수 -->
+          <div class="subpanel" id="subpanel-preflight" role="tabpanel" aria-labelledby="subtab-preflight-btn" hidden>
+            <div class="card audit-card" id="auditCard">
+              <div class="card-head row">
+                <div>
+                  <h3>✅ 쇼피 등록 전 자동 검수 <span class="vm-ai-badge" style="vertical-align:middle;margin-left:6px">필수 검수</span></h3>
+                  <p>대량 소싱·등록할 상품 목록을 1클릭으로 검수합니다 — 상품명 누락·길이 초과(120자), 이미지 누락, 가격 0/오류, 무게 누락, 옵션 오류, 쇼피 판매 제한·위험 키워드(리튬배터리·에어로졸·의약품·주류·위조품 의심 등).</p>
+                </div>
+                <span class="pill pill-blue" id="auditBadge">대기</span>
+              </div>
+              <div class="audit-source-row">
+                <button class="btn btn-outline btn-sm" id="btnAuditFromBulk" type="button">⚡ 대량 소싱 상품 가져오기</button>
+                <label class="btn btn-outline btn-sm" for="auditFile" role="button" tabindex="0">⬆ CSV·엑셀 업로드</label>
+                <input id="auditFile" type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+                <button class="btn btn-outline btn-sm" id="btnAuditSample" type="button">🧪 샘플 데이터 (오류 포함)</button>
+                <button class="btn btn-ghost btn-sm" id="btnAuditClear" type="button">지우기</button>
+              </div>
+              <div class="audit-toolbar">
+                <button class="btn btn-primary btn-sm" id="btnAuditRun" type="button">🔍 1클릭 자동 검수 실행</button>
+                <label class="check-inline"><input id="auditOnlyErrors" type="checkbox"><span>오류 있는 상품만 보기</span></label>
+                <span class="audit-summary" id="auditSummary" role="status">검수 전입니다 — 상품 목록을 불러오고 「1클릭 자동 검수 실행」을 눌러 주세요.</span>
+                <span class="audit-export">
+                  <button class="btn btn-outline btn-sm" id="btnAuditExportCsv" type="button" disabled>⬇ 통과 상품만 CSV</button>
+                  <button class="btn btn-primary btn-sm" id="btnAuditExportXlsx" type="button" disabled>⬇ 통과 상품만 엑셀(.xlsx)</button>
+                </span>
+              </div>
+              <div class="audit-counts sum-chips" id="auditCounts" hidden></div>
+              <div class="table-wrap">
+                <table class="data-table audit-table" id="auditTable">
+                  <thead><tr><th>#</th><th>검수 결과</th><th>상품명 (인라인 수정)</th><th class="num">판매가(원)</th><th class="num">무게(g)</th><th>이미지 파일명·URL</th><th>옵션</th><th>특징·설명</th><th>문제 배지</th></tr></thead>
+                  <tbody id="auditTbody"><tr><td colspan="9" class="muted">아직 불러온 상품이 없습니다 — 「⚡ 대량 소싱 상품 가져오기」 · 「⬆ CSV·엑셀 업로드」 · 「🧪 샘플 데이터」 중 하나를 눌러 주세요.</td></tr></tbody>
+                </table>
+              </div>
+              <p class="hint">※ 표의 상품명·판매가·무게·이미지·옵션·특징 칸을 <b>바로 고치면(포커스 아웃 시) 자동으로 다시 검수</b>됩니다. 정상 통과한 상품만 <code>shopeemate-preflight-passed-v1.5.0.csv/.xlsx</code>로 내보낼 수 있습니다. 위험 키워드 사전은 참고용이며 실제 판매 가능 여부는 쇼피 정책·마켓별 규정을 확인하세요. 쇼피 Open API 주문·재고 자동 동기화와 실시간 이미지 검사는 <b>공식 API 승인·백엔드 서버 연동 후 2단계 예정</b>입니다.</p>
+            </div>
+          </div>
+
+          <!-- ③ 가격·품절 변동 비교 -->
+          <div class="subpanel" id="subpanel-diff" role="tabpanel" aria-labelledby="subtab-diff-btn" hidden>
+            <div class="card diff-card" id="diffCard">
+              <div class="card-head row">
+                <div>
+                  <h3>🔄 가격·품절 변동 비교 (Diff)</h3>
+                  <p>이전 기준표와 최신 표(CSV·엑셀)를 올리면 <b>가격 상승/하락, 품절(재고 0), 품절 해제, 신규 추가·삭제 상품</b>을 즉시 비교합니다. 파일은 브라우저에서만 처리됩니다.</p>
+                </div>
+                <span class="pill pill-blue" id="diffBadge">대기</span>
+              </div>
+              <div class="diff-uploads">
+                <label class="diff-drop" for="diffPrevFile" tabindex="0" role="button">
+                  <span class="diff-drop-ico">📄</span>
+                  <strong>이전 기준표 CSV · 엑셀</strong>
+                  <span id="diffPrevName">선택 안 됨</span>
+                </label>
+                <input id="diffPrevFile" type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+                <label class="diff-drop" for="diffCurrFile" tabindex="0" role="button">
+                  <span class="diff-drop-ico">📈</span>
+                  <strong>최신 CSV · 엑셀</strong>
+                  <span id="diffCurrName">선택 안 됨</span>
+                </label>
+                <input id="diffCurrFile" type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary btn-sm" id="btnDiffRun" type="button">🔄 비교 실행</button>
+                <button class="btn btn-outline btn-sm" id="btnDiffSample" type="button">🧪 샘플 비교 (이전 vs 최신)</button>
+                <button class="btn btn-outline btn-sm" id="btnDiffCsv" type="button" disabled>⬇ 변동 내역 CSV 다운로드</button>
+                <label class="check-inline"><input id="diffOnlyChanged" type="checkbox"><span>변동 있는 항목만 보기</span></label>
+                <button class="btn btn-ghost btn-sm" id="btnDiffClear" type="button">지우기</button>
+              </div>
+              <p class="hint">인식 컬럼: <b>상품ID/상품번호/SKU</b>(없으면 상품명) · <b>가격/판매가/단가/원가</b> · <b>재고/수량/stock</b>. 재고 0(또는 빈칸) = 품절. 변동 내역 파일명: <code>shopeemate-diff-changes-v1.5.0.csv</code> · 쇼피 Open API 실시간 재고·가격 자동 동기화는 공식 API 승인·백엔드 서버 연동 후 <b>2단계 예정</b>입니다.</p>
+              <div class="diff-summary" id="diffSummary" hidden></div>
+              <div class="table-wrap">
+                <table class="data-table diff-table" id="diffTable">
+                  <thead><tr><th>상태</th><th>상품 키</th><th>상품명</th><th class="num">이전 가격</th><th class="num">최신 가격</th><th class="num">가격 변동</th><th class="num">변동률</th><th class="num">이전 재고</th><th class="num">최신 재고</th></tr></thead>
+                  <tbody id="diffTbody"><tr><td colspan="9" class="muted">아직 비교 결과가 없습니다 — 파일 2개를 올리거나 「🧪 샘플 비교」를 눌러 보세요.</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- 탭 5: 운영·트렌드 (BUSINESS 7개 기능 실사용 프로토타입) -->
         <section class="panel" id="panel-ops" role="tabpanel" aria-labelledby="tab-ops" hidden>
           <div class="ops-banner" role="note">
             <span class="ops-banner-ico" aria-hidden="true">📊</span>
             <div>
-              <strong>운영·트렌드 <span class="bulk-ver">v1.4.2</span> — BUSINESS 7개 기능 실사용 도구</strong>
+              <strong>운영·트렌드 <span class="bulk-ver">v1.5.0</span> — BUSINESS 7개 기능 실사용 도구</strong>
               <p>2단계 쇼피 API 연동 예정 (현재 시뮬레이션·예약 큐 관리) — 매입가·캠페인·부스팅·플래시딜·트렌드 데이터는 이 브라우저(localStorage)에만 저장되며 실제 쇼피 판매자센터에는 반영되지 않습니다.</p>
               <div class="ops-feature-chips">
                 <span>① 통합 대시보드</span><span>② 상품 매입가 관리</span><span>③ 스마트 마진 계산</span><span>④ 대량 할인 및 캠페인</span><span>⑤ 자동 부스팅</span><span>⑥ 플래시딜 자동화</span><span>⑦ AI 트렌드 상품 탐색</span>
@@ -718,7 +1021,7 @@
         <div class="section-head center">
           <span class="eyebrow">PRICING</span>
           <h2>성장 단계에 맞는 플랜을 선택하세요</h2>
-          <p>월간 / 연간(15% 할인) 결제 주기를 선택하세요. 현재 v1.4.2은 모든 기능을 무료로 사용할 수 있으며, 유료 결제는 <strong>포트원(PortOne V2) + KG이니시스</strong>로 연동되어 키 등록·PG 심사 후 열립니다. 카드에는 <strong>지금 제공되는 기능</strong>과 <strong>2단계 예정 기능</strong>을 구분해 표시했습니다.</p>
+          <p>월간 / 연간(15% 할인) 결제 주기를 선택하세요. 현재 v1.5.0은 모든 기능을 무료로 사용할 수 있으며, 유료 결제는 <strong>포트원(PortOne V2) + KG이니시스</strong>로 연동되어 키 등록·PG 심사 후 열립니다. 카드에는 <strong>지금 제공되는 기능</strong>과 <strong>2단계 예정 기능</strong>을 구분해 표시했습니다.</p>
         </div>
         <div class="billing-toggle" role="group" aria-label="결제 주기 선택">
           <button class="billing-btn" type="button" data-billing="monthly" aria-pressed="false">월간 결제</button>
@@ -772,7 +1075,7 @@
         </details>
         <details>
           <summary>원클릭 AI 대량 소싱은 실제로 쇼피에 상품을 등록하나요?</summary>
-          <p>v1.4.2에서는 여러 상품의 <strong>마진·판매가 계산, 현지어 SEO 상품명·상세 카피(내장 AI 또는 템플릿), 1:1 썸네일(1080×1080 PNG), 쇼피 대량등록용 CSV(UTF-8 BOM)·엑셀(.xlsx)</strong>까지 브라우저에서 즉시 생성합니다. <strong>내 상품 사진 업로드 → 3종 변형 썸네일 자동 합성</strong>과 <strong>가상 모델 컷(초상권 0원 · AI 생성 가상 모델) 4종 합성</strong>도 무료로 사용할 수 있고(사진은 기기에서만 처리 · 서버 전송 없음), 쇼피 오픈플랫폼 API를 통한 직접 등록, 서버 기반 AI 실사 이미지 생성은 2단계 연동 예정이며, 월간 등록권 결제는 포트원(PortOne V2) + KG이니시스 연동(키 등록 대기)으로 준비되어 있습니다.</p>
+          <p>v1.5.0에서는 여러 상품의 <strong>마진·판매가 계산, 현지어 SEO 상품명·상세 카피(내장 AI 또는 템플릿), 1:1 썸네일(1080×1080 PNG), 쇼피 대량등록용 CSV(UTF-8 BOM)·엑셀(.xlsx)</strong>까지 브라우저에서 즉시 생성합니다. <strong>내 상품 사진 업로드 → 3종 변형 썸네일 자동 합성</strong>과 <strong>가상 모델 컷(초상권 0원 · AI 생성 가상 모델) 4종 합성</strong>도 무료로 사용할 수 있고(사진은 기기에서만 처리 · 서버 전송 없음), 쇼피 오픈플랫폼 API를 통한 직접 등록, 서버 기반 AI 실사 이미지 생성은 2단계 연동 예정이며, 월간 등록권 결제는 포트원(PortOne V2) + KG이니시스 연동(키 등록 대기)으로 준비되어 있습니다.</p>
         </details>
         <details>
           <summary>부가 서비스(대량 소싱 등록권 · AI 상품 비디오) 요금은 어떻게 되나요?</summary>
@@ -785,6 +1088,14 @@
         <details>
           <summary>BUSINESS 플랜과 운영·트렌드 탭은 실제 쇼피와 연동되나요?</summary>
           <p>운영·트렌드 탭에서 <strong>통합 대시보드·상품 매입가 관리(추가/수정/삭제)·대량 할인 캠페인 시뮬레이터(적자/주의/안전 판정 + CSV)·자동 부스팅 스케줄러(4시간 주기 5슬롯)·플래시딜 자동화 설정·AI 트렌드 샘플 탐색</strong>을 브라우저(localStorage)에서 실제로 사용할 수 있습니다. 다만 자동 부스팅·플래시딜·캠페인의 실제 쇼피 판매자센터 자동 실행과 실시간 AI 트렌드 크롤링은 <strong>2단계 쇼피 API 연동 예정(현재 시뮬레이션·예약 큐 관리)</strong>입니다.</p>
+        </details>
+        <details>
+          <summary>v1.5.0에서 새로 추가된 기능은 무엇인가요?</summary>
+          <p>① <b>정밀 마진</b> — 예상 반품·손실률(%)·주문당 광고비를 반영하고, <b>목표 순이익률(%)로 8개국 적정 쇼피 판매가를 자동 역산</b>합니다. ② <b>URL 목록 수집 · 통합 빠른 검색</b> — 검색어로 쿠팡·네이버쇼핑·1688·알리익스프레스 검색 결과를 새 탭에 열고, URL 목록을 상품 목록으로 정리합니다. ③ <b>수익성 필터</b> — 최소 마진율·최대 매입가·수익성 낮은 상품 숨기기 + 필터 결과 CSV/.xlsx. ④ <b>상품 옵션 자동 변환기</b> — 국내 옵션명을 영문 표준화·조합 생성·오류 감지 후 CSV. ⑤ <b>원본 vs AI 비교 · 과장·허위 효능 표현 검출 · 설명 템플릿 저장(최대 10개)</b>. ⑥ <b>쇼피 등록 전 자동 검수</b> — 상품명·이미지·가격·무게·옵션·위험 키워드 체크 + 통과 상품만 엑셀/CSV. ⑦ <b>가격·품절 변동 비교(Diff)</b> — 이전 기준표 vs 최신 CSV로 가격 상승/하락·품절·신규/삭제를 비교합니다. 모두 브라우저에서만 처리되며 서버 비용은 0원입니다.</p>
+        </details>
+        <details>
+          <summary>쿠팡·네이버 상품을 자동으로 긁어오거나 쇼피 주문·재고를 자동 동기화하나요?</summary>
+          <p>아니요. <b>쿠팡·네이버 실시간 자동 크롤링</b>은 각 사이트 이용약관·CORS 제한 때문에 제공하지 않으며, <b>쇼피 Open API 주문·재고 자동 동기화</b>도 아직 연동 전입니다. 둘 다 <strong>공식 API 승인·백엔드 서버 연동 후 2단계 지원 예정</strong>입니다. 지금은 검색어로 <b>4곳 검색 링크를 새 탭에 여는 방식</b>, <b>URL 목록 정리</b>, <b>CSV·엑셀 일괄 분석·비교</b>로 같은 목적을 서버 없이 처리합니다.</p>
         </details>
         <details>
           <summary>작업 내역을 백업하거나 다른 PC로 옮길 수 있나요?</summary>
@@ -816,6 +1127,7 @@
           <a href="#workspace" data-tab-link="localize">AI 현지화 카피</a>
           <a href="#workspace" data-tab-link="creative">숏폼·썸네일</a>
           <a href="#workspace" data-tab-link="bulk">⚡ 원클릭 대량 소싱</a>
+          <a href="#workspace" data-tab-link="tools">🛠 자동화 도구</a>
           <a href="#workspace" data-tab-link="ops">📊 운영·트렌드</a>
         </div>
         <div>
@@ -842,7 +1154,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 원철프로그램연구소 · Shopeemate AI v1.4.2</span>
+      <span>© 2026 원철프로그램연구소 · Shopeemate AI v1.5.0</span>
       <span>※ 쇼피메이트 AI는 Shopee 공식 서비스가 아닌 독립 서비스이며, 요율·환율은 참고용 기본값입니다. 결제: 포트원(PortOne V2) + KG이니시스</span>
     </div>
   </footer>
@@ -968,7 +1280,7 @@
       <div class="modal-head">
         <div>
           <h3 id="modalPricingTitle">요금제 안내</h3>
-          <p>v1.4.2 · 결제: 포트원(PortOne V2) + KG이니시스 (키 등록 대기). 월간 / 연간(15% 할인) 토글로 요금을 비교해 보세요.</p>
+          <p>v1.5.0 · 결제: 포트원(PortOne V2) + KG이니시스 (키 등록 대기). 월간 / 연간(15% 할인) 토글로 요금을 비교해 보세요.</p>
         </div>
         <button class="icon-btn" type="button" data-close="modalPricing" aria-label="닫기">✕</button>
       </div>
@@ -1234,6 +1546,7 @@
               <tr><td><code>shopeemate.fx.v1</code></td><td>실시간 환율 캐시(6시간 TTL)</td></tr>
               <tr><td><code>shopeemate.clientId.v1</code></td><td>내장 AI 하루 사용 횟수 집계용 익명 브라우저 식별자</td></tr>
               <tr><td><code>shopeemate.onboarding.v1</code> / <code>shopeemate.billing.v1</code> / <code>shopeemate.lastBackup.v1</code></td><td>온보딩 표시 여부·결제 주기 토글·마지막 백업 시각</td></tr>
+              <tr><td><code>shopeemate.templates.v1</code> (v1.5.0)</td><td>AI 현지화 설명 템플릿(이름·카테고리·핵심 특징/소구점, 최대 10개)</td></tr>
               <tr><td><code>shopeemate.gemini.v1</code> (선택)</td><td>이용자가 직접 입력한 Gemini API 키와 모델명 — 입력한 경우에만 저장</td></tr>
               <tr><td><code>shopeemate.session.v1</code></td><td>서버 회원 로그인 세션 토큰과 회원 표시 정보(이름·이메일) — 서버 회원가입·로그인 시에만 저장</td></tr>
               <tr><td><code>shopeemate.pending.v1</code> (sessionStorage)</td><td>포트원 결제창 리디렉트 복귀 시 결제 확인용 임시 정보 — 처리 후 즉시 삭제</td></tr>
@@ -1246,6 +1559,7 @@
           <li><strong>내 Gemini API 키(BYO)</strong>: 키는 이 브라우저 localStorage에만 저장되고, AI 생성 시 브라우저가 Google Gemini API를 직접 호출합니다.</li>
           <li><strong>상품 사진 업로드·합성</strong>: 이용자가 선택한 사진은 브라우저(내 기기) 메모리에서만 Canvas로 합성되며, 운영사 서버·중계 서버·외부 AI로 전송되거나 저장되지 않습니다.</li>
           <li><strong>가상 모델 컷</strong>: 앱에 내장된 정적 이미지(실존 인물이 아닌 AI 생성 가상 모델 4종)로, 합성 역시 브라우저 Canvas에서만 처리됩니다. 결과 이미지에는 「AI 생성 가상 모델」 표시가 작게 포함됩니다.</li>
+          <li><strong>자동화 도구 (v1.5.0)</strong>: 옵션 변환 · 등록 전 자동 검수 · 가격·품절 변동 비교에 입력하거나 업로드한 내용(CSV·엑셀 포함)은 브라우저 메모리에서만 처리되며 운영사 서버로 전송·저장되지 않습니다. 빠른 검색 링크를 누르면 선택한 외부 검색 사이트(쿠팡 · 네이버쇼핑 · 1688 · 알리익스프레스)가 새 탭에서 열립니다.</li>
           <li>AI 생성 내용의 처리에는 Google의 관련 정책이 함께 적용됩니다.</li>
         </ul>
         <h4>4. 외부 서비스</h4>
@@ -1282,7 +1596,7 @@
       <div class="modal-body legal-doc">
         <div class="legal-callout">
           <strong>지금은 결제가 없습니다</strong>
-          <p>현재 v1.4.2은 포트원 키 등록·PG 심사 대기 중이어서 <b>실제 결제가 발생하지 않으며</b>, 모든 기능을 무료로 이용합니다. 아래 기준은 유료 결제가 시작된 이후 결제 건에 적용됩니다.</p>
+          <p>현재 v1.5.0은 포트원 키 등록·PG 심사 대기 중이어서 <b>실제 결제가 발생하지 않으며</b>, 모든 기능을 무료로 이용합니다. 아래 기준은 유료 결제가 시작된 이후 결제 건에 적용됩니다.</p>
         </div>
         <h4>1. 디지털 서비스·이용권의 특성</h4>
         <p>쇼피메이트 AI의 유료 상품(월간 구독, 원클릭 대량 소싱 등록권, AI 상품 비디오 생성권 등)은 결제 즉시 제공되는 디지털 콘텐츠·이용권입니다. 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항 및 콘텐츠이용자보호지침에 따라, 제공이 시작된 경우 청약철회가 제한될 수 있습니다. 다만 아래 기준에 해당하면 환불합니다.</p>
@@ -1356,6 +1670,10 @@
             <p><b>이메일 서버 회원</b>으로 로그인하면 구독·결제 정보가 서버(Cloudflare D1)에 저장되어 어느 기기에서도 「내 구독·결제」에서 확인할 수 있습니다. 마진 계산기·매입가 등 작업 데이터는 지금처럼 이 브라우저(localStorage)에만 저장되며, 기기를 옮길 때는 <b>JSON 백업·복원</b>을 사용하세요. Google/카카오 버튼은 데모 체험이고 실제 OAuth·작업 데이터 클라우드 동기화는 2단계 예정입니다.</p>
           </details>
           <details>
+            <summary>v1.5.0 자동화 도구(옵션 변환·등록 전 검수·변동 비교)는 어떻게 쓰나요?</summary>
+            <p><b>🛠 자동화 도구</b> 탭에서 ① <b>옵션 자동 변환기</b>(국내 옵션 → 영문 표준화·조합 생성·오류 감지·CSV) ② <b>등록 전 자동 검수</b>(대량 소싱 상품 가져오기 또는 CSV·엑셀 업로드 → 1클릭 검수 → 인라인 수정 → 통과 상품만 엑셀/CSV) ③ <b>가격·품절 변동 비교</b>(이전 기준표 vs 최신 CSV → 가격 상승/하락·품절·신규/삭제 + 변동 CSV)를 사용할 수 있습니다. 모든 처리는 브라우저에서만 이루어지며, 쿠팡·네이버 자동 크롤링·쇼피 Open API 동기화는 공식 API 승인·서버 연동 후 2단계 예정입니다.</p>
+          </details>
+          <details>
             <summary>AI가 만든 카피를 그대로 올려도 되나요?</summary>
             <p>AI·템플릿 결과물은 초안입니다. 상품과 맞지 않는 표현, 인증·의학적 효능·배송 약속 등이 없는지 <b>게시 전에 꼭 검수</b>해 주세요. 실제 상품 정보와 다른 내용은 쇼피 정책 위반이 될 수 있습니다.</p>
           </details>
@@ -1394,7 +1712,7 @@
     </div>
   </div>
 
-  <!-- ───────────── PG 심사·키 등록 대기 안내 모달 (v1.4.2 · 가짜 결제 성공 금지) ───────────── -->
+  <!-- ───────────── PG 심사·키 등록 대기 안내 모달 (v1.5.0 · 가짜 결제 성공 금지) ───────────── -->
   <div class="modal" id="modalPgPending" role="dialog" aria-modal="true" aria-labelledby="modalPgPendingTitle" hidden>
     <div class="modal-backdrop" data-close="modalPgPending"></div>
     <div class="modal-dialog modal-md">
@@ -1413,7 +1731,7 @@
     </div>
   </div>
 
-  <!-- ───────────── 결제 정보 확인 모달 (v1.4.2 · 키 설정 완료 시) ───────────── -->
+  <!-- ───────────── 결제 정보 확인 모달 (v1.5.0 · 키 설정 완료 시) ───────────── -->
   <div class="modal" id="modalCheckout" role="dialog" aria-modal="true" aria-labelledby="modalCheckoutTitle" hidden>
     <div class="modal-backdrop" data-close="modalCheckout"></div>
     <div class="modal-dialog modal-md">
@@ -1432,7 +1750,7 @@
     </div>
   </div>
 
-  <!-- ───────────── 내 구독·결제 모달 (v1.4.2) ───────────── -->
+  <!-- ───────────── 내 구독·결제 모달 (v1.5.0) ───────────── -->
   <div class="modal" id="modalAccount" role="dialog" aria-modal="true" aria-labelledby="modalAccountTitle" hidden>
     <div class="modal-backdrop" data-close="modalAccount"></div>
     <div class="modal-dialog modal-md">
@@ -1453,21 +1771,26 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=1.4.2"></script>
-  <script src="js/l10n.js?v=1.4.2"></script>
-  <script src="js/fx.js?v=1.4.2"></script>
-  <script src="js/calculator.js?v=1.4.2"></script>
-  <script src="js/localize.js?v=1.4.2"></script>
-  <script src="js/ai.js?v=1.4.2"></script>
-  <script src="js/xlsx.js?v=1.4.2"></script>
-  <script src="js/creative.js?v=1.4.2"></script>
-  <script src="js/vmodel.js?v=1.4.2"></script>
-  <script src="js/bulk.js?v=1.4.2"></script>
-  <script src="js/ops.js?v=1.4.2"></script>
-  <script src="js/splash.js?v=1.4.2"></script>
-  <script src="js/billing.js?v=1.4.2"></script>
-  <script src="js/auth.js?v=1.4.2"></script>
-  <script src="js/extras.js?v=1.4.2"></script>
-  <script src="js/app.js?v=1.4.2"></script>
+  <script src="js/data.js?v=1.5.0"></script>
+  <script src="js/l10n.js?v=1.5.0"></script>
+  <script src="js/fx.js?v=1.5.0"></script>
+  <script src="js/calculator.js?v=1.5.0"></script>
+  <script src="js/localize.js?v=1.5.0"></script>
+  <script src="js/ai.js?v=1.5.0"></script>
+  <script src="js/xlsx.js?v=1.5.0"></script>
+  <script src="js/creative.js?v=1.5.0"></script>
+  <script src="js/vmodel.js?v=1.5.0"></script>
+  <script src="js/bulk.js?v=1.5.0"></script>
+  <script src="js/ops.js?v=1.5.0"></script>
+  <script src="js/sourcing.js?v=1.5.0"></script>
+  <script src="js/copyguard.js?v=1.5.0"></script>
+  <script src="js/options.js?v=1.5.0"></script>
+  <script src="js/preflight.js?v=1.5.0"></script>
+  <script src="js/diffcheck.js?v=1.5.0"></script>
+  <script src="js/splash.js?v=1.5.0"></script>
+  <script src="js/billing.js?v=1.5.0"></script>
+  <script src="js/auth.js?v=1.5.0"></script>
+  <script src="js/extras.js?v=1.5.0"></script>
+  <script src="js/app.js?v=1.5.0"></script>
 </body>
 </html>
