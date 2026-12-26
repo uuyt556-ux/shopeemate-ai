@@ -643,8 +643,8 @@
       e.target.value = '';
     });
     $('btnRenderCreative').addEventListener('click', () => { renderCreative(); toast('미리보기를 다시 그렸습니다'); });
-    $('btnDlSquare').addEventListener('click', async () => { await S.creative.downloadPng($('cvSquare'), 'shopeemate-thumbnail-1x1-v1.4.1.png'); toast('1:1 썸네일 PNG를 저장했습니다'); });
-    $('btnDlTall').addEventListener('click', async () => { await S.creative.downloadPng($('cvTall'), 'shopeemate-shortcard-9x16-v1.4.1.png'); toast('9:16 숏폼 카드 PNG를 저장했습니다'); });
+    $('btnDlSquare').addEventListener('click', async () => { await S.creative.downloadPng($('cvSquare'), 'shopeemate-thumbnail-1x1-v' + S.VERSION + '.png'); toast('1:1 썸네일 PNG를 저장했습니다'); });
+    $('btnDlTall').addEventListener('click', async () => { await S.creative.downloadPng($('cvTall'), 'shopeemate-shortcard-9x16-v' + S.VERSION + '.png'); toast('9:16 숏폼 카드 PNG를 저장했습니다'); });
 
     /* 10초 모션 영상 미리보기/저장 (.webm · Canvas + MediaRecorder) */
     let motionBlob = null, motionUrl = null;
@@ -694,7 +694,7 @@
         const url = motionUrl || URL.createObjectURL(motionBlob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'shopeemate-promo-' + dur + 's-v1.4.1.webm';
+        a.download = 'shopeemate-promo-' + dur + 's-v' + S.VERSION + '.webm';
         document.body.appendChild(a); a.click();
         setTimeout(() => a.remove(), 1500);
         toast('.webm 모션 영상을 저장했습니다 (' + dur + '초)');
