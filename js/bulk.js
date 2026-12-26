@@ -1,4 +1,4 @@
-/* 쇼피메이트 AI v1.4.1 — 원클릭 AI 대량 소싱 파이프라인 + 반자동 소싱 AI 이미지 3종 변형 + 부가 서비스 카드
+/* 쇼피메이트 AI v1.4.2 — 원클릭 AI 대량 소싱 파이프라인 + 반자동 소싱 AI 이미지 3종 변형 + 가상 모델 컷 공유 + 부가 서비스 카드
  * - 입력: 줄바꿈 텍스트 / CSV 업로드 / 기존 마진 탭 상품 가져오기
  * - 실행: 1/4 상품 분석 → 2/4 8개국(선택 국가) 마진·판매가 → 3/4 현지화 카피 → 4/4 1:1 썸네일 Canvas
  * - 출력: 상품별 카드(마진 표·현지화 카피·썸네일 PNG) + 쇼피 대량등록용 CSV (UTF-8 BOM)
@@ -1010,6 +1010,8 @@
     if (b) renderSemiSale(b, data, img);
     if (c) renderSemiPremium(c, data, img);
     state.semi.rendered = true;
+    /* v1.4.2 — 가상 모델 컷(초상권 0원) 합성도 같은 '내 상품 사진'(업로드 또는 내장 샘플)을 공유 */
+    if (S.vmodel) S.vmodel.setProduct(img, !!state.semi.imgIsUpload);
   }
 
   /* ═════════════ 전용 부가 서비스 카드 ═════════════ */
@@ -1338,6 +1340,8 @@
     bindBulk();
     bindSemi();
     bindAddon();
+    /* v1.4.2 — 가상 모델 컷 (초상권 0원 · AI 생성 가상 모델) 패널 */
+    if (S.vmodel && S.vmodel.init) S.vmodel.init().catch(() => {});
   }
 
   S.bulk = {

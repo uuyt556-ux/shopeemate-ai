@@ -1,7 +1,7 @@
-/* 쇼피메이트 AI v1.4.1 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 운영·트렌드) */
+/* 쇼피메이트 AI v1.4.2 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 가상 모델 컷, 운영·트렌드) */
 window.SM = window.SM || {};
 
-SM.VERSION = '1.4.1';
+SM.VERSION = '1.4.2';
 SM.SETTINGS_KEY = 'shopeemate.settings.v1';
 SM.GEMINI_KEY = 'shopeemate.gemini.v1';
 SM.INPUTS_KEY = 'shopeemate.inputs.v1';
@@ -32,7 +32,7 @@ SM.FX_CONFIG = {
 SM.AI_PROXY = {
   url: 'https://harudam-aikey-proxy.uuyt556.workers.dev',
   app: 'shopeemate',
-  version: '1.4.1',
+  version: '1.4.2',
   appToken: 'hd-ak-app-2026-1',
   timeoutMs: 26000,
   chunkSize: 4
@@ -138,7 +138,7 @@ SM.BULK_ADDON = {
   badges: ['★ 추천', '부가 서비스', '월간 구독'],
   tagline: '대량 마진·현지화 카피·썸네일·엑셀까지 원클릭으로 완성!',
   desc: '월간 상품 등록권으로 매달 필요한 만큼 사용하세요. 유료 플랜(STARTER/PRO/BUSINESS) 구독자 전용 부가 서비스입니다. 서버 AI 이미지 생성·쇼피 자동 등록은 2단계 예정입니다.',
-  features: ['대량 마진·현지화·1:1 썸네일 생성', '대량등록용 CSV · XLSX(.xlsx) 내보내기', '반자동 소싱 이미지 3종 변형'],
+  features: ['대량 마진·현지화·1:1 썸네일 생성', '대량등록용 CSV · XLSX(.xlsx) 내보내기', '반자동 소싱 이미지 3종 변형 + 가상 모델 컷 4종'],
   soon: ['서버 AI 실사 이미지 자동 생성', '쇼피 오픈플랫폼 원클릭 자동 등록'],
   basePrice: '₩80,000~',
   period: '/ 월 (VAT 별도)',
@@ -176,7 +176,7 @@ SM.PLANS = [
     id: 'free', name: 'FREE', icon: '★', badge: null,
     desc: '무료로 핵심 도구부터 시작',
     monthly: 0, yearly: 0, period: '평생 무료',
-    features: ['8개국 마진 계산 무제한', 'CSV · XLSX(.xlsx) 내보내기', '내장 AI 현지화 체험 (하루 30회)', '썸네일 1:1 · 9:16 무료 렌더', '5초/10초 모션 미리보기(.webm)'],
+    features: ['8개국 마진 계산 무제한', 'CSV · XLSX(.xlsx) 내보내기', '내장 AI 현지화 체험 (하루 30회)', '썸네일 1:1 · 9:16 무료 렌더', '가상 모델 컷 합성 4종 (초상권 0원)', '5초/10초 모션 미리보기(.webm)'],
     soon: [],
     cta: '무료로 시작하기'
   },
@@ -215,6 +215,7 @@ SM.FEATURE_MATRIX = [
   ['내장 AI 현지화 (키리스 · 하루 30회)', '지금 제공', '유료 플랜 월 건수 확대'],
   ['내 Gemini API 키(BYO) 연결', '지금 제공', ''],
   ['1:1 · 9:16 썸네일 · 5~10초 모션 .webm', '지금 제공', '서버 AI 실사 영상'],
+  ['가상 모델 컷 4종 합성 (초상권 0원 · AI 생성 가상 모델)', '지금 제공', ''],
   ['원클릭 대량 소싱 (마진·카피·썸네일·CSV/.xlsx)', '지금 제공', '쇼피 자동 등록'],
   ['운영·트렌드 7기능 (브라우저 저장)', '지금 제공 (시뮬레이션)', '쇼피 API 실연동'],
   ['데이터 JSON 백업 · 복원', '지금 제공', ''],

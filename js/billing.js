@@ -419,7 +419,7 @@
   function clearPending() { try { sessionStorage.removeItem(PENDING_KEY); } catch (e) { /* ignore */ } }
 
   function redirectUrl() {
-    return location.origin + location.pathname + '?v=' + (S.VERSION || '1.4.1');
+    return location.origin + location.pathname + '?v=' + (S.VERSION || '1.4.2');
   }
 
   /* ───────── 실제 결제 흐름 (mode === 'configured') ───────── */
@@ -534,7 +534,7 @@
     try { q = new URLSearchParams(location.search); } catch (e) { return; }
     var has = q.has('paymentId') || q.has('billingKey') || q.has('code') || q.has('issueId');
     if (!has) return;
-    var strip = function () { try { history.replaceState(null, '', location.pathname + '?v=' + (S.VERSION || '1.4.1')); } catch (e) { /* ignore */ } };
+    var strip = function () { try { history.replaceState(null, '', location.pathname + '?v=' + (S.VERSION || '1.4.2')); } catch (e) { /* ignore */ } };
     var pending = loadPending();
     clearPending();
     if (q.get('code')) {
