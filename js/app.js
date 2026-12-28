@@ -204,6 +204,8 @@
 
   /* ───────── 탭 ───────── */
   function switchTab(name) {
+    /* v1.5.0g — 작업 공간 잠금 게이트: 잠긴 상태에서는 탭 전환 대신 잠금 카드로 안내 */
+    if (window.SM_GATE && !window.SM_GATE.isUnlocked()) { window.SM_GATE.blocked(); return; }
     const tabs = $$('.tab-btn');
     if (!tabs.some(t => t.dataset.tab === name)) return;
     tabs.forEach(t => {

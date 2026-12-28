@@ -8,7 +8,7 @@
   <title>쇼피메이트 AI — 8개국 마진 계산 · AI 현지화 · 숏폼 썸네일 · 원클릭 대량 소싱 · 운영·트렌드</title>
   <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기(실시간 환율·CSV·엑셀 .xlsx), 내장 AI 현지화 상품명·상세 카피(키리스), 10초 숏폼·썸네일·모션 영상(.webm), 가상 모델 컷(초상권 0원) 4종 합성, 원클릭 AI 대량 소싱, BUSINESS 운영·트렌드. 포트원(PortOne V2) + KG이니시스 정기결제·구독 관리 연동(v1.5.0).">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.5.0">
-  <link rel="stylesheet" href="css/styles.css?v=1.5.0">
+  <link rel="stylesheet" href="css/styles.css?v=1.5.0g">
   <script>
     /* v1.4.1 — #login 해시로 진입하면 스플래시 인트로를 건너뛰고 로그인 화면을 바로 표시 */
     if (location.hash === '#login') document.documentElement.className += ' auth-hash';
@@ -122,6 +122,33 @@
           <h2>셀러가 매일 쓰는 도구 6가지</h2>
           <p>마진 계산 → AI 현지화 → 썸네일·숏폼·모션 영상 → 원클릭 대량 소싱 → 자동화 도구(옵션·검수·변동 비교) → 운영·트렌드까지, 탭 하나로 이어서 처리하세요.</p>
         </div>
+
+        <!-- ───────────── v1.5.0g · 작업 공간 접근 잠금 게이트 ─────────────
+             공개 유지: 히어로·요금제·결제/제공/환불 공시·FAQ·법적 모달 4종·푸터 사업자정보
+             잠금 대상: 아래 #wsLockWrap (탭바·작업 패널 6종 전체) -->
+        <div class="ws-gate" id="wsGate">
+          <div class="ws-gate-card" id="wsGateCard" role="region" aria-labelledby="wsGateTitle">
+            <div class="ws-gate-icon" aria-hidden="true">🔒</div>
+            <h3 id="wsGateTitle">🔒 작업 공간 접근 비밀번호</h3>
+            <p class="ws-gate-desc">요금제·이용약관·사업자정보는 누구나 확인할 수 있습니다. 작업 도구 이용은 비밀번호 입력 후 열립니다.</p>
+            <form class="ws-gate-form" id="wsGateForm" novalidate autocomplete="off">
+              <label class="ws-gate-sr" for="wsGateInput">작업 공간 접근 비밀번호</label>
+              <div class="ws-gate-row">
+                <input class="ws-gate-input" id="wsGateInput" name="sm_gate_pw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="비밀번호 입력" maxlength="128" aria-describedby="wsGateMsg">
+                <button class="btn btn-primary ws-gate-btn" id="wsGateSubmit" type="submit">잠금 해제</button>
+              </div>
+              <label class="ws-gate-remember" for="wsGateRemember"><input type="checkbox" id="wsGateRemember"> <span>이 브라우저에서 기억하기</span></label>
+              <p class="ws-gate-msg" id="wsGateMsg" role="alert" aria-live="assertive"></p>
+            </form>
+            <p class="ws-gate-note">🔐 작업 공간 접근 제한 · 비밀번호는 SHA-256 해시로만 대조하며 입력값은 저장하지 않습니다.</p>
+          </div>
+        </div>
+
+        <div class="ws-lock-wrap" id="wsLockWrap" hidden>
+          <div class="ws-toolbar">
+            <span class="ws-toolbar-state"><span class="ws-toolbar-dot" aria-hidden="true"></span>작업 공간 열림</span>
+            <button class="btn btn-outline btn-xs ws-relock-btn" id="btnRelock" type="button">🔒 다시 잠그기</button>
+          </div>
 
         <div class="tabbar" role="tablist" aria-label="쇼피메이트 AI 도구">
           <button class="tab-btn is-active" role="tab" id="tab-margin" aria-controls="panel-margin" aria-selected="true" data-tab="margin" type="button">
@@ -1012,6 +1039,7 @@ https://ko.aliexpress.com/item/....html"></textarea>
             <p class="hint">※ 위 트렌드 상품은 실제 실시간 크롤링이 아닌 <strong>샘플 큐레이션 데이터 6종</strong>입니다. 실시간 AI 트렌드 크롤링·수집은 2단계 예정입니다.</p>
           </div>
         </section>
+        </div><!-- /#wsLockWrap -->
       </div>
     </section>
 
@@ -1838,6 +1866,7 @@ https://ko.aliexpress.com/item/....html"></textarea>
   <script src="js/billing.js?v=1.5.0"></script>
   <script src="js/auth.js?v=1.5.0"></script>
   <script src="js/extras.js?v=1.5.0"></script>
-  <script src="js/app.js?v=1.5.0"></script>
+  <script src="js/gate.js?v=1.5.0g"></script>
+  <script src="js/app.js?v=1.5.0g"></script>
 </body>
 </html>

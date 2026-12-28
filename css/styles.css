@@ -1742,3 +1742,62 @@ textarea.a-in { resize: vertical; line-height: 1.45; min-height: 54px; }
   .diff-drop { flex-wrap: wrap; }
   .diff-drop span:last-child { margin-left: 0; flex: 1 1 100%; }
 }
+
+/* ───────── v1.5.0g · 작업 공간 접근 잠금 게이트 (화이트/블루/네이비 · color-scheme: light only) ───────── */
+.ws-gate { display: flex; justify-content: center; padding: 8px 0 10px; color-scheme: light only; }
+.ws-gate-card {
+  position: relative; overflow: hidden; width: 100%; max-width: 560px; text-align: center;
+  background: #ffffff; border: 1px solid #dbe6f5; border-radius: 22px; padding: 36px 32px 26px;
+  box-shadow: 0 18px 44px rgba(15, 30, 54, .10), 0 2px 0 rgba(59, 130, 246, .06);
+  color-scheme: light only;
+}
+.ws-gate-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, #0f1e36 0%, #3b82f6 55%, #60a5fa 100%); }
+.ws-gate-icon {
+  width: 66px; height: 66px; margin: 0 auto 14px; border-radius: 20px;
+  display: flex; align-items: center; justify-content: center; font-size: 30px;
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border: 1px solid #bfdbfe;
+  box-shadow: 0 10px 22px rgba(59, 130, 246, .18), inset 0 1px 0 #ffffff;
+}
+.ws-gate-card h3 { margin: 0 0 8px; font-size: 21px; font-weight: 900; color: #0f1e36; letter-spacing: -.02em; line-height: 1.35; }
+.ws-gate-desc { margin: 0 auto 20px; max-width: 440px; font-size: 13.5px; line-height: 1.65; color: #475569; font-weight: 600; }
+.ws-gate-form { text-align: left; }
+.ws-gate-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.ws-gate-row { display: flex; gap: 8px; }
+.ws-gate-input {
+  flex: 1 1 auto; min-width: 0; height: 48px; padding: 0 16px; border-radius: 12px;
+  border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f1e36;
+  font-family: inherit; font-size: 15px; font-weight: 700; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.ws-gate-input::placeholder { color: #94a3b8; font-weight: 600; }
+.ws-gate-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59, 130, 246, .16); }
+.ws-gate-input:disabled { background: #f1f5f9; color: #94a3b8; }
+.ws-gate-btn { flex: none; height: 48px; padding: 0 24px; font-size: 15px; border-radius: 12px; font-weight: 800; }
+.ws-gate-remember { display: inline-flex; align-items: center; gap: 7px; margin-top: 13px; font-size: 12.5px; font-weight: 700; color: #475569; cursor: pointer; user-select: none; }
+.ws-gate-remember input { width: 16px; height: 16px; margin: 0; accent-color: #3b82f6; }
+.ws-gate-msg { min-height: 21px; margin: 8px 0 0; font-size: 12.5px; font-weight: 800; line-height: 1.5; color: #dc2626; }
+.ws-gate-msg.is-error { color: #dc2626; }
+.ws-gate-msg.is-info { color: #2563eb; }
+.ws-gate-note { margin: 16px 0 0; padding-top: 14px; border-top: 1px dashed #e2e8f0; font-size: 11.5px; color: #94a3b8; font-weight: 600; line-height: 1.55; }
+@keyframes wsGateShake { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-7px); } 30% { transform: translateX(6px); } 45% { transform: translateX(-5px); } 60% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+.ws-gate-card.is-shake { animation: wsGateShake .42s ease; }
+.ws-gate-card.is-shake .ws-gate-input { border-color: #fca5a5; box-shadow: 0 0 0 4px rgba(220, 38, 38, .12); }
+
+/* 해제 상태: 작업 공간 상단 툴바 (🔒 다시 잠그기) */
+.ws-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -8px 0 12px; }
+.ws-toolbar-state { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; color: #15803d; }
+.ws-toolbar-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, .18); }
+.ws-relock-btn { color: #0f1e36; font-weight: 800; background: #ffffff; }
+.ws-relock-btn:hover { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
+
+@media (max-width: 520px) {
+  .ws-gate { padding: 4px 0 6px; }
+  .ws-gate-card { padding: 28px 18px 20px; border-radius: 18px; }
+  .ws-gate-icon { width: 58px; height: 58px; font-size: 26px; margin-bottom: 12px; }
+  .ws-gate-card h3 { font-size: 18.5px; }
+  .ws-gate-desc { font-size: 13px; margin-bottom: 16px; }
+  .ws-gate-row { flex-direction: column; }
+  .ws-gate-btn { width: 100%; }
+  .ws-toolbar { margin-top: -2px; }
+}
+@media (prefers-reduced-motion: reduce) { .ws-gate-card.is-shake { animation: none; } }
