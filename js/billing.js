@@ -343,7 +343,7 @@
         '<li><b>정기결제</b> — ' + esc(schedule) + ' · 해지 예약 시 다음 결제가 중지됩니다.</li>' +
         '</ul>';
     }
-    html += '<p class="checkout-legal">결제 전 <button class="link-btn" type="button" data-open-modal="modalTerms">이용약관</button> · <button class="link-btn" type="button" data-open-modal="modalRefund">환불규정</button>을 확인해 주세요. 유료 구독·부가 서비스는 결제 즉시 제공되는 디지털 이용권으로, 제공이 시작되면 청약철회가 제한될 수 있습니다.</p>';
+    html += '<p class="checkout-legal">결제 전 <button class="link-btn" type="button" data-open-modal="modalTerms">이용약관</button> · <button class="link-btn" type="button" data-open-modal="modalRefund">환불규정</button>을 확인해 주세요. 유료 구독·부가 서비스는 결제 즉시 제공되는 디지털 이용권으로, 제공이 시작되면 청약철회가 제한될 수 있습니다. 운영사: 원철프로그램연구소 · 대표 이원철 · 사업자등록번호 449-15-03109 · 고객센터: uuyt77@naver.com</p>';
     body.innerHTML = html;
     var titleEl = $('modalPgPendingTitle');
     if (titleEl) titleEl.textContent = unreachable ? '결제 서버 연결 대기' : 'PG 심사·키 등록 대기 중';
@@ -372,7 +372,7 @@
       '<label class="checkout-agree"><input id="checkoutAgree" type="checkbox"> <span>결제 내용과 <button class="link-btn" type="button" data-open-modal="modalTerms">이용약관</button> · <button class="link-btn" type="button" data-open-modal="modalRefund">환불규정</button>에 동의합니다.</span></label>' +
       '<p class="auth-error" id="checkoutError" role="alert" hidden></p>' +
       '</div>' +
-      '<p class="checkout-legal">결제 금액 ' + won(ctx.amount) + ' (VAT 별도) · 결제대행: 포트원(PortOne V2) · 매입사: KG이니시스</p>';
+      '<p class="checkout-legal">결제 금액 ' + won(ctx.amount) + ' (VAT 별도) · 결제대행: 포트원(PortOne V2) · 매입사: KG이니시스 · 운영사: 원철프로그램연구소 (대표 이원철 · 사업자등록번호 449-15-03109)</p>';
     var btn = $('btnCheckoutGo');
     if (btn) { btn.disabled = false; btn.textContent = ctx.kind === 'subscription' ? '카드 등록 후 첫 결제 진행' : '결제창 열기'; }
     openModal('modalCheckout');
