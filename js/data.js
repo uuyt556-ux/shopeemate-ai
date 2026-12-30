@@ -1,7 +1,7 @@
 /* 쇼피메이트 AI v1.5.0 — 기본 데이터 (참고용 요율, 요금제, 샘플, 원클릭 대량 소싱, 가상 모델 컷, 운영·트렌드) */
 window.SM = window.SM || {};
 
-SM.VERSION = '1.5.0';
+SM.VERSION = '1.6.0';
 SM.SETTINGS_KEY = 'shopeemate.settings.v1';
 SM.GEMINI_KEY = 'shopeemate.gemini.v1';
 SM.INPUTS_KEY = 'shopeemate.inputs.v1';
@@ -13,6 +13,7 @@ SM.CLIENT_KEY = 'shopeemate.clientId.v1';
 SM.ONBOARD_KEY = 'shopeemate.onboarding.v1';
 SM.LAST_BACKUP_KEY = 'shopeemate.lastBackup.v1';
 SM.TEMPLATE_KEY = 'shopeemate.templates.v1'; /* v1.5.0 — AI 현지화 설명 템플릿 (최대 10개, localStorage) */
+SM.DASH_KEY = 'shopeemate.dashboard.v1'; /* v1.6.0 — 대시보드 시작하기 가이드 진행 플래그 (브라우저 로컬) */
 
 /* ───── 실시간 환율 (v1.3.0) — open.er-api.com / KRW 기준, 6시간 캐시 ───── */
 SM.FX_CONFIG = {

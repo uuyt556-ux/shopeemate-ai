@@ -144,15 +144,21 @@
     return { file: filename, rows: rows.length - 1, products: list.length, sheets: wb.SheetNames.slice() };
   }
 
-  /* ───────── 원클릭 대량 소싱 엑셀 (상품 × 선택 국가) ───────── */
-  async function exportBulk(results, codes) {
+  /* ───────── 원클릭 대량 소싱 엑셀 (상품 × 선택 국가) ─────────
+   * v1.6.0: opts(선택) — 원클릭 전체 실행에서 ① 추가 컬럼(옵션·검수·9:16 카드·영상 파일명)
+   *   ② 추가 시트(검수결과·옵션변환) ③ 파일명 ④ 읽기안내 보충을 얹을 수 있다. opts 가 없으면 기존과 동일. */
+  async function exportBulk(results, codes, opts) {
+    opts = opts || {};
     const XLSX = await load();
     if (!results || !results.length) throw new Error('먼저 원클릭 AI 대량 소싱을 실행해 주세요');
 
     const header = ['상품번호', '상품명(한국어)', '카테고리', '원가(KRW)', '무게(g)', '국가코드', '국가', '통화',
       '현지어 상품명(SEO)', '핵심 포인트', '상세 설명', '해시태그',
       '권장 정가(현지)', '할인가(현지)', '권장 정가(KRW)', '예상 순수익(KRW)', '실마진율(%)', '1:1 이미지 파일명', '카피 생성방식'];
-    const rows = [header];
+    const extraHeaders = Array.isArray(opts.extraHeaders) ? opts.extraHeaders : [];
+    const extraCells = Array.isArray(opts.extraCells) ? opts.extraCells : [];
+    const headerAll = header.concat(extraHeaders);
+    const rows = [headerAll];
 
     results.forEach(function (res, i) {
       codes.forEach(function (code) {
@@ -160,7 +166,7 @@
         const lr = res.localized[code];
         if (!mr || !lr) return;
         const dec = mr.country.decimals ? '#,##0.00' : '#,##0';
-        rows.push([
+        const row = [
           num(i + 1, '0'), res.product.name, (S.bulk && S.bulk.catKo) ? S.bulk.catKo(res.product.category) : String(res.product.category || ''),
           num(Math.round(res.product.costKrw), '#,##0'), num(Math.round(res.product.weightG), '#,##0'),
           code, mr.country.name, mr.country.currency,
@@ -171,25 +177,40 @@
           mr.feasible ? num(Number(mr.marginPct.toFixed(1)), '0.0"%"') : '',
           res.thumbName,
           lr.source === 'proxy' ? '내장 AI(' + (lr.model || '') + ')' : (lr.source === 'gemini' ? '내 Gemini 키(' + (lr.model || '') + ')' : '템플릿 즉시 생성')
-        ]);
+        ];
+        if (extraHeaders.length) {
+          const ec = Array.isArray(extraCells[i]) ? extraCells[i] : [];
+          for (let k = 0; k < extraHeaders.length; k++) row.push(ec[k] === undefined || ec[k] === null ? '' : ec[k]);
+        }
+        rows.push(row);
       });
     });
 
     const wb = XLSX.utils.book_new();
-    const ws = toSheet(XLSX, rows, [9, 26, 10, 11, 9, 9, 12, 8, 44, 48, 64, 30, 14, 14, 14, 14, 11, 22, 22]);
-    const wsGuide = guideSheet(XLSX, '쇼피메이트 AI v' + S.VERSION + ' — 대량등록 준비 엑셀', [
-      ['시트 구성', '대량등록 = 상품 × 국가별 현지화 카피·마진·이미지 파일명 / 읽기안내 = 이 시트'],
+    const widths = [9, 26, 10, 11, 9, 9, 12, 8, 44, 48, 64, 30, 14, 14, 14, 14, 11, 22, 22]
+      .concat(extraHeaders.map(function (h) { return /설명|옵션|검수/.test(h) ? 32 : 24; }));
+    const ws = toSheet(XLSX, rows, widths);
+    const guideLines = [
+      ['시트 구성', (Array.isArray(opts.extraSheets) && opts.extraSheets.length ? opts.extraSheets.map(function (x) { return x.name; }).join(' · ') + ' · ' : '') + '대량등록 = 상품 × 국가별 현지화 카피·마진·이미지/영상 파일명 / 읽기안내 = 이 시트'],
       ['사용 방법', '쇼피 판매자센터의 대량등록 템플릿(마켓별 컬럼)에 이 시트의 값을 복사·매핑해 업로드하세요. 컬럼 순서는 쇼피 공식 템플릿과 다를 수 있습니다.'],
       ['카피 검수', 'AI·템플릿이 만든 상품명·상세·해시태그는 업로드 전에 실제 상품과 맞는지 꼭 검수해 주세요.'],
       ['환율', fxNote()],
       ['요율', '마진·판매가는 참고용 기본값으로 계산한 예상치이며 실제 정산과 다를 수 있습니다.'],
       ['이미지', '1:1 이미지 파일명은 앱에서 PNG로 저장한 썸네일 파일 이름입니다.']
-    ]);
+    ];
+    if (Array.isArray(opts.guideLines)) opts.guideLines.forEach(function (l) { guideLines.push(l); });
+    const wsGuide = guideSheet(XLSX, '쇼피메이트 AI v' + S.VERSION + ' — 대량등록 준비 엑셀', guideLines);
     XLSX.utils.book_append_sheet(wb, ws, '대량등록');
+    if (Array.isArray(opts.extraSheets)) {
+      opts.extraSheets.forEach(function (sh) {
+        if (!sh || !sh.name || !Array.isArray(sh.rows) || !sh.rows.length) return;
+        XLSX.utils.book_append_sheet(wb, toSheet(XLSX, sh.rows, sh.widths), sh.name);
+      });
+    }
     XLSX.utils.book_append_sheet(wb, wsGuide, '읽기안내');
 
     const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-    const filename = 'shopeemate-bulk-registration-v' + S.VERSION + '.xlsx';
+    const filename = opts.filename || ('shopeemate-bulk-registration-v' + S.VERSION + '.xlsx');
     downloadBlob(new Blob([out], { type: MIME }), filename);
     return { file: filename, rows: rows.length - 1, products: results.length, sheets: wb.SheetNames.slice() };
   }

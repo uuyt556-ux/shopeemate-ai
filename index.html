@@ -6,9 +6,10 @@
   <meta name="color-scheme" content="light only">
   <meta name="theme-color" content="#ffffff">
   <title>쇼피메이트 AI — 8개국 마진 계산 · AI 현지화 · 숏폼 썸네일 · 원클릭 대량 소싱 · 운영·트렌드</title>
-  <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기(실시간 환율·CSV·엑셀 .xlsx), 내장 AI 현지화 상품명·상세 카피(키리스), 10초 숏폼·썸네일·모션 영상(.webm), 가상 모델 컷(초상권 0원) 4종 합성, 원클릭 AI 대량 소싱, BUSINESS 운영·트렌드. 포트원(PortOne V2) + KG이니시스 정기결제·구독 관리 연동(v1.5.0).">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.5.0">
+  <meta name="description" content="쇼피(Shopee) 8개국 크로스보더 셀러를 위한 마진·판매가 계산기(실시간 환율·CSV·엑셀 .xlsx), 내장 AI 현지화 상품명·상세 카피(키리스), 10초 숏폼·썸네일·모션 영상(.webm), 가상 모델 컷(초상권 0원) 4종 합성, 원클릭 AI 대량 소싱, BUSINESS 운영·트렌드. 포트원(PortOne V2) + KG이니시스 정기결제·구독 관리 연동(v1.6.0).">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.6.0">
   <link rel="stylesheet" href="css/styles.css?v=1.5.0g">
+  <link rel="stylesheet" href="css/v160.css?v=1.6.0">
   <script>
     /* v1.4.1 — #login 해시로 진입하면 스플래시 인트로를 건너뛰고 로그인 화면을 바로 표시 */
     if (location.hash === '#login') document.documentElement.className += ' auth-hash';
@@ -23,7 +24,7 @@
     <div class="splash-inner">
       <div class="splash-logo splash-item">
         <span class="splash-mark" aria-hidden="true">
-          <svg viewBox="0 0 48 48" width="76" height="76"><defs><linearGradient id="smLogoBgSplash" x1="6" y1="4" x2="42" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38BDF8"/><stop offset=".52" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient><linearGradient id="smLogoBoltSplash" x1="21" y1="22" x2="29" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#smLogoBgSplash)"/><path d="M17.5 19.2v-2.3a6.5 6.5 0 0 1 13 0v2.3" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><rect x="11.5" y="18.6" width="25" height="20.4" rx="4.4" fill="#fff"/><path d="M26.3 21.9 20.4 30.1h3.9l-1 6.1 6.5-8.5h-4l.5-5.8z" fill="url(#smLogoBoltSplash)"/><path d="M38.2 5.6c.5 2.8 1.6 3.9 4.4 4.4-2.8.5-3.9 1.6-4.4 4.4-.5-2.8-1.6-3.9-4.4-4.4 2.8-.5 3.9-1.6 4.4-4.4z" fill="#fff"/><circle cx="9.6" cy="12" r="1.5" fill="#fff" opacity=".9"/></svg>
+          <svg viewBox="0 0 48 48" width="76" height="76"><defs><linearGradient id="smLogoBgSplash" x1="6" y1="4" x2="42" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FB923C"/><stop offset=".52" stop-color="#EA580C"/><stop offset="1" stop-color="#C2410C"/></linearGradient><linearGradient id="smLogoBoltSplash" x1="21" y1="22" x2="29" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#smLogoBgSplash)"/><path d="M17.5 19.2v-2.3a6.5 6.5 0 0 1 13 0v2.3" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><rect x="11.5" y="18.6" width="25" height="20.4" rx="4.4" fill="#fff"/><path d="M26.3 21.9 20.4 30.1h3.9l-1 6.1 6.5-8.5h-4l.5-5.8z" fill="url(#smLogoBoltSplash)"/><path d="M38.2 5.6c.5 2.8 1.6 3.9 4.4 4.4-2.8.5-3.9 1.6-4.4 4.4-.5-2.8-1.6-3.9-4.4-4.4 2.8-.5 3.9-1.6 4.4-4.4z" fill="#fff"/><circle cx="9.6" cy="12" r="1.5" fill="#fff" opacity=".9"/></svg>
         </span>
         <span class="splash-word">Shopeemate <span class="brand-ai">AI</span></span>
       </div>
@@ -35,92 +36,236 @@
     <div class="splash-progress" aria-hidden="true"><span></span></div>
   </div>
 
-  <header class="site-nav" id="top">
-    <div class="container nav-inner">
-      <a class="brand" href="#top" aria-label="Shopeemate AI 홈">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 48 48" width="38" height="38"><defs><linearGradient id="smLogoBgNav" x1="6" y1="4" x2="42" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38BDF8"/><stop offset=".52" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient><linearGradient id="smLogoBoltNav" x1="21" y1="22" x2="29" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#smLogoBgNav)"/><path d="M17.5 19.2v-2.3a6.5 6.5 0 0 1 13 0v2.3" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><rect x="11.5" y="18.6" width="25" height="20.4" rx="4.4" fill="#fff"/><path d="M26.3 21.9 20.4 30.1h3.9l-1 6.1 6.5-8.5h-4l.5-5.8z" fill="url(#smLogoBoltNav)"/><path d="M38.2 5.6c.5 2.8 1.6 3.9 4.4 4.4-2.8.5-3.9 1.6-4.4 4.4-.5-2.8-1.6-3.9-4.4-4.4 2.8-.5 3.9-1.6 4.4-4.4z" fill="#fff"/><circle cx="9.6" cy="12" r="1.5" fill="#fff" opacity=".9"/></svg>
-        </span>
-        <span class="brand-text">
-          <strong>Shopeemate <span class="brand-ai">AI</span></strong>
-          <small>쇼피메이트 · 원철프로그램연구소</small>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="#workspace" data-tab-link="margin">마진 계산기</a>
-        <a href="#workspace" data-tab-link="localize">AI 현지화</a>
-        <a href="#workspace" data-tab-link="creative">숏폼·썸네일</a>
-        <a href="#workspace" data-tab-link="bulk">원클릭 대량 소싱</a>
-        <a href="#workspace" data-tab-link="ops">운영·트렌드</a>
-        <a href="#pricing">요금제</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="nav-menu-btn" id="btnNavMenu" type="button" aria-label="메뉴 열기" aria-controls="mobileNav" aria-expanded="false">≡</button>
-        <button class="btn btn-ghost btn-sm" id="btnSettingsNav" type="button">⚙ 설정</button>
-        <button class="btn btn-ghost btn-sm nav-login-btn" id="navLoginBtn" type="button">로그인</button>
-        <a class="btn btn-primary btn-sm" id="navCta" href="#workspace">무료로 시작하기</a>
-        <span class="nav-user" id="navUser" hidden>
-          <span class="nav-user-avatar" id="navUserAvatar" aria-hidden="true">D</span>
-          <span class="nav-user-name" id="navUserName"></span>
-        </span>
-        <button class="btn btn-ghost btn-sm" id="navAccountBtn" type="button">💳 내 구독</button>
-        <button class="btn btn-outline btn-sm" id="navLogoutBtn" type="button" hidden>로그아웃</button>
+  <div class="app-shell">
+    <!-- ───────────── v1.6.0 좌측 고정 사이드바 (모바일 ≤980px 은 드로어) ───────────── -->
+    <aside class="sidebar" id="mobileNav" aria-label="메인 메뉴" hidden>
+      <div class="side-head">
+        <a class="brand side-brand" href="#top" data-view-link="dashboard" aria-label="쇼피메이트 AI 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="32" height="32"><defs><linearGradient id="smLogoBgSide" x1="6" y1="4" x2="42" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FB923C"/><stop offset=".52" stop-color="#EA580C"/><stop offset="1" stop-color="#C2410C"/></linearGradient><linearGradient id="smLogoBoltSide" x1="21" y1="22" x2="29" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF7ED"/><stop offset="1" stop-color="#FDE68A"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#smLogoBgSide)"/><path d="M17.5 19.2v-2.3a6.5 6.5 0 0 1 13 0v2.3" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><rect x="11.5" y="18.6" width="25" height="20.4" rx="4.4" fill="#fff"/><path d="M26.3 21.9 20.4 30.1h3.9l-1 6.1 6.5-8.5h-4l.5-5.8z" fill="url(#smLogoBoltSide)"/><path d="M38.2 5.6c.5 2.8 1.6 3.9 4.4 4.4-2.8.5-3.9 1.6-4.4 4.4-.5-2.8-1.6-3.9-4.4-4.4 2.8-.5 3.9-1.6 4.4-4.4z" fill="#fff"/><circle cx="9.6" cy="12" r="1.5" fill="#fff" opacity=".9"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>쇼피메이트 <span class="brand-ai">AI</span></strong>
+            <small>크로스보더 Shopee 셀러 도우미</small>
+          </span>
+        </a>
+        <button class="side-close" id="btnSideClose" type="button" aria-label="메뉴 닫기">✕</button>
       </div>
-    </div>
-    <nav class="mobile-nav" id="mobileNav" aria-label="모바일 주요 메뉴" hidden>
-      <a href="#workspace" data-tab-link="margin">🧮 마진 계산기</a>
-      <a href="#workspace" data-tab-link="localize">✨ AI 현지화</a>
-      <a href="#workspace" data-tab-link="creative">🎬 숏폼·썸네일</a>
-      <a href="#workspace" data-tab-link="bulk">⚡ 원클릭 대량 소싱</a>
-      <a href="#workspace" data-tab-link="tools">🛠 자동화 도구</a>
-      <a href="#workspace" data-tab-link="ops">📊 운영·트렌드</a>
-      <a href="#pricing">💳 요금제</a>
-      <a href="#faq">❓ FAQ</a>
-      <button class="mobile-nav-item" id="btnMobileLogin" type="button">🔐 로그인</button>
-      <span class="mobile-nav-user" id="btnMobileUser" hidden>
-        <span class="nav-user-avatar" id="mobileUserAvatar" aria-hidden="true">D</span>
-        <span class="mobile-nav-user-txt"><strong id="mobileUserName"></strong><small id="mobileUserSub">데모 로그인 · 브라우저 저장</small></span>
-      </span>
-      <button class="mobile-nav-item" id="btnMobileAccount" type="button">💳 내 구독·결제</button>
-      <button class="mobile-nav-item" id="btnMobileLogout" type="button" hidden>🚪 로그아웃</button>
-      <button class="mobile-nav-item" id="btnNavSettings" type="button">⚙ 설정</button>
-    </nav>
-  </header>
 
-  <main>
-    <!-- ───────────── HERO ───────────── -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <p class="hero-kicker">상품은 있는데, 8개국 가격·수수료 계산이 막막하시죠?</p>
-        <h1><span class="grad">쇼피메이트 AI</span>로<br>8개국 마진 계산부터 원클릭 대량 소싱·현지화·숏폼까지</h1>
-        <p class="hero-sub">복잡한 크로스보더 계산을 <strong>하나의 웹앱</strong>으로 — 쇼피 API 심사 없이 지금 바로 체험하세요.</p>
-        <div class="hero-checks" role="list">
-          <span role="listitem">✅ 8개국 마진·판매가 자동 계산 + CSV · <strong>엑셀(.xlsx)</strong></span>
-          <span role="listitem">✅ <strong>실시간 환율</strong> 자동 반영 (open.er-api.com · 6시간 캐시)</span>
-          <span role="listitem">✅ <strong>내장 AI 현지화</strong> 상품명·상세 카피 (별도 API 키 없이 · 6개 언어)</span>
-          <span role="listitem">✅ 1:1 썸네일 · 9:16 숏폼 카드 무료 렌더</span>
-          <span role="listitem">⚡ <strong>원클릭 AI 대량 소싱</strong> — 5상품 한 번에 마진·현지화·썸네일·CSV/.xlsx</span>
-          <span role="listitem">📊 <strong>운영·트렌드</strong> — 통합 대시보드·매입가·캠페인·부스팅·플래시딜·AI 트렌드</span>
-          <span role="listitem">🛠 <strong>자동화 도구</strong> — 반품·손실률 정밀 마진 + 판매가 역산 · 옵션 자동 변환 · 등록 전 자동 검수 · 가격·품절 변동 비교</span>
-          <span role="listitem">🎬 10초 모션 영상 미리보기(.webm) 무료 · AI 상품 비디오 부가 서비스</span>
-          <span role="listitem">✅ 내 Gemini API 키(BYO) 고급 설정 지원 · 내 PC·휴대폰에서 바로 실행</span>
+      <p class="side-label">메인 메뉴</p>
+      <nav class="side-menu" aria-label="쇼피메이트 AI 메인 메뉴">
+        <button class="side-item is-active" type="button" data-view-link="dashboard"><span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>대시보드</span></button>
+        <button class="side-item side-item-oc" type="button" data-view-link="workspace" data-tab-link="oneclick"><span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><span>원클릭 자동 생성</span><span class="side-badge">NEW</span></button>
+        <button class="side-item" type="button" data-view-link="workspace" data-tab-link="margin"><span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span><span>마진·판매가 계산</span></button>
+        <div class="side-group">
+          <button class="side-item" type="button" data-view-link="workspace" data-tab-link="bulk"><span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3 8.5 12 14l9-5.5M12 14v7"/></svg></span><span>원클릭 대량 소싱</span></button>
+          <button class="side-sub" type="button" data-view-link="workspace" data-tab-link="tools"><span>자동화 도구</span><small>옵션 변환 · 키워드 검수 · Diff</small></button>
         </div>
-        <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="#workspace">무료로 체험 시작하기 →</a>
-          <button class="btn btn-outline btn-lg" id="btnHeroPricing" type="button">요금제 보기</button>
-          <button class="btn btn-ghost btn-lg hero-guide-btn" id="btnGuideAgain" type="button">🚀 3단계 빠른 시작 가이드</button>
+        <div class="side-group">
+          <button class="side-item" type="button" data-view-link="workspace" data-tab-link="localize"><span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span>AI 카피·썸네일</span></button>
+          <button class="side-sub" type="button" data-view-link="workspace" data-tab-link="creative"><span>썸네일 · 숏폼 · 10초 영상</span><small>내 사진 합성 3종 · 가상 모델 컷 4종</small></button>
         </div>
-        <p class="hero-meta">v1.5.0 · 실시간 환율 반영 · 요율은 <strong>참고용 기본값</strong>(직접 수정 가능) · 결제 <strong>포트원 + KG이니시스</strong> (PG 심사·키 등록 대기)</p>
+        <button class="side-item" type="button" data-view-link="workspace" data-tab-link="ops"><span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg></span><span>운영·트렌드</span></button>
+        <button class="side-item" type="button" data-view-link="pricing"><span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><span>요금제·구독</span></button>
+        <button class="side-item" type="button" data-view-link="faq"><span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span>이용약관·FAQ</span></button>
+      </nav>
+
+      <!-- 모바일 드로어 전용 계정 영역 (데스크톱은 상단 헤더바에서 처리) -->
+      <div class="side-account">
+        <span class="mobile-nav-user" id="btnMobileUser" hidden>
+          <span class="nav-user-avatar" id="mobileUserAvatar" aria-hidden="true">D</span>
+          <span class="mobile-nav-user-txt"><strong id="mobileUserName"></strong><small id="mobileUserSub">데모 로그인 · 브라우저 저장</small></span>
+        </span>
+        <button class="side-item side-account-btn" id="btnMobileLogin" type="button">로그인</button>
+        <button class="side-item side-account-btn" id="btnMobileAccount" type="button">내 구독·결제</button>
+        <button class="side-item side-account-btn" id="btnMobileLogout" type="button" hidden>로그아웃</button>
+        <button class="side-item side-account-btn" id="btnNavSettings" type="button">설정</button>
+      </div>
+
+      <div class="side-bottom">
+        <button class="side-upgrade" id="btnSideUpgrade" type="button" data-view-link="pricing">
+          <span class="side-upgrade-ico" aria-hidden="true">↑</span>
+          <span class="side-upgrade-txt"><strong>요금제 업그레이드</strong><small>더 많은 기능 이용하기</small></span>
+        </button>
+        <div class="side-status" id="sideStatus"><span class="side-dot" id="sideFxDot" aria-hidden="true"></span><span>8개국 지원 · <b id="sideFxText">환율 확인 중…</b></span></div>
+        <button class="side-relock" id="btnRelock" type="button">🔒 다시 잠그기</button>
+      </div>
+    </aside>
+    <div class="side-scrim" id="sideScrim" hidden></div>
+
+    <div class="app-main">
+      <!-- ───────────── v1.6.0 상단 슬림 헤더바 ───────────── -->
+      <header class="topbar" id="top">
+        <div class="topbar-left">
+          <button class="topbar-menu" id="btnNavMenu" type="button" aria-label="메뉴 열기" aria-controls="mobileNav" aria-expanded="false">≡</button>
+          <div class="topbar-title"><strong id="topbarTitle">대시보드</strong><span id="topbarSub">Shopee 8개국 셀러 작업 통합 현황</span></div>
+        </div>
+        <div class="topbar-right">
+          <div class="status-chips" role="status" aria-label="실시간 상태">
+            <span class="chip" id="chipPlan" title="현재 플랜"><span class="chip-k">플랜</span><b>FREE</b></span>
+            <span class="chip chip-opt" id="chipMargin" title="마진 계산 상품"><span class="chip-k">마진 상품</span><b>1건</b></span>
+            <span class="chip chip-opt" id="chipSourcing" title="소싱 목록"><span class="chip-k">소싱 목록</span><b>0건</b></span>
+            <span class="chip" id="chipFx" title="실시간 환율 상태"><span class="dot" id="fxDotTop" aria-hidden="true"></span><span class="chip-k">환율</span><b>확인 중</b></span>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn btn-ghost btn-sm top-guide" id="btnGuideAgain" type="button">사용 가이드</button>
+            <button class="btn btn-ghost btn-sm top-icon-btn" id="btnSettingsNav" type="button" aria-label="설정" title="설정">⚙</button>
+            <button class="btn btn-outline btn-sm" id="navLoginBtn" type="button">로그인</button>
+            <span class="nav-user" id="navUser" hidden>
+              <span class="nav-user-avatar" id="navUserAvatar" aria-hidden="true">D</span>
+              <span class="nav-user-name" id="navUserName"></span>
+            </span>
+            <button class="btn btn-ghost btn-sm" id="navAccountBtn" type="button">내 구독</button>
+            <button class="btn btn-outline btn-sm" id="navLogoutBtn" type="button" hidden>로그아웃</button>
+            <a class="btn btn-primary btn-sm" id="navCta" href="#workspace" data-tab-link="margin">무료로 시작하기</a>
+          </div>
+        </div>
+      </header>
+
+  <main class="view-host" id="viewHost">
+    <!-- ───────────── v1.6.0 대시보드 (첫 화면 · 공개) ───────────── -->
+    <section class="view dash view-dashboard is-active" id="view-dashboard" data-view="dashboard" aria-label="대시보드">
+      <div class="view-inner">
+        <div class="dash-head">
+          <div class="dash-head-title">
+            <h1>대시보드</h1>
+            <p>Shopee 8개국 셀러 작업 통합 현황</p>
+          </div>
+          <div class="dash-head-actions">
+            <label class="dash-select" for="dashCountryFilter"><span>기준</span>
+              <select id="dashCountryFilter" aria-label="국가 기준 선택">
+                <option value="ALL">8개국 평균</option>
+                <option value="SG">🇸🇬 싱가포르</option>
+                <option value="MY">🇲🇾 말레이시아</option>
+                <option value="PH">🇵🇭 필리핀</option>
+                <option value="VN">🇻🇳 베트남</option>
+                <option value="TH">🇹🇭 태국</option>
+                <option value="TW">🇹🇼 대만</option>
+                <option value="BR">🇧🇷 브라질</option>
+                <option value="MX">🇲🇽 멕시코</option>
+              </select>
+            </label>
+            <button class="btn btn-primary dash-sync" id="btnDashFx" type="button">환율 동기화</button>
+          </div>
+        </div>
+
+        <div class="dash-banner" role="region" aria-label="플랜 안내">
+          <div class="dash-banner-txt">
+            <span class="dash-banner-badge">FREE PLAN</span>
+            <div>
+              <strong>FREE 플랜으로 8개국 마진·반자동 엑셀 기능을 바로 체험해 보세요</strong>
+              <small>모든 도구가 지금 열려 있고, 유료 결제는 PG 심사·키 등록 후 시작됩니다.</small>
+            </div>
+          </div>
+          <button class="dash-banner-cta" id="btnHeroPricing" type="button">업그레이드</button>
+        </div>
+
+        <!-- v1.6.0 — 원클릭 전체 실행 (소싱 → 영상 → 대량엑셀) CTA 카드 -->
+        <article class="dash-card oc-cta" id="dashOneClick">
+          <div class="oc-cta-main">
+            <span class="oc-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
+            <div class="oc-cta-txt">
+              <span class="oc-cta-kicker">ONE-CLICK PIPELINE</span>
+              <h3>원클릭 전체 실행 — 소싱 → 영상 → 대량엑셀</h3>
+              <p>상품 목록만 넣고 버튼 한 번! 8개국 마진·옵션 변환·위험 키워드 검수·AI 카피·썸네일·10초 영상·쇼피 대량등록 엑셀(.xlsx)까지 자동으로 완성됩니다.</p>
+            </div>
+            <button class="btn btn-orange oc-cta-btn" id="btnOneClickGo" type="button" data-tab-link="oneclick">🚀 원클릭 전체 실행</button>
+          </div>
+          <div class="oc-cta-steps" aria-hidden="true">
+            <span>① 소싱·8개국 마진</span><i>→</i><span>② 옵션 한→영</span><i>→</i><span>③ 위험 키워드 검수</span><i>→</i><span>④ AI 현지화 카피</span><i>→</i><span>⑤ 썸네일 1:1·9:16</span><i>→</i><span>⑥ 10초 모션 영상</span><i>→</i><span>⑦ 대량등록 엑셀</span>
+          </div>
+        </article>
+
+        <!-- 4열 핵심 KPI 카드 -->
+        <div class="kpi-grid">
+          <article class="kpi-card" id="kpiMargin">
+            <header class="kpi-head"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg></span><span>예상 평균 마진</span><span class="kpi-tag" id="kpiMarginTag">8개국 평균</span></header>
+            <div class="kpi-value is-empty" id="kpiMarginValue">계산 전</div>
+            <p class="kpi-note" id="kpiMarginNote">마진 계산기를 실행하면 8개국 평균 실마진율이 표시됩니다.</p>
+            <div class="kpi-foot" id="kpiMarginFoot"></div>
+          </article>
+          <article class="kpi-card" id="kpiProducts">
+            <header class="kpi-head"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg></span><span>등록 준비 상품</span><span class="kpi-tag" id="kpiProductsTag">마진 + 소싱</span></header>
+            <div class="kpi-value" id="kpiProductsValue">0<small>건</small></div>
+            <div class="kpi-progress" aria-hidden="true"><span id="kpiProductsBar" style="width:0%"></span></div>
+            <p class="kpi-note" id="kpiProductsNote">마진 0건 · 소싱 0건 · 요율 설정률 0%(0/8개국)</p>
+          </article>
+          <article class="kpi-card" id="kpiCheck">
+            <header class="kpi-head"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>검수·옵션 현황</span><span class="kpi-tag" id="kpiCheckTag">위험 키워드 · 옵션</span></header>
+            <div class="kpi-value is-empty" id="kpiCheckValue">대기</div>
+            <p class="kpi-note" id="kpiCheckNote">위험 키워드 검수 0건 · 옵션 변환 0건 · 가격·품절 비교 0건</p>
+            <div class="kpi-foot" id="kpiCheckFoot"></div>
+          </article>
+          <article class="kpi-card" id="kpiReady">
+            <header class="kpi-head"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></span><span>전체 작업 준비율</span><span class="kpi-tag" id="kpiReadyTag">4단계 가이드</span></header>
+            <div class="kpi-value" id="kpiReadyValue">0%</div>
+            <div class="kpi-progress" aria-hidden="true"><span id="kpiReadyBar" style="width:0%"></span></div>
+            <p class="kpi-note" id="kpiReadyNote">완료 0/4 · 남은 단계 4</p>
+          </article>
+        </div>
+
+        <!-- 최근 작업 · 소싱 내역 -->
+        <article class="dash-card dash-recent" id="dashRecent">
+          <header class="dash-card-head">
+            <div><h3>최근 작업 · 소싱 내역</h3><p>이 브라우저에서 진행한 마진·소싱·자동화 작업을 한눈에 확인하세요.</p></div>
+            <button class="btn btn-outline btn-xs" type="button" data-tab-link="bulk">대량 소싱 열기</button>
+          </header>
+          <div class="dash-recent-body" id="dashRecentBody"></div>
+        </article>
+
+        <!-- 하단 2열 분할: 최근 AI·자동화 활동 + 시작하기 가이드 -->
+        <div class="dash-split">
+          <article class="dash-card dash-activity" id="dashActivity">
+            <header class="dash-card-head">
+              <div><h3>최근 AI·자동화 활동</h3><p>현지화 카피·검수·옵션 변환 등 자동화 실행 내역</p></div>
+            </header>
+            <div class="dash-activity-body" id="dashActivityBody"></div>
+          </article>
+
+          <article class="dash-card dash-guide" id="dashGuide">
+            <header class="dash-card-head">
+              <div><h3>시작하기 가이드</h3><p>4단계만 따라 하면 첫 쇼피 상품 준비가 끝납니다.</p></div>
+              <span class="guide-count" id="guideCount">0/4 완료</span>
+            </header>
+            <div class="guide-progress-row">
+              <div class="guide-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="guideBarWrap"><span id="guideBar" style="width:0%"></span></div>
+              <span class="guide-pct" id="guidePct">0%</span>
+            </div>
+            <ul class="guide-steps" id="guideSteps">
+              <li class="guide-step" data-step="1" data-go-tab="margin">
+                <span class="guide-check" aria-hidden="true"></span>
+                <div class="guide-step-txt"><strong>8개국 마진·매입가 설정하기</strong><small>상품 원가·무게를 입력하고 8개국 마진을 확인하세요</small></div>
+                <button class="guide-go" type="button" data-tab-link="margin">바로가기 →</button>
+              </li>
+              <li class="guide-step" data-step="2" data-go-tab="bulk">
+                <span class="guide-check" aria-hidden="true"></span>
+                <div class="guide-step-txt"><strong>대량 소싱·엑셀 생성하기</strong><small>상품 목록을 넣고 쇼피 대량등록용 .xlsx를 만들어 보세요</small></div>
+                <button class="guide-go" type="button" data-tab-link="bulk">바로가기 →</button>
+              </li>
+              <li class="guide-step" data-step="3" data-go-tab="localize">
+                <span class="guide-check" aria-hidden="true"></span>
+                <div class="guide-step-txt"><strong>AI 카피·썸네일 만들기</strong><small>8개국 현지화 카피와 1:1·9:16 썸네일을 생성하세요</small></div>
+                <button class="guide-go" type="button" data-tab-link="localize">바로가기 →</button>
+              </li>
+              <li class="guide-step" data-step="4" data-go-tab="tools">
+                <span class="guide-check" aria-hidden="true"></span>
+                <div class="guide-step-txt"><strong>위험 키워드 검수 완료하기</strong><small>등록 전 자동 검수로 위험 키워드·누락 항목을 확인하세요</small></div>
+                <button class="guide-go" type="button" data-tab-link="tools">바로가기 →</button>
+              </li>
+            </ul>
+            <p class="guide-foot-text" id="guideFootText">지금 시작하면 첫 상품 준비까지 4단계면 충분합니다.</p>
+            <button class="btn btn-primary btn-block guide-next" id="btnGuideNext" type="button">다음 단계 진행하기</button>
+          </article>
+        </div>
       </div>
     </section>
-
     <!-- ───────────── WORKSPACE (3 TABS) ───────────── -->
-    <section class="workspace" id="workspace">
+    <section class="view workspace" id="workspace" data-view="workspace">
       <div class="container">
-        <div class="section-head center">
+        <div class="section-head">
           <span class="eyebrow">WORKSPACE</span>
-          <h2>셀러가 매일 쓰는 도구 6가지</h2>
-          <p>마진 계산 → AI 현지화 → 썸네일·숏폼·모션 영상 → 원클릭 대량 소싱 → 자동화 도구(옵션·검수·변동 비교) → 운영·트렌드까지, 탭 하나로 이어서 처리하세요.</p>
+          <h2>셀러가 매일 쓰는 도구 7가지</h2>
+          <p><strong>🚀 원클릭 전체 실행</strong>(소싱→옵션→검수→AI 카피→썸네일→10초 영상→대량엑셀)을 맨 앞에 두었습니다. 마진 계산 → AI 현지화 → 썸네일·숏폼·모션 영상 → 원클릭 대량 소싱 → 자동화 도구(옵션·검수·변동 비교) → 운영·트렌드까지, 탭 하나로 이어서 처리하세요.</p>
         </div>
 
         <!-- ───────────── v1.5.0g · 작업 공간 접근 잠금 게이트 ─────────────
@@ -146,11 +291,14 @@
 
         <div class="ws-lock-wrap" id="wsLockWrap" hidden>
           <div class="ws-toolbar">
-            <span class="ws-toolbar-state"><span class="ws-toolbar-dot" aria-hidden="true"></span>작업 공간 열림</span>
-            <button class="btn btn-outline btn-xs ws-relock-btn" id="btnRelock" type="button">🔒 다시 잠그기</button>
+            <span class="ws-toolbar-state"><span class="ws-toolbar-dot" aria-hidden="true"></span>작업 공간 열림 · 좌측 「다시 잠그기」로 언제든 잠글 수 있습니다</span>
           </div>
 
         <div class="tabbar" role="tablist" aria-label="쇼피메이트 AI 도구">
+          <button class="tab-btn tab-oneclick" role="tab" id="tab-oneclick" aria-controls="panel-oneclick" aria-selected="false" data-tab="oneclick" type="button">
+            <span class="tab-ico">🚀</span>
+            <span class="tab-txt"><strong>원클릭 전체 실행 <em class="tab-new">NEW</em></strong><small>소싱→영상→대량엑셀</small></span>
+          </button>
           <button class="tab-btn is-active" role="tab" id="tab-margin" aria-controls="panel-margin" aria-selected="true" data-tab="margin" type="button">
             <span class="tab-ico">🧮</span>
             <span class="tab-txt"><strong>8개국 마진 계산기</strong><small>마진·판매가 + CSV</small></span>
@@ -176,6 +324,96 @@
             <span class="tab-txt"><strong>운영·트렌드</strong><small>BUSINESS 7기능</small></span>
           </button>
         </div>
+
+        <!-- 탭 0: v1.6.0 원클릭 전체 실행 (소싱 → 영상 → 대량엑셀) -->
+        <section class="panel" id="panel-oneclick" role="tabpanel" aria-labelledby="tab-oneclick" hidden>
+          <div class="oc-head-card card">
+            <div class="oc-head-row">
+              <div>
+                <span class="oc-kicker">ONE-CLICK PIPELINE · v1.6.0</span>
+                <h3>🚀 원클릭 전체 실행 — 소싱 → 영상 → 대량엑셀</h3>
+                <p>상품 목록과 타깃 국가만 고르고 <strong>「🚀 원클릭 전체 실행」</strong> 버튼을 한 번 누르면 아래 7단계가 순서대로 자동 실행됩니다. 초보 셀러는 이 화면 하나만 써도 소싱부터 10초 영상·대량등록 엑셀까지 끝납니다.</p>
+              </div>
+              <span class="pill pill-blue" id="ocBadge">대기</span>
+            </div>
+          </div>
+
+          <div class="oc-grid">
+            <div class="card oc-input-card">
+              <div class="oc-block">
+                <div class="card-head"><h3>1. 상품 목록 입력</h3><p>한 줄에 상품 1개 — 상품명, 원가(KRW), 무게(g), 카테고리, 특징(/ 로 구분)</p></div>
+                <div class="form-actions oc-inline-actions">
+                  <button class="btn btn-outline btn-xs" id="ocSample" type="button">🧪 예시 3상품 불러오기</button>
+                  <label class="btn btn-outline btn-xs oc-file-lbl" for="ocFile">⬆ CSV·엑셀 업로드<input id="ocFile" type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label>
+                  <span class="hint inline" id="ocFileState">업로드된 파일 없음</span>
+                </div>
+                <textarea id="ocInput" rows="8" aria-label="원클릭 실행 상품 목록" placeholder="예: 제주 조각 감귤 1kg, 8500, 1100, 식품, 당도 높은 제주 감귤 / 산지직송 / 무농약 재배"></textarea>
+              </div>
+
+              <div class="oc-block">
+                <div class="card-head"><h3>2. 타깃 국가 (8개국)</h3><p>선택한 국가별 마진·현지화 카피·엑셀 행이 생성됩니다.</p></div>
+                <div class="chips oc-chips" id="ocCountries"></div>
+                <div class="form-actions oc-inline-actions">
+                  <button class="btn btn-outline btn-xs" id="ocAllCountries" type="button">8개국 전체 선택</button>
+                  <button class="btn btn-ghost btn-xs" id="ocMainCountries" type="button">주요 4개국</button>
+                  <span class="hint inline" id="ocCountryState">4개국 선택</span>
+                </div>
+              </div>
+
+              <div class="oc-block">
+                <div class="card-head"><h3>3. 대표 사진 (선택)</h3><p>사진을 올리면 9:16 숏폼 카드와 10초 영상에 내 사진이 합성됩니다. (기기 내 처리 · 서버 전송 없음)</p></div>
+                <div class="oc-photo-row">
+                  <label class="btn btn-outline btn-xs oc-file-lbl" for="ocPhoto">📷 사진 선택<input id="ocPhoto" type="file" accept="image/*" hidden></label>
+                  <img id="ocPhotoThumb" alt="대표 사진 미리보기" hidden>
+                  <span class="hint inline" id="ocPhotoState">선택된 사진 없음 — 기본 샘플 이미지 사용</span>
+                </div>
+              </div>
+
+              <div class="oc-block">
+                <div class="card-head"><h3>4. 옵션명 (선택 · 한→영 자동 변환)</h3><p>예: 블랙 / M / 12900 / 50 — 비워 두면 기본 옵션(블랙 M · 화이트 L)으로 자동 변환합니다.</p></div>
+                <textarea id="ocOptions" rows="3" aria-label="옵션명 입력 (한국어)" placeholder="블랙 / M / 12900 / 50&#10;화이트 / L / 13900 / 0"></textarea>
+              </div>
+
+              <label class="oc-check"><input type="checkbox" id="ocAllVideos"> <span>모든 상품의 10초 영상 생성 <small>(기본: 대표 상품 1편 · 상품 1편당 10초 실시간 녹화)</small></span></label>
+              <button class="btn btn-orange oc-run-btn" id="ocRun" type="button">🚀 원클릭 전체 실행</button>
+              <p class="hint">※ 10초 모션 영상은 브라우저에 내장된 Canvas + MediaRecorder 실시간 녹화(API 비용 0원)라 영상 1편당 약 10초가 걸립니다. 영상 생성은 <b>대표 상품 1편</b>이 기본이며, 위 체크박스로 모든 상품 영상을 만들 수 있습니다. AI 현지화는 내장 AI(키리스) → 한도 초과·오류 시 템플릿으로 자동 대체되어 멈추지 않습니다.</p>
+            </div>
+
+            <div class="card oc-progress-card">
+              <div class="card-head row">
+                <div><h3>실행 진행률</h3><p id="ocProgressSub">「🚀 원클릭 전체 실행」을 누르면 7단계가 순서대로 실행됩니다.</p></div>
+                <span class="oc-pct" id="ocPct">0%</span>
+              </div>
+              <div class="oc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ocBarWrap"><span id="ocBar"></span></div>
+              <ol class="oc-steps" id="ocSteps">
+            <li class="oc-step" data-step="1"><span class="oc-dot" aria-hidden="true"></span><div class="oc-step-txt"><strong>① 소싱 파싱 &amp; 8개국 마진·판매가 계산</strong><small>실시간 환율 반영 · 입력한 상품 목록 분석</small></div><span class="oc-step-state">대기</span></li>
+            <li class="oc-step" data-step="2"><span class="oc-dot" aria-hidden="true"></span><div class="oc-step-txt"><strong>② 옵션 한→영 자동 변환</strong><small>174항목 사전으로 색상·사이즈·용량 표준화·오류 감지</small></div><span class="oc-step-state">대기</span></li>
+            <li class="oc-step" data-step="3"><span class="oc-dot" aria-hidden="true"></span><div class="oc-step-txt"><strong>③ 위험 키워드 검수</strong><small>상품명·옵션·특징에서 판매 제한·위험 키워드 점검</small></div><span class="oc-step-state">대기</span></li>
+            <li class="oc-step" data-step="4"><span class="oc-dot" aria-hidden="true"></span><div class="oc-step-txt"><strong>④ AI 현지화 카피 생성</strong><small>내장 AI(키리스) → 429·오류 시 템플릿 자동 대체로 멈추지 않음</small></div><span class="oc-step-state">대기</span></li>
+            <li class="oc-step" data-step="5"><span class="oc-dot" aria-hidden="true"></span><div class="oc-step-txt"><strong>⑤ 썸네일 이미지 생성 (1:1 · 9:16)</strong><small>내 사진이 있으면 9:16 카드에 자동 합성 · 1080px PNG</small></div><span class="oc-step-state">대기</span></li>
+            <li class="oc-step" data-step="6"><span class="oc-dot" aria-hidden="true"></span><div class="oc-step-txt"><strong>⑥ 10초 모션 영상(.webm) 생성</strong><small>브라우저 Canvas + MediaRecorder · API 비용 0원</small></div><span class="oc-step-state">대기</span></li>
+            <li class="oc-step" data-step="7"><span class="oc-dot" aria-hidden="true"></span><div class="oc-step-txt"><strong>⑦ 쇼피 대량등록용 .xlsx 자동 생성 &amp; 다운로드</strong><small>카피·옵션·가격·검수 결과·이미지/영상 파일명 포함</small></div><span class="oc-step-state">대기</span></li>
+              </ol>
+              <p class="oc-log" id="ocLog" role="status" aria-live="polite">아직 실행 전입니다. 상품 목록을 넣고 「🚀 원클릭 전체 실행」을 눌러 주세요.</p>
+            </div>
+          </div>
+
+          <div class="card oc-result-card" id="ocResultCard" hidden>
+            <div class="card-head row">
+              <div><h3>완료 결과 · 원클릭 산출물</h3><p id="ocResultSub"></p></div>
+              <span class="pill pill-orange" id="ocResultBadge">완료</span>
+            </div>
+            <div class="oc-summary" id="ocSummary"></div>
+            <div class="oc-downloads">
+              <button class="btn btn-primary btn-sm" id="ocDlXlsx" type="button">⬇ 대량등록 엑셀(.xlsx) 다시 받기</button>
+              <button class="btn btn-outline btn-sm" id="ocDlThumbs" type="button">⬇ 1:1 썸네일 전체 PNG</button>
+              <button class="btn btn-outline btn-sm" id="ocDlTalls" type="button">⬇ 9:16 카드 전체 PNG</button>
+              <button class="btn btn-outline btn-sm" id="ocDlVideo" type="button">⬇ 10초 모션 영상(.webm)</button>
+              <button class="btn btn-outline btn-sm" id="ocDlOptCsv" type="button">⬇ 옵션 변환 CSV</button>
+            </div>
+            <div class="oc-results-list" id="ocResultsList"></div>
+          </div>
+        </section>
 
         <!-- 탭 1: 마진 계산기 -->
         <section class="panel is-active" id="panel-margin" role="tabpanel" aria-labelledby="tab-margin">
@@ -490,8 +728,8 @@
           <div class="bulk-notice" role="note">
             <span class="bulk-notice-ico" aria-hidden="true">⚡</span>
             <div>
-              <strong>원클릭 AI 대량 소싱 <span class="bulk-ver">v1.5.0</span> — 상품 등록 준비를 원클릭으로 완성!</strong>
-              <p>쇼피 오픈플랫폼 API 직접 등록·서버 기반 AI 실사 이미지 생성은 2단계 예정입니다. 월간 등록권 결제는 포트원 + KG이니시스 PG 심사·키 등록 후 열립니다. 현재 v1.5.0은 내장 AI 현지화 + 대량 마진·썸네일 생성 + 대량등록용 CSV·엑셀(.xlsx) 파일 출력 + URL 목록·빠른 검색·수익성 필터·등록 전 자동 검수를 제공합니다.</p>
+              <strong>원클릭 AI 대량 소싱 <span class="bulk-ver">v1.6.0</span> — 상품 등록 준비를 원클릭으로 완성!</strong>
+              <p>쇼피 오픈플랫폼 API 직접 등록·서버 기반 AI 실사 이미지 생성은 2단계 예정입니다. 월간 등록권 결제는 포트원 + KG이니시스 PG 심사·키 등록 후 열립니다. 현재 v1.6.0은 내장 AI 현지화 + 대량 마진·썸네일 생성 + 대량등록용 CSV·엑셀(.xlsx) 파일 출력 + URL 목록·빠른 검색·수익성 필터·등록 전 자동 검수를 제공합니다.</p>
             </div>
           </div>
 
@@ -1044,12 +1282,12 @@ https://ko.aliexpress.com/item/....html"></textarea>
     </section>
 
     <!-- ───────────── PRICING SECTION ───────────── -->
-    <section class="pricing" id="pricing">
+    <section class="view pricing" id="pricing" data-view="pricing">
       <div class="container">
         <div class="section-head center">
           <span class="eyebrow">PRICING</span>
           <h2>성장 단계에 맞는 플랜을 선택하세요</h2>
-          <p>월간 / 연간(15% 할인) 결제 주기를 선택하세요. 현재 v1.5.0은 모든 기능을 무료로 사용할 수 있으며, 유료 결제는 <strong>포트원(PortOne V2) + KG이니시스</strong>로 연동되어 키 등록·PG 심사 후 열립니다. 카드에는 <strong>지금 제공되는 기능</strong>과 <strong>2단계 예정 기능</strong>을 구분해 표시했습니다.</p>
+          <p>월간 / 연간(15% 할인) 결제 주기를 선택하세요. 현재 v1.6.0은 모든 기능을 무료로 사용할 수 있으며, 유료 결제는 <strong>포트원(PortOne V2) + KG이니시스</strong>로 연동되어 키 등록·PG 심사 후 열립니다. 카드에는 <strong>지금 제공되는 기능</strong>과 <strong>2단계 예정 기능</strong>을 구분해 표시했습니다.</p>
         </div>
         <div class="billing-toggle" role="group" aria-label="결제 주기 선택">
           <button class="billing-btn" type="button" data-billing="monthly" aria-pressed="false">월간 결제</button>
@@ -1092,13 +1330,24 @@ https://ko.aliexpress.com/item/....html"></textarea>
     </section>
 
     <!-- ───────────── FAQ ───────────── -->
-    <section class="faq" id="faq">
+    <section class="view faq" id="faq" data-view="faq">
       <div class="container faq-inner">
         <div class="section-head center">
           <span class="eyebrow">FAQ</span>
-          <h2>자주 묻는 질문</h2>
+          <h2>이용약관 · 자주 묻는 질문</h2>
+        </div>
+        <div class="faq-legal" aria-label="법적 고지 및 가이드">
+          <button class="legal-chip" type="button" data-open-modal="modalTerms">이용약관</button>
+          <button class="legal-chip" type="button" data-open-modal="modalPrivacy">개인정보처리방침</button>
+          <button class="legal-chip" type="button" data-open-modal="modalRefund">환불규정</button>
+          <button class="legal-chip" type="button" data-open-modal="modalHelp">고객센터 · FAQ</button>
+          <button class="legal-chip legal-chip-guide" id="btnHelpGuide" type="button">3단계 빠른 시작 가이드</button>
         </div>
         <details open>
+          <summary>v1.6.0에서 달라진 점은 무엇인가요?</summary>
+          <p>좌측 고정 사이드바와 상단 상태 칩, 전체화면 분할 <strong>대시보드</strong>로 화면을 개편했습니다. 첫 화면에서 8개국 예상 평균 마진·등록 준비 상품·검수·옵션 현황·전체 작업 준비율과 <strong>시작하기 가이드(4단계)</strong>를 바로 보고, 최근 작업·소싱 내역과 AI·자동화 활동을 한눈에 확인할 수 있습니다. 색상도 웜 오프화이트·딥 차콜·코랄 포인트의 새 디자인으로 바뀌었으며, 기존의 모든 기능과 작업 공간 비밀번호 잠금, 요금제·약관·사업자 정보는 그대로 유지됩니다.</p>
+        </details>
+        <details>
           <summary>환율과 수수료는 어떻게 반영되나요?</summary>
           <p><strong>환율</strong>은 <code>open.er-api.com</code> 실시간 환율(KRW 기준)을 6시간 캐시로 자동 반영하며, 마진 탭의 <strong>「🔄 환율 새로고침」</strong>으로 즉시 갱신할 수 있습니다. ⚙ 설정에서 8개국 환율을 직접 수정(수동 조정)할 수도 있고, 실시간 API가 실패하면 2026-12-23 기준 내장 기본 환율로 안전하게 동작합니다. <strong>수수료율·고정비·SLS 국제배송비</strong>는 쇼피코리아 공개 안내(2026-12-17·2026-11-08 확인)를 정리한 <strong>참고용 기본값</strong>이므로 실제 정산과 다를 수 있어 ⚙ 설정에서 수정해 저장하는 것을 권장합니다.</p>
         </details>
@@ -1163,7 +1412,7 @@ https://ko.aliexpress.com/item/....html"></textarea>
       <div class="footer-brand">
         <a class="brand" href="#top" aria-label="Shopeemate AI 홈">
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="34" height="34"><defs><linearGradient id="smLogoBgFoot" x1="6" y1="4" x2="42" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38BDF8"/><stop offset=".52" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient><linearGradient id="smLogoBoltFoot" x1="21" y1="22" x2="29" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#smLogoBgFoot)"/><path d="M17.5 19.2v-2.3a6.5 6.5 0 0 1 13 0v2.3" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><rect x="11.5" y="18.6" width="25" height="20.4" rx="4.4" fill="#fff"/><path d="M26.3 21.9 20.4 30.1h3.9l-1 6.1 6.5-8.5h-4l.5-5.8z" fill="url(#smLogoBoltFoot)"/><path d="M38.2 5.6c.5 2.8 1.6 3.9 4.4 4.4-2.8.5-3.9 1.6-4.4 4.4-.5-2.8-1.6-3.9-4.4-4.4 2.8-.5 3.9-1.6 4.4-4.4z" fill="#fff"/><circle cx="9.6" cy="12" r="1.5" fill="#fff" opacity=".9"/></svg>
+            <svg viewBox="0 0 48 48" width="34" height="34"><defs><linearGradient id="smLogoBgFoot" x1="6" y1="4" x2="42" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FB923C"/><stop offset=".52" stop-color="#EA580C"/><stop offset="1" stop-color="#C2410C"/></linearGradient><linearGradient id="smLogoBoltFoot" x1="21" y1="22" x2="29" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#smLogoBgFoot)"/><path d="M17.5 19.2v-2.3a6.5 6.5 0 0 1 13 0v2.3" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><rect x="11.5" y="18.6" width="25" height="20.4" rx="4.4" fill="#fff"/><path d="M26.3 21.9 20.4 30.1h3.9l-1 6.1 6.5-8.5h-4l.5-5.8z" fill="url(#smLogoBoltFoot)"/><path d="M38.2 5.6c.5 2.8 1.6 3.9 4.4 4.4-2.8.5-3.9 1.6-4.4 4.4-.5-2.8-1.6-3.9-4.4-4.4 2.8-.5 3.9-1.6 4.4-4.4z" fill="#fff"/><circle cx="9.6" cy="12" r="1.5" fill="#fff" opacity=".9"/></svg>
           </span>
           <span class="brand-text"><strong>Shopeemate <span class="brand-ai">AI</span></strong><small>쇼피메이트 · 원철프로그램연구소</small></span>
         </a>
@@ -1208,17 +1457,19 @@ https://ko.aliexpress.com/item/....html"></textarea>
       <p>호스팅 제공자: GitHub Pages (정적 웹 페이지) · Cloudflare Workers (결제·AI 중계 서버) · 결제대행: 포트원(PortOne V2) + KG이니시스</p>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 원철프로그램연구소 · Shopeemate AI v1.5.0</span>
+      <span>© 2026 원철프로그램연구소 · Shopeemate AI v1.6.0</span>
       <span>※ 쇼피메이트 AI는 Shopee 공식 서비스가 아닌 독립 서비스이며, 요율·환율은 참고용 기본값입니다. 결제: 포트원(PortOne V2) + KG이니시스</span>
     </div>
   </footer>
+    </div><!-- /.app-main -->
+  </div><!-- /.app-shell -->
 
   <!-- ───────────── 로그인 / 회원가입 화면 (v1.3.0) ───────────── -->
   <section class="auth-view" id="loginView" role="dialog" aria-modal="true" aria-label="로그인 / 회원가입" tabindex="-1" hidden>
     <div class="auth-wrap">
       <div class="auth-brand">
         <span class="auth-logo" aria-hidden="true">
-          <svg viewBox="0 0 48 48" width="46" height="46"><defs><linearGradient id="smLogoBgAuth" x1="6" y1="4" x2="42" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38BDF8"/><stop offset=".52" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient><linearGradient id="smLogoBoltAuth" x1="21" y1="22" x2="29" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#smLogoBgAuth)"/><path d="M17.5 19.2v-2.3a6.5 6.5 0 0 1 13 0v2.3" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><rect x="11.5" y="18.6" width="25" height="20.4" rx="4.4" fill="#fff"/><path d="M26.3 21.9 20.4 30.1h3.9l-1 6.1 6.5-8.5h-4l.5-5.8z" fill="url(#smLogoBoltAuth)"/><path d="M38.2 5.6c.5 2.8 1.6 3.9 4.4 4.4-2.8.5-3.9 1.6-4.4 4.4-.5-2.8-1.6-3.9-4.4-4.4 2.8-.5 3.9-1.6 4.4-4.4z" fill="#fff"/><circle cx="9.6" cy="12" r="1.5" fill="#fff" opacity=".9"/></svg>
+          <svg viewBox="0 0 48 48" width="46" height="46"><defs><linearGradient id="smLogoBgAuth" x1="6" y1="4" x2="42" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FB923C"/><stop offset=".52" stop-color="#EA580C"/><stop offset="1" stop-color="#C2410C"/></linearGradient><linearGradient id="smLogoBoltAuth" x1="21" y1="22" x2="29" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#smLogoBgAuth)"/><path d="M17.5 19.2v-2.3a6.5 6.5 0 0 1 13 0v2.3" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><rect x="11.5" y="18.6" width="25" height="20.4" rx="4.4" fill="#fff"/><path d="M26.3 21.9 20.4 30.1h3.9l-1 6.1 6.5-8.5h-4l.5-5.8z" fill="url(#smLogoBoltAuth)"/><path d="M38.2 5.6c.5 2.8 1.6 3.9 4.4 4.4-2.8.5-3.9 1.6-4.4 4.4-.5-2.8-1.6-3.9-4.4-4.4 2.8-.5 3.9-1.6 4.4-4.4z" fill="#fff"/><circle cx="9.6" cy="12" r="1.5" fill="#fff" opacity=".9"/></svg>
         </span>
         <div class="auth-wordmark">쇼피메이트 <span class="brand-ai">AI</span></div>
         <p class="auth-tagline">Shopee 크로스보더 셀러 통합 관리 플랫폼</p>
@@ -1334,7 +1585,7 @@ https://ko.aliexpress.com/item/....html"></textarea>
       <div class="modal-head">
         <div>
           <h3 id="modalPricingTitle">요금제 안내</h3>
-          <p>v1.5.0 · 결제: 포트원(PortOne V2) + KG이니시스 (키 등록 대기). 월간 / 연간(15% 할인) 토글로 요금을 비교해 보세요.</p>
+          <p>v1.6.0 · 결제: 포트원(PortOne V2) + KG이니시스 (키 등록 대기). 월간 / 연간(15% 할인) 토글로 요금을 비교해 보세요.</p>
         </div>
         <button class="icon-btn" type="button" data-close="modalPricing" aria-label="닫기">✕</button>
       </div>
@@ -1846,27 +2097,29 @@ https://ko.aliexpress.com/item/....html"></textarea>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=1.5.0"></script>
-  <script src="js/l10n.js?v=1.5.0"></script>
-  <script src="js/fx.js?v=1.5.0"></script>
-  <script src="js/calculator.js?v=1.5.0"></script>
-  <script src="js/localize.js?v=1.5.0"></script>
-  <script src="js/ai.js?v=1.5.0"></script>
-  <script src="js/xlsx.js?v=1.5.0"></script>
-  <script src="js/creative.js?v=1.5.0"></script>
-  <script src="js/vmodel.js?v=1.5.0"></script>
-  <script src="js/bulk.js?v=1.5.0"></script>
-  <script src="js/ops.js?v=1.5.0"></script>
-  <script src="js/sourcing.js?v=1.5.0"></script>
-  <script src="js/copyguard.js?v=1.5.0"></script>
-  <script src="js/options.js?v=1.5.0"></script>
-  <script src="js/preflight.js?v=1.5.0"></script>
-  <script src="js/diffcheck.js?v=1.5.0"></script>
-  <script src="js/splash.js?v=1.5.0"></script>
-  <script src="js/billing.js?v=1.5.0"></script>
-  <script src="js/auth.js?v=1.5.0"></script>
-  <script src="js/extras.js?v=1.5.0"></script>
+  <script src="js/data.js?v=1.6.0"></script>
+  <script src="js/l10n.js?v=1.6.0"></script>
+  <script src="js/fx.js?v=1.6.0"></script>
+  <script src="js/calculator.js?v=1.6.0"></script>
+  <script src="js/localize.js?v=1.6.0"></script>
+  <script src="js/ai.js?v=1.6.0"></script>
+  <script src="js/xlsx.js?v=1.6.0"></script>
+  <script src="js/creative.js?v=1.6.0"></script>
+  <script src="js/vmodel.js?v=1.6.0"></script>
+  <script src="js/bulk.js?v=1.6.0"></script>
+  <script src="js/ops.js?v=1.6.0"></script>
+  <script src="js/sourcing.js?v=1.6.0"></script>
+  <script src="js/copyguard.js?v=1.6.0"></script>
+  <script src="js/options.js?v=1.6.0"></script>
+  <script src="js/preflight.js?v=1.6.0"></script>
+  <script src="js/diffcheck.js?v=1.6.0"></script>
+  <script src="js/splash.js?v=1.6.0"></script>
+  <script src="js/billing.js?v=1.6.0"></script>
+  <script src="js/auth.js?v=1.6.0"></script>
+  <script src="js/extras.js?v=1.6.0"></script>
   <script src="js/gate.js?v=1.5.0g"></script>
-  <script src="js/app.js?v=1.5.0g"></script>
+  <script src="js/app.js?v=1.6.0"></script>
+  <script src="js/dashboard.js?v=1.6.0"></script>
+  <script src="js/oneclick.js?v=1.6.0"></script>
 </body>
 </html>

@@ -133,6 +133,7 @@
       applyFxRates(fxInfo.cache.rates, { clearManual: false });
     }
     renderFxUI();
+    if (S.dashboard && typeof S.dashboard.refresh === 'function') S.dashboard.refresh();
   }
   function loadGemini() {
     try {
@@ -202,12 +203,74 @@
     });
   }
 
+  /* ───────── v1.6.0 — 전체화면 분할 뷰 전환 (대시보드 · 작업 도구 · 요금제 · 약관) ───────── */
+  const VIEW_META = {
+    dashboard: { title: '대시보드', sub: 'Shopee 8개국 셀러 작업 통합 현황' },
+    pricing: { title: '요금제·구독', sub: '플랜 비교 · 결제·제공·환불 안내' },
+    faq: { title: '이용약관·FAQ', sub: '이용약관 · 개인정보처리방침 · 환불규정 · 자주 묻는 질문' }
+  };
+  const TAB_META = {
+    oneclick: { title: '원클릭 전체 실행', sub: '소싱 → 8개국 마진 → 옵션 → 검수 → AI 카피 → 썸네일 → 10초 영상 → 대량 엑셀' },
+    margin: { title: '마진·판매가 계산', sub: '8개국 마진·판매가·실시간 환율·목표 순이익률 역산' },
+    localize: { title: 'AI 카피·썸네일', sub: '8개국 현지화 카피 · 과장 표현 검출 · 원본 비교' },
+    creative: { title: '썸네일·숏폼·10초 영상', sub: '1:1 · 9:16 PNG · 내 사진 합성 3종 · 가상 모델 컷 4종 · 10초 모션 영상' },
+    bulk: { title: '원클릭 대량 소싱', sub: '텍스트·CSV → 쇼피 대량등록용 .xlsx · URL 수집 · 수익성 필터' },
+    tools: { title: '자동화 도구', sub: '옵션 자동 변환 · 위험 키워드 검수 · 가격·품절 변동 비교' },
+    ops: { title: '운영·트렌드', sub: '통합 대시보드 · 매입가 · 캠페인 · 부스팅 · 플래시딜 · 트렌드' }
+  };
+  let currentView = 'dashboard';
+  let currentTab = 'margin';
+  let pendingTab = null;
+
+  function viewEl(name) { return name === 'dashboard' ? $('view-dashboard') : $(name); }
+  function setTopbarTitle(meta) {
+    if (!meta) return;
+    if ($('topbarTitle')) $('topbarTitle').textContent = meta.title;
+    if ($('topbarSub')) $('topbarSub').textContent = meta.sub;
+  }
+  function updateSideActive(view, tab) {
+    $$('.side-item, .side-sub').forEach(b => {
+      const v = b.getAttribute('data-view-link');
+      const t = b.getAttribute('data-tab-link');
+      let on = v === view;
+      if (on && view === 'workspace') on = t === tab;
+      b.classList.toggle('is-active', !!on);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+  }
+  function closeDrawer() {
+    const mn = $('mobileNav'), mb = $('btnNavMenu'), sc = $('sideScrim');
+    if (mn) mn.hidden = true;
+    if (mb) { mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-label', '메뉴 열기'); mb.textContent = '≡'; }
+    if (sc) sc.hidden = true;
+    document.body.classList.remove('sidebar-open');
+  }
+  function showView(name, opts) {
+    if (!['dashboard', 'workspace', 'pricing', 'faq'].includes(name)) name = 'dashboard';
+    currentView = name;
+    ['dashboard', 'workspace', 'pricing', 'faq'].forEach(n => {
+      const el = viewEl(n); if (el) el.classList.toggle('is-active', n === name);
+    });
+    const tab = (name === 'workspace') ? ((opts && opts.tab) ? opts.tab : currentTab) : null;
+    updateSideActive(name, tab);
+    if (name === 'dashboard') setTopbarTitle(VIEW_META.dashboard);
+    else if (name === 'workspace') setTopbarTitle(TAB_META[tab] || TAB_META.margin);
+    else setTopbarTitle(VIEW_META[name]);
+    if (window.innerWidth <= 980) closeDrawer();
+    if (!(opts && opts.keepScroll)) { try { window.scrollTo(0, 0); } catch (e) { /* ignore */ } }
+    if (name === 'dashboard' && S.dashboard && typeof S.dashboard.refresh === 'function') S.dashboard.refresh();
+  }
+
   /* ───────── 탭 ───────── */
   function switchTab(name) {
-    /* v1.5.0g — 작업 공간 잠금 게이트: 잠긴 상태에서는 탭 전환 대신 잠금 카드로 안내 */
-    if (window.SM_GATE && !window.SM_GATE.isUnlocked()) { window.SM_GATE.blocked(); return; }
     const tabs = $$('.tab-btn');
     if (!tabs.some(t => t.dataset.tab === name)) return;
+    /* v1.6.0 — 작업 도구 뷰를 먼저 보여 준 뒤 잠금 확인 (잠겨 있으면 작업 공간 잠금 카드 표시) */
+    showView('workspace', { tab: name });
+    /* v1.5.0g — 작업 공간 잠금 게이트: 잠긴 상태에서는 탭 전환 대신 잠금 카드로 안내 */
+    if (window.SM_GATE && !window.SM_GATE.isUnlocked()) { pendingTab = name; window.SM_GATE.blocked(); return; }
+    pendingTab = null;
+    currentTab = name;
     tabs.forEach(t => {
       const on = t.dataset.tab === name;
       t.classList.toggle('is-active', on);
@@ -215,13 +278,35 @@
       const panel = $('panel-' + t.dataset.tab);
       if (panel) { panel.hidden = !on; panel.classList.toggle('is-active', on); }
     });
+    setTopbarTitle(TAB_META[name] || TAB_META.margin);
+    updateSideActive('workspace', name);
     if (name === 'creative') renderCreative();
     if (name === 'bulk' && S.bulk) S.bulk.onShow();
     if (name === 'ops' && S.ops) S.ops.onShow();
   }
   function bindTabs() {
     $$('.tab-btn').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
-    $$('[data-tab-link]').forEach(a => a.addEventListener('click', () => switchTab(a.getAttribute('data-tab-link'))));
+    $$('[data-tab-link]').forEach(a => a.addEventListener('click', (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      switchTab(a.getAttribute('data-tab-link'));
+    }));
+    $$('[data-view-link]').forEach(a => a.addEventListener('click', (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      if (a.hasAttribute('data-tab-link')) return; /* switchTab 핸들러가 처리 */
+      showView(a.getAttribute('data-view-link'));
+    }));
+  }
+  /* 잠금 해제(class 변경) 직후: 잠겨 있을 때 눌렀던 탭으로 이동 + 대시보드 갱신 */
+  function watchGate() {
+    if (!window.MutationObserver) return;
+    const mo = new MutationObserver(() => {
+      if (window.SM_GATE && window.SM_GATE.isUnlocked() && pendingTab) {
+        const t = pendingTab; pendingTab = null;
+        switchTab(t);
+      }
+      if (S.dashboard && typeof S.dashboard.refresh === 'function') S.dashboard.refresh();
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   }
 
   /* ───────── 자동화 도구 서브탭 (v1.5.0 · 옵션 변환기 / 등록 전 검수 / 가격·품절 변동 비교) ───────── */
@@ -824,12 +909,12 @@
   function rocketSvg() {
     const gid = 'bizRocketG' + (++rocketGradSeq);
     return '<svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">' +
-    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>' +
+    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#EA580C"/></linearGradient></defs>' +
     '<rect width="64" height="64" rx="18" fill="url(#' + gid + ')"/>' +
     '<path d="M32 10c7.6 4.8 11.2 11.6 11.2 20L39 35.2H25L20.8 30C20.8 21.6 24.4 14.8 32 10z" fill="#fff"/>' +
-    '<circle cx="32" cy="23.5" r="4.3" fill="#3b82f6"/>' +
-    '<path d="M20.8 30 13 33.8l5.8 2.4L20.8 30zM43.2 30 51 33.8l-5.8 2.4L43.2 30z" fill="#dbeafe"/>' +
-    '<path d="M27.5 35.2h9l-1.8 5.6h-5.4l-1.8-5.6z" fill="#bfdbfe"/>' +
+    '<circle cx="32" cy="23.5" r="4.3" fill="#EA580C"/>' +
+    '<path d="M20.8 30 13 33.8l5.8 2.4L20.8 30zM43.2 30 51 33.8l-5.8 2.4L43.2 30z" fill="#FFEDD5"/>' +
+    '<path d="M27.5 35.2h9l-1.8 5.6h-5.4l-1.8-5.6z" fill="#FED7AA"/>' +
     '<path d="M32 44.5c2.2 3.1 5.8 4.2 8.4 4.2-1.1 4.2-5 6.3-8.4 6.3s-7.3-2.1-8.4-6.3c2.6 0 6.2-.4 8.4-4.2z" fill="#fbbf24"/>' +
     '</svg>';
   }
@@ -1062,17 +1147,23 @@
     const btn = $('btnNavMenu');
     const nav = $('mobileNav');
     if (!btn || !nav) return;
+    const scrim = $('sideScrim');
+    const sideClose = $('btnSideClose');
     const setOpen = (open) => {
       nav.hidden = !open;
+      document.body.classList.toggle('sidebar-open', open);
+      if (scrim) scrim.hidden = !open;
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
       btn.textContent = open ? '✕' : '≡';
     };
     const close = () => { if (!nav.hidden) setOpen(false); };
     btn.addEventListener('click', () => setOpen(nav.hidden));
+    if (scrim) scrim.addEventListener('click', close);
+    if (sideClose) sideClose.addEventListener('click', close);
     nav.addEventListener('click', (e) => {
-      if (e.target.closest('a, button')) close();
-      if (e.target.closest('#btnNavSettings')) openSettingsModal();
+      if (e.target.closest('#btnNavSettings')) { close(); openSettingsModal(); return; }
+      if (e.target.closest('button')) close();
     });
     document.addEventListener('click', (e) => {
       if (nav.hidden) return;
@@ -1082,7 +1173,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !nav.hidden) { close(); btn.focus(); }
     });
-    window.addEventListener('resize', () => { if (window.innerWidth > 960) close(); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 980) close(); });
   }
 
   /* ───────── 초기화 ───────── */
@@ -1113,12 +1204,16 @@
       renderFxUI();
       S.fx.init().then(info => { if (info) { fxInfo = info; renderFxUI(); } }).catch(() => {});
     }
+    /* v1.6.0 — 첫 화면은 전체화면 분할 대시보드 (공개) */
+    showView('dashboard', { keepScroll: true });
+    watchGate();
   }
 
   S.app = {
-    switchTab, switchSubtab, renderMargin, renderCreative, openModal, closeModal, toast, copyText, sendToMargin,
+    switchTab, switchSubtab, showView, renderMargin, renderCreative, openModal, closeModal, toast, copyText, sendToMargin,
     renderLocResults, renderReverse,
     getState: () => ({ settings, gemini, current, batch, billing, reverse: currentReverse, lastLocInput }),
+    getView: () => ({ view: currentView, tab: currentTab }),
     openSettings: openSettingsModal,
     updateModeUI, renderFxUI, refreshFx, applyFxRates,
     getFxInfo: () => fxInfo
