@@ -235,8 +235,8 @@
   function bindHelp() {
     const copyBtn = $('btnHelpCopyEmail');
     if (copyBtn) copyBtn.addEventListener('click', async function () {
-      const ok = (S.app && S.app.copyText) ? await S.app.copyText('uuyt77@naver.com') : false;
-      toast(ok ? '문의 이메일 uuyt77@naver.com 을 복사했습니다 ✓' : '문의 이메일: uuyt77@naver.com', 3200);
+      const ok = (S.app && S.app.copyText) ? await S.app.copyText('uuyt556@gmail.com') : false;
+      toast(ok ? '문의 이메일 uuyt556@gmail.com 을 복사했습니다 ✓' : '문의 이메일: uuyt556@gmail.com', 3200);
     });
   }
 

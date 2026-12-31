@@ -987,8 +987,8 @@
     $('btnHeroPricing').addEventListener('click', () => openModal('modalPricing'));
     $('btnFooterPricing').addEventListener('click', () => openModal('modalPricing'));
     const inquiry = async () => {
-      const ok = await copyText('uuyt77@naver.com');
-      toast(ok ? '도입 문의 이메일 uuyt77@naver.com 을 복사했습니다 ✓' : '도입 문의: uuyt77@naver.com', 3200);
+      const ok = await copyText('uuyt556@gmail.com');
+      toast(ok ? '도입 문의 이메일 uuyt556@gmail.com 을 복사했습니다 ✓' : '도입 문의: uuyt556@gmail.com', 3200);
     };
     $('btnInquiry').addEventListener('click', inquiry);
     $('btnInquiryModal').addEventListener('click', inquiry);
@@ -1014,7 +1014,7 @@
           /* v1.4.0 — 유료 플랜: 서버 회원 로그인 확인 → PG 키 설정 시 결제창 / 미설정 시 안내 모달 */
           S.billing.startPlan(id);
         } else {
-          toast(planBtn.textContent.trim() + ' — 현재는 결제 없이 모든 기능을 무료로 사용할 수 있습니다 (결제 연동 준비 중 · 도입 문의: uuyt77@naver.com)', 3200);
+          toast(planBtn.textContent.trim() + ' — 현재는 결제 없이 모든 기능을 무료로 사용할 수 있습니다 (결제 연동 준비 중 · 도입 문의: uuyt556@gmail.com)', 3200);
         }
       }
     });

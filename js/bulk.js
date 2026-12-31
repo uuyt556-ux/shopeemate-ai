@@ -1104,8 +1104,8 @@
             S.billing.startAddon('bulk', state.addonQuota);
             return;
           }
-          const ok = await S.app.copyText('uuyt77@naver.com');
-          toast(ok ? '도입 문의 이메일 uuyt77@naver.com 을 복사했습니다 ✓ (원클릭 AI 대량 소싱 · ' + state.addonQuota + '건)' : '도입 문의: uuyt77@naver.com', 3200);
+          const ok = await S.app.copyText('uuyt556@gmail.com');
+          toast(ok ? '도입 문의 이메일 uuyt556@gmail.com 을 복사했습니다 ✓ (원클릭 AI 대량 소싱 · ' + state.addonQuota + '건)' : '도입 문의: uuyt556@gmail.com', 3200);
         }
       });
     });
